@@ -1,13 +1,22 @@
-# Publie automatiquement mesgalleries.zip quand une étiquette « v* » est poussée (ex. v1.12.0).
+# Construit mesgalleries.zip et le joint à la version GitHub, dans deux cas :
+# - une version est publiée depuis le site GitHub (Releases → Draft a new release, étiquette v1.12.0) ;
+# - une étiquette « v* » est poussée depuis un ordinateur (git push origin v1.12.0).
 name: Release
 
 on:
+  release:
+    types: [published]
   push:
     tags:
       - 'v*'
 
 permissions:
   contents: write
+
+# Les deux déclencheurs peuvent arriver ensemble : une seule construction par étiquette.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -32,5 +41,7 @@ jobs:
       - name: Publier la version
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           files: mesgalleries.zip
-          generate_release_notes: true
+          overwrite_files: true
+          generate_release_notes: ${{ github.event_name == 'push' }}

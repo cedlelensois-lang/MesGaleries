@@ -54,8 +54,10 @@ define( 'MESGALLERIES_DISABLE_UPDATES', true );
 
 1. Mettre à jour le numéro de version dans `mesgalleries.php` (en-tête `Version` et constante `MESGALLERIES_VERSION`), `readme.txt` (`Stable tag`), `blocks/gallery/block.json` et `blocks/gallery/index.asset.php` ; compléter `CHANGELOG.md` et la section `== Changelog ==` de `readme.txt`.
 2. Régénérer le fichier de traduction : `python3 bin/make-pot.py`.
-3. Créer et pousser l'étiquette : `git tag v1.12.0 && git push origin v1.12.0`.
-4. L'action GitHub **Release** construit `mesgalleries.zip` (dossier `mesgalleries/`, sans les fichiers de développement) et le joint à la version. Les sites l'installent ensuite via la mise à jour automatique.
+3. Publier la version, au choix :
+   - sur GitHub : **Releases → Draft a new release**, étiquette `v1.12.0` (« Create new tag on publish », cible `main`), titre, puis **Publish release** ;
+   - ou depuis un ordinateur : `git tag v1.12.0 && git push origin v1.12.0`.
+4. L'action GitHub **Release** construit `mesgalleries.zip` (dossier `mesgalleries/`, sans les fichiers de développement) et le joint à la version en une à deux minutes. Les sites l'installent ensuite via la mise à jour automatique.
 
 Pour construire l'archive à la main : `bin/build-zip.sh`.
 
