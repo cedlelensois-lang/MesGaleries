@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MesGaleries\n"
 "Report-Msgid-Bugs-To: https://github.com/cedlelensois-lang/MesGaleries/issues\n"
-"POT-Creation-Date: 2026-12-06 11:15+0000\n"
+"POT-Creation-Date: 2026-12-06 11:20+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -2231,8 +2231,32 @@ msgstr ""
 msgid "Légende"
 msgstr ""
 
-#: includes/class-updater.php:151
+#. translators: %s: numéro de version.
+#: includes/class-updater.php:103
+#, php-format
+msgid "MesGaleries est à jour (version %s)."
+msgstr ""
+
+#: includes/class-updater.php:106
+msgid "Impossible de trouver une version de MesGaleries sur GitHub pour le moment (aucune version publiée avec le fichier mesgaleries.zip, ou GitHub injoignable). Réessayez plus tard."
+msgstr ""
+
+#: includes/class-updater.php:223
 msgid "Voir la version sur GitHub"
+msgstr ""
+
+#: includes/class-updater.php:57
+msgid "Vérifier les mises à jour"
+msgstr ""
+
+#: includes/class-updater.php:67
+msgid "Vous n’avez pas les droits suffisants."
+msgstr ""
+
+#. translators: %s: numéro de version.
+#: includes/class-updater.php:99
+#, php-format
+msgid "MesGaleries %s est disponible : cliquez sur « Mettre à jour maintenant » sous l’extension."
 msgstr ""
 
 #: includes/class-usage.php:151

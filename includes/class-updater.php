@@ -4,7 +4,9 @@
  *
  * L'en-tête « Update URI » de l'extension pointe vers GitHub : WordPress ne cherche donc pas
  * de mise à jour sur wordpress.org et appelle le filtre « update_plugins_github.com ».
- * On y répond avec la dernière version publiée sur GitHub, si elle est plus récente.
+ * On y répond toujours (même sans nouveauté) : WordPress affiche alors le lien
+ * « Activer les mises à jour auto » et propose la mise à jour quand une version plus récente existe.
+ * Un lien « Vérifier les mises à jour » dans la liste des extensions force la vérification.
  *
  * - Seule requête externe : https://api.github.com (une fois toutes les 12 heures au plus),
  *   sans aucune donnée du site.
@@ -37,6 +39,74 @@ class Updater {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 20, 3 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'flush' ), 10, 0 );
+		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_link' ), 10, 2 );
+		add_action( 'admin_post_mesgaleries_check_updates', array( __CLASS__, 'check_now' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'notice' ) );
+	}
+
+	/**
+	 * Lien « Vérifier les mises à jour » sous la description de l'extension.
+	 *
+	 * @param string[] $links Liens.
+	 * @param string   $file  Extension.
+	 * @return string[]
+	 */
+	public static function row_link( $links, $file ) {
+		if ( plugin_basename( MESGALERIES_FILE ) === $file && current_user_can( 'update_plugins' ) ) {
+			$url     = wp_nonce_url( admin_url( 'admin-post.php?action=mesgaleries_check_updates' ), 'mesgaleries_check_updates' );
+			$links[] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Vérifier les mises à jour', 'mesgaleries' ) . '</a>';
+		}
+		return $links;
+	}
+
+	/**
+	 * Vérification immédiate : oublie les réponses mémorisées et interroge GitHub.
+	 */
+	public static function check_now() {
+		if ( ! current_user_can( 'update_plugins' ) ) {
+			wp_die( esc_html__( 'Vous n’avez pas les droits suffisants.', 'mesgaleries' ), 403 );
+		}
+		check_admin_referer( 'mesgaleries_check_updates' );
+		self::flush();
+		delete_site_transient( 'update_plugins' );
+		wp_update_plugins();
+
+		$file    = plugin_basename( MESGALERIES_FILE );
+		$updates = get_site_transient( 'update_plugins' );
+		if ( is_object( $updates ) && isset( $updates->response[ $file ] ) ) {
+			$status = 'available';
+		} elseif ( self::latest() ) {
+			$status = 'uptodate';
+		} else {
+			$status = 'unreachable';
+		}
+		wp_safe_redirect( add_query_arg( 'mg_update_check', $status, self_admin_url( 'plugins.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Résultat de la vérification, en haut de la page Extensions.
+	 */
+	public static function notice() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple affichage d'un message.
+		$status = isset( $_GET['mg_update_check'] ) ? sanitize_key( wp_unslash( $_GET['mg_update_check'] ) ) : '';
+		if ( '' === $status || ! current_user_can( 'update_plugins' ) ) {
+			return;
+		}
+		$latest = self::latest();
+		if ( 'available' === $status && $latest ) {
+			/* translators: %s: numéro de version. */
+			$text  = sprintf( __( 'MesGaleries %s est disponible : cliquez sur « Mettre à jour maintenant » sous l’extension.', 'mesgaleries' ), $latest['version'] );
+			$class = 'notice-warning';
+		} elseif ( 'uptodate' === $status ) {
+			/* translators: %s: numéro de version. */
+			$text  = sprintf( __( 'MesGaleries est à jour (version %s).', 'mesgaleries' ), MESGALERIES_VERSION );
+			$class = 'notice-success';
+		} else {
+			$text  = __( 'Impossible de trouver une version de MesGaleries sur GitHub pour le moment (aucune version publiée avec le fichier mesgaleries.zip, ou GitHub injoignable). Réessayez plus tard.', 'mesgaleries' );
+			$class = 'notice-error';
+		}
+		echo '<div class="notice ' . esc_attr( $class ) . ' is-dismissible"><p>' . esc_html( $text ) . '</p></div>';
 	}
 
 	/**
@@ -106,17 +176,19 @@ class Updater {
 			return $update; // Une autre extension hébergée sur GitHub.
 		}
 		$latest = self::latest();
-		if ( ! $latest || version_compare( $latest['version'], MESGALERIES_VERSION, '<=' ) ) {
-			return $update;
-		}
+		$newer  = $latest && version_compare( $latest['version'], MESGALERIES_VERSION, '>' );
+		// Toujours répondre : sans nouveauté, WordPress range l'extension parmi les extensions à jour
+		// (et affiche le lien des mises à jour automatiques) ; sinon il propose la mise à jour.
+		$version = $newer ? $latest['version'] : MESGALERIES_VERSION;
 		return array(
 			'id'           => 'https://github.com/' . self::REPO,
 			'slug'         => 'mesgaleries',
 			'plugin'       => $plugin_file,
-			'version'      => $latest['version'],
-			'new_version'  => $latest['version'],
+			'version'      => $version,
+			'new_version'  => $version,
 			'url'          => 'https://github.com/' . self::REPO,
-			'package'      => $latest['package'],
+			'package'      => $newer ? $latest['package'] : '',
+			'requires'     => '6.4',
 			'requires_php' => '7.4',
 		);
 	}

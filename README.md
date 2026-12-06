@@ -44,7 +44,7 @@ Prérequis : WordPress 6.4 ou plus récent (testé jusqu'à 7.1), PHP 7.4 ou plu
 
 ## Mises à jour automatiques
 
-Les nouvelles versions publiées ici sont proposées dans **Tableau de bord → Mises à jour**, comme pour une extension de wordpress.org. L'extension interroge `api.github.com` au plus deux fois par jour, sans envoyer aucune donnée du site.
+Les nouvelles versions publiées ici sont proposées dans **Tableau de bord → Mises à jour**, comme pour une extension de wordpress.org. L'extension interroge `api.github.com` au plus deux fois par jour, sans envoyer aucune donnée du site. Dans **Extensions**, le lien **Vérifier les mises à jour** sous MesGaleries force la vérification, et **Activer les mises à jour auto** installe les nouvelles versions sans intervention.
 
 Pour désactiver cette vérification, ajoutez dans `wp-config.php` :
 

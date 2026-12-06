@@ -2,6 +2,11 @@
 
 Toutes les modifications notables de MesGaleries. Les versions suivent la numérotation [SemVer](https://semver.org/lang/fr/).
 
+## 1.13.1
+
+- Lien « Vérifier les mises à jour » sous l'extension, dans la page Extensions.
+- Le lien « Activer les mises à jour auto » apparaît maintenant aussi quand l'extension est à jour.
+
 ## 1.13.0
 
 - Nouveau nom : MesGalleries devient MesGaleries (orthographe française). Le code court affiché devient [mesgalerie id="…"] ; [mesgallery], [mesgalleries] et le bloc existant continuent de fonctionner.

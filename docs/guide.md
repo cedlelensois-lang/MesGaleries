@@ -31,7 +31,7 @@ Ce guide explique pas à pas comment utiliser MesGaleries : ranger ses photos, c
 2. Dans WordPress, ouvrez **Extensions → Ajouter → Téléverser une extension**.
 3. Choisissez le fichier, cliquez sur **Installer maintenant**, puis sur **Activer**.
 
-**Mettre à jour :** les nouvelles versions apparaissent dans **Tableau de bord → Mises à jour**, comme pour toute extension. Vous pouvez aussi téléverser la nouvelle archive : WordPress propose alors « Remplacer la version installée ». Vos galeries et vos réglages sont conservés.
+**Mettre à jour :** les nouvelles versions apparaissent dans **Tableau de bord → Mises à jour**, comme pour toute extension. Pour vérifier tout de suite, cliquez sur **Vérifier les mises à jour** sous MesGaleries dans la page **Extensions**. Pour que les nouvelles versions s'installent seules, cliquez sur **Activer les mises à jour auto** dans la colonne de droite. Vous pouvez aussi téléverser la nouvelle archive : WordPress propose alors « Remplacer la version installée ». Vos galeries et vos réglages sont conservés.
 
 **Vous aviez l'ancienne version « MesGalleries » (avant 1.13.0) :** l'extension a changé de nom, WordPress la voit donc comme une nouvelle extension et ne la propose pas en mise à jour.
 

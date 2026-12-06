@@ -3,7 +3,7 @@
  * Plugin Name:       MesGaleries
  * Plugin URI:        https://github.com/cedlelensois-lang/MesGaleries
  * Description:       Galeries photo responsives : photothèque en dossiers, galeries manuelles ou automatiques par mots-clés, 12 mises en page, visionneuse, imports Gmedia / NextGEN, doublons, export ZIP.
- * Version:           1.13.0
+ * Version:           1.13.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Cédric Malvache
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MESGALERIES_VERSION', '1.13.0' );
+define( 'MESGALERIES_VERSION', '1.13.1' );
 define( 'MESGALERIES_FILE', __FILE__ );
 define( 'MESGALERIES_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MESGALERIES_URL', plugin_dir_url( __FILE__ ) );

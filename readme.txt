@@ -4,7 +4,7 @@ Tags: gallery, galerie, photos, lightbox, masonry
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,10 @@ GD (ou Imagick) pour les miniatures, présents sur presque tous les hébergement
 3. Diaporama avec flèches, points et lecture automatique.
 
 == Changelog ==
+
+= 1.13.1 =
+* Lien « Vérifier les mises à jour » sous l'extension, dans la page Extensions.
+* Le lien « Activer les mises à jour auto » apparaît maintenant aussi quand l'extension est à jour.
 
 = 1.13.0 =
 * Nouveau nom : MesGalleries devient MesGaleries (orthographe française). Le code court affiché devient [mesgalerie id="…"] ; [mesgallery], [mesgalleries] et le bloc existant continuent de fonctionner.
