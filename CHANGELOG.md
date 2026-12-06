@@ -1,0 +1,111 @@
+# Historique des versions
+
+Toutes les modifications notables de MesGalleries. Les versions suivent la numérotation [SemVer](https://semver.org/lang/fr/).
+
+## 1.12.0
+
+- Première publication sur GitHub.
+- Mises à jour automatiques depuis les versions GitHub (désactivables).
+- Fichier de traduction (languages/mesgalleries.pot) et traductions du bloc.
+- Audit de sécurité et de conformité WordPress ; documentation complète.
+
+## 1.11.2
+
+- Une galerie mise à la corbeille n'est plus affichée, même pour les administrateurs (un message le signale à eux seuls).
+- Une galerie non publiée affiche aux administrateurs un message indiquant que les visiteurs ne la voient pas.
+
+## 1.11.1
+
+- Onglet Avancé : le groupe « Boutons » devient « Navigation » (pagination, diaporama) pour ne plus le confondre
+  avec les boutons de filtre, réglés par « Mots-clés ».
+
+## 1.11.0
+
+- Masonry rangé de gauche à droite (ordre de lecture conservé, colonnes pleines même après un filtre).
+- Couleur du texte des boutons et mots-clés choisie automatiquement (foncé sur fond clair, blanc sur fond foncé).
+- Option pour masquer le nombre de photos à côté des mots-clés.
+
+## 1.10.0
+
+- Colonne « Utilisée dans » dans la liste des galeries et boîte du même nom sur l'écran d'une galerie :
+  pages, articles et widgets où la galerie est insérée (bloc ou code court), avec liens Modifier / Voir.
+
+## 1.9.0
+
+- Onglet Avancé, « Boutons » : apparence (contour, fond coloré, sans cadre), couleur, couleur active et coins
+  de la pagination, du bouton « Charger plus », des flèches/points/lecture du diaporama, de la pellicule
+  et du carrousel, du bouton « Diaporama » ; la couleur active s'applique aussi à la visionneuse plein écran.
+
+## 1.8.0
+
+- Plus aucune miniature créée pendant une visite (cause probable des erreurs 500 à la première visite) :
+  la galerie s'affiche avec les tailles déjà préparées par WordPress, et les miniatures sont créées
+  en arrière-plan par la tâche programmée de WordPress, par lots, jusqu'à ce qu'il n'en manque plus.
+- Création programmée automatiquement à l'enregistrement d'une galerie et après les imports Gmedia / NextGEN.
+- Moteur d'image GD utilisé de préférence pour les miniatures (mémoire surveillée par PHP).
+- Une image dont le traitement a été interrompu n'est pas retentée en boucle (nouvel essai après 24 h).
+
+## 1.7.1
+
+- Les couleurs des mots-clés s'appliquent aussi avec « Selon le style choisi ».
+- Les réglages d'aspect des mots-clés passent dans l'onglet Avancé (valeurs conservées).
+- Espacement des choix dans les réglages corrigé.
+
+## 1.7.0
+
+- Apparence des mots-clés (contour, fond coloré, texte seul), couleur, couleur du mot-clé choisi,
+  coins, casse (MAJUSCULES…), taille identique ou variable — sans écrire de CSS.
+
+## 1.6.2
+
+- Les apostrophes doublées dans les noms de mots-clés (« Steent''je », héritées de NextGEN) sont corrigées à l'import.
+
+## 1.6.1
+
+- Les mots-clés des filtres et du nuage sont de vrais liens (…?mgtag=…) : ouverture dans un nouvel onglet possible,
+  et les styles de liens du thème peuvent s'y appliquer.
+
+## 1.6.0
+
+- Mise en page « Nuage de mots-clés » avec adresse propre à chaque mot-clé (?mgtag=…).
+- Recherche de doublons dans une galerie (identiques, ressemblants, noms semblables).
+
+## 1.5.0
+
+- Import depuis NextGEN Gallery (Imagely) : originaux, textes, dates, tags, albums, ordre des galeries.
+
+## 1.4.0
+
+- Import depuis Gmedia (albums, tags, catégories, titres, descriptions, dates, ordre des albums).
+
+## 1.3.1
+
+- Correctif des erreurs 500 intermittentes : création des miniatures limitée par visite (8 images, 5 s),
+  à partir d'une taille intermédiaire existante, mémoire augmentée, erreurs d'image interceptées,
+  échecs mémorisés 24 h au lieu d'être retentés à chaque visite.
+- Bouton « Préparer les miniatures » dans chaque galerie.
+- Import par lots de 2 images, erreurs interceptées image par image.
+- Fonctionne même sans l'extension PHP mbstring.
+
+## 1.3.0
+
+- Nouvelles mises en page : Diaporama, Visionneuse intégrée, Pellicule, Mosaïque, Blog.
+- Champ de recherche, filtres en nuage de mots-clés, bouton « Diaporama ».
+- Choix de la mise en page, des colonnes et des images par page à chaque insertion (bloc et code court).
+
+## 1.2.0
+
+- Photothèque : dossiers, filtres, téléversement, sélection et actions groupées, sélecteur dans l'écran galerie.
+- Galeries automatiques par dossier.
+- Export ZIP par galerie ou par sélection, avec fichier CSV des informations.
+- Import : rangement dans la photothèque et ses dossiers.
+- Médiathèque : action « Ajouter à la photothèque ».
+
+## 1.1.0
+
+- Import depuis un dossier du serveur (mots-clés dossiers / IPTC, dates EXIF, import par lots).
+- Ajout et retrait de mots-clés photo sur plusieurs médias (médiathèque grille et liste).
+
+## 1.0.0
+
+- Première version.

@@ -1,0 +1,13 @@
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Dépendances et constructions
+/vendor/
+/node_modules/
+/build/
+*.zip
+*.log

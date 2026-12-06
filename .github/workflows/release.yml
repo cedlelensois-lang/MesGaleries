@@ -1,0 +1,36 @@
+# Publie automatiquement mesgalleries.zip quand une étiquette « v* » est poussée (ex. v1.12.0).
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier la cohérence des numéros de version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "Version:           $TAG" mesgalleries.php
+          grep -q "'MESGALLERIES_VERSION', '$TAG'" mesgalleries.php
+          grep -q "Stable tag: $TAG" readme.txt
+
+      - name: Vérifier la syntaxe PHP
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Construire mesgalleries.zip
+        run: git archive --format=zip --prefix=mesgalleries/ -o mesgalleries.zip "$GITHUB_REF_NAME"
+
+      - name: Publier la version
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mesgalleries.zip
+          generate_release_notes: true

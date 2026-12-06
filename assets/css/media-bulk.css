@@ -1,0 +1,36 @@
+/* MesGalleries – mots-clés en masse dans la médiathèque */
+
+.tablenav .mg-bulk-tags-input { width: 260px; max-width: 100%; margin: 0 6px 0 0; vertical-align: middle; }
+
+.mg-bulk-panel {
+	position: fixed;
+	z-index: 1000;
+	left: 160px;
+	right: 0;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 10px;
+	padding: 12px 20px;
+	background: #fff;
+	border-top: 1px solid #c3c4c7;
+	box-shadow: 0 -4px 14px rgba(0, 0, 0, .08);
+}
+.mg-bulk-panel[hidden] { display: none; }
+.folded .mg-bulk-panel { left: 36px; }
+.mg-bulk-count { font-weight: 600; min-width: 170px; }
+.mg-bulk-panel .mg-bulk-tags-input { flex: 1 1 260px; max-width: 460px; }
+.mg-bulk-msg { color: #2271b1; }
+.mg-bulk-manage { margin-left: auto; }
+body.mg-bulk-active #wpfooter { display: none; }
+body.mg-bulk-active .media-frame-content { padding-bottom: 70px; }
+
+@media (max-width: 960px) {
+	.auto-fold .mg-bulk-panel { left: 36px; }
+}
+@media (max-width: 782px) {
+	.mg-bulk-panel, .auto-fold .mg-bulk-panel { left: 0; padding: 10px; }
+	.mg-bulk-manage { margin-left: 0; }
+}
+.ui-autocomplete.mg-tags-autocomplete { z-index: 100100 !important; max-height: 260px; overflow-y: auto; }

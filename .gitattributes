@@ -1,0 +1,14 @@
+# Normalisation des fins de ligne
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+
+# Fichiers exclus de l'archive d'installation (git archive / mesgalleries.zip)
+/.github export-ignore
+/bin export-ignore
+/docs export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CONTRIBUTING.md export-ignore
+/SECURITY.md export-ignore
+/README.md export-ignore
