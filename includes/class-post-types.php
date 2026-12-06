@@ -2,10 +2,10 @@
 /**
  * Type de contenu « galerie » et taxonomie « mots-clés photo ».
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -26,19 +26,19 @@ class PostTypes {
 			self::GALLERY,
 			array(
 				'labels'              => array(
-					'name'               => __( 'Galeries', 'mesgalleries' ),
-					'singular_name'      => __( 'Galerie', 'mesgalleries' ),
-					'menu_name'          => __( 'MesGalleries', 'mesgalleries' ),
-					'all_items'          => __( 'Galeries', 'mesgalleries' ),
-					'add_new'            => __( 'Ajouter', 'mesgalleries' ),
-					'add_new_item'       => __( 'Ajouter une nouvelle galerie', 'mesgalleries' ),
-					'edit_item'          => __( 'Modifier la galerie', 'mesgalleries' ),
-					'new_item'           => __( 'Nouvelle galerie', 'mesgalleries' ),
-					'search_items'       => __( 'Rechercher des galeries', 'mesgalleries' ),
-					'not_found'          => __( 'Aucune galerie trouvée.', 'mesgalleries' ),
-					'not_found_in_trash' => __( 'Aucune galerie dans la corbeille.', 'mesgalleries' ),
-					'item_updated'       => __( 'Galerie mise à jour.', 'mesgalleries' ),
-					'item_published'     => __( 'Galerie publiée.', 'mesgalleries' ),
+					'name'               => __( 'Galeries', 'mesgaleries' ),
+					'singular_name'      => __( 'Galerie', 'mesgaleries' ),
+					'menu_name'          => __( 'MesGaleries', 'mesgaleries' ),
+					'all_items'          => __( 'Galeries', 'mesgaleries' ),
+					'add_new'            => __( 'Ajouter', 'mesgaleries' ),
+					'add_new_item'       => __( 'Ajouter une nouvelle galerie', 'mesgaleries' ),
+					'edit_item'          => __( 'Modifier la galerie', 'mesgaleries' ),
+					'new_item'           => __( 'Nouvelle galerie', 'mesgaleries' ),
+					'search_items'       => __( 'Rechercher des galeries', 'mesgaleries' ),
+					'not_found'          => __( 'Aucune galerie trouvée.', 'mesgaleries' ),
+					'not_found_in_trash' => __( 'Aucune galerie dans la corbeille.', 'mesgaleries' ),
+					'item_updated'       => __( 'Galerie mise à jour.', 'mesgaleries' ),
+					'item_published'     => __( 'Galerie publiée.', 'mesgaleries' ),
 				),
 				'public'              => false,
 				'publicly_queryable'  => false,
@@ -48,7 +48,7 @@ class PostTypes {
 				'show_in_nav_menus'   => false,
 				'show_in_admin_bar'   => true,
 				'show_in_rest'        => true, // Pour la liste du bloc (lecture réservée aux éditeurs : type non public).
-				'rest_base'           => 'mesgalleries',
+				'rest_base'           => 'mesgaleries',
 				'menu_position'       => 11,
 				'menu_icon'           => 'dashicons-format-gallery',
 				'capability_type'     => 'post',
@@ -67,19 +67,19 @@ class PostTypes {
 			'attachment',
 			array(
 				'labels'                => array(
-					'name'                       => __( 'Mots-clés photo', 'mesgalleries' ),
-					'singular_name'              => __( 'Mot-clé photo', 'mesgalleries' ),
-					'menu_name'                  => __( 'Mots-clés photo', 'mesgalleries' ),
-					'search_items'               => __( 'Rechercher des mots-clés', 'mesgalleries' ),
-					'all_items'                  => __( 'Tous les mots-clés', 'mesgalleries' ),
-					'edit_item'                  => __( 'Modifier le mot-clé', 'mesgalleries' ),
-					'update_item'                => __( 'Mettre à jour le mot-clé', 'mesgalleries' ),
-					'add_new_item'               => __( 'Ajouter un mot-clé', 'mesgalleries' ),
-					'new_item_name'              => __( 'Nom du nouveau mot-clé', 'mesgalleries' ),
-					'separate_items_with_commas' => __( 'Séparez les mots-clés par des virgules', 'mesgalleries' ),
-					'add_or_remove_items'        => __( 'Ajouter ou retirer des mots-clés', 'mesgalleries' ),
-					'choose_from_most_used'      => __( 'Choisir parmi les plus utilisés', 'mesgalleries' ),
-					'not_found'                  => __( 'Aucun mot-clé trouvé.', 'mesgalleries' ),
+					'name'                       => __( 'Mots-clés photo', 'mesgaleries' ),
+					'singular_name'              => __( 'Mot-clé photo', 'mesgaleries' ),
+					'menu_name'                  => __( 'Mots-clés photo', 'mesgaleries' ),
+					'search_items'               => __( 'Rechercher des mots-clés', 'mesgaleries' ),
+					'all_items'                  => __( 'Tous les mots-clés', 'mesgaleries' ),
+					'edit_item'                  => __( 'Modifier le mot-clé', 'mesgaleries' ),
+					'update_item'                => __( 'Mettre à jour le mot-clé', 'mesgaleries' ),
+					'add_new_item'               => __( 'Ajouter un mot-clé', 'mesgaleries' ),
+					'new_item_name'              => __( 'Nom du nouveau mot-clé', 'mesgaleries' ),
+					'separate_items_with_commas' => __( 'Séparez les mots-clés par des virgules', 'mesgaleries' ),
+					'add_or_remove_items'        => __( 'Ajouter ou retirer des mots-clés', 'mesgaleries' ),
+					'choose_from_most_used'      => __( 'Choisir parmi les plus utilisés', 'mesgaleries' ),
+					'not_found'                  => __( 'Aucun mot-clé trouvé.', 'mesgaleries' ),
 				),
 				// « public » est requis pour que WordPress affiche le champ dans la fenêtre des médias ;
 				// aucune page publique n'est créée (pas de réécriture ni de query var).
@@ -104,14 +104,14 @@ class PostTypes {
 			'attachment',
 			array(
 				'labels'                => array(
-					'name'          => __( 'Dossiers de la photothèque', 'mesgalleries' ),
-					'singular_name' => __( 'Dossier', 'mesgalleries' ),
-					'menu_name'     => __( 'Dossiers photo', 'mesgalleries' ),
-					'all_items'     => __( 'Tous les dossiers', 'mesgalleries' ),
-					'edit_item'     => __( 'Modifier le dossier', 'mesgalleries' ),
-					'add_new_item'  => __( 'Ajouter un dossier', 'mesgalleries' ),
-					'parent_item'   => __( 'Dossier parent', 'mesgalleries' ),
-					'not_found'     => __( 'Aucun dossier.', 'mesgalleries' ),
+					'name'          => __( 'Dossiers de la photothèque', 'mesgaleries' ),
+					'singular_name' => __( 'Dossier', 'mesgaleries' ),
+					'menu_name'     => __( 'Dossiers photo', 'mesgaleries' ),
+					'all_items'     => __( 'Tous les dossiers', 'mesgaleries' ),
+					'edit_item'     => __( 'Modifier le dossier', 'mesgaleries' ),
+					'add_new_item'  => __( 'Ajouter un dossier', 'mesgaleries' ),
+					'parent_item'   => __( 'Dossier parent', 'mesgaleries' ),
+					'not_found'     => __( 'Aucun dossier.', 'mesgaleries' ),
 				),
 				'public'                => false,
 				'show_ui'               => true,

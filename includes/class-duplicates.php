@@ -11,10 +11,10 @@
  * Les empreintes sont calculées par lots (AJAX) et mémorisées dans la métadonnée « _mg_hash »
  * de chaque média (recalculées si le fichier change). Rien n'est supprimé automatiquement.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -31,14 +31,14 @@ class Duplicates {
 	 */
 	public function __construct() {
 		add_action( 'add_meta_boxes_' . PostTypes::GALLERY, array( $this, 'meta_box' ) );
-		add_action( 'wp_ajax_mesgalleries_dupes', array( $this, 'ajax' ) );
+		add_action( 'wp_ajax_mesgaleries_dupes', array( $this, 'ajax' ) );
 	}
 
 	/**
 	 * Boîte « Doublons ».
 	 */
 	public function meta_box() {
-		add_meta_box( 'mg-dupes', __( 'Doublons', 'mesgalleries' ), array( $this, 'box' ), null, 'normal', 'low' );
+		add_meta_box( 'mg-dupes', __( 'Doublons', 'mesgaleries' ), array( $this, 'box' ), null, 'normal', 'low' );
 	}
 
 	/**
@@ -48,20 +48,20 @@ class Duplicates {
 	 */
 	public function box( $post ) {
 		if ( 'auto-draft' === $post->post_status ) {
-			echo '<p>' . esc_html__( 'Enregistrez la galerie pour pouvoir y chercher des doublons.', 'mesgalleries' ) . '</p>';
+			echo '<p>' . esc_html__( 'Enregistrez la galerie pour pouvoir y chercher des doublons.', 'mesgaleries' ) . '</p>';
 			return;
 		}
 		?>
-		<p><?php esc_html_e( 'Repère les fichiers identiques et les photos qui se ressemblent (même photo scannée deux fois, recadrée légèrement ou enregistrée à une autre taille). La recherche porte sur la galerie telle qu’elle est enregistrée.', 'mesgalleries' ); ?></p>
+		<p><?php esc_html_e( 'Repère les fichiers identiques et les photos qui se ressemblent (même photo scannée deux fois, recadrée légèrement ou enregistrée à une autre taille). La recherche porte sur la galerie telle qu’elle est enregistrée.', 'mesgaleries' ); ?></p>
 		<p class="mg-dupes-options">
-			<label for="mg-dupes-level"><?php esc_html_e( 'Ressemblance :', 'mesgalleries' ); ?></label>
+			<label for="mg-dupes-level"><?php esc_html_e( 'Ressemblance :', 'mesgaleries' ); ?></label>
 			<select id="mg-dupes-level">
-				<option value="3"><?php esc_html_e( 'Quasi identiques seulement', 'mesgalleries' ); ?></option>
-				<option value="6" selected><?php esc_html_e( 'Très ressemblantes (conseillé)', 'mesgalleries' ); ?></option>
-				<option value="10"><?php esc_html_e( 'Ressemblantes (plus de résultats, à vérifier)', 'mesgalleries' ); ?></option>
+				<option value="3"><?php esc_html_e( 'Quasi identiques seulement', 'mesgaleries' ); ?></option>
+				<option value="6" selected><?php esc_html_e( 'Très ressemblantes (conseillé)', 'mesgaleries' ); ?></option>
+				<option value="10"><?php esc_html_e( 'Ressemblantes (plus de résultats, à vérifier)', 'mesgaleries' ); ?></option>
 			</select>
-			<label><input type="checkbox" id="mg-dupes-names" value="1"> <?php esc_html_e( 'Comparer aussi les noms de fichiers', 'mesgalleries' ); ?></label>
-			<button type="button" class="button button-primary" id="mg-dupes-run" data-gallery="<?php echo (int) $post->ID; ?>"><?php esc_html_e( 'Rechercher les doublons', 'mesgalleries' ); ?></button>
+			<label><input type="checkbox" id="mg-dupes-names" value="1"> <?php esc_html_e( 'Comparer aussi les noms de fichiers', 'mesgaleries' ); ?></label>
+			<button type="button" class="button button-primary" id="mg-dupes-run" data-gallery="<?php echo (int) $post->ID; ?>"><?php esc_html_e( 'Rechercher les doublons', 'mesgaleries' ); ?></button>
 		</p>
 		<progress id="mg-dupes-progress" max="100" value="0" hidden style="width:100%"></progress>
 		<div id="mg-dupes-status" class="mg-dupes-status" aria-live="polite"></div>
@@ -81,7 +81,7 @@ class Duplicates {
 		$names   = isset( $_POST['names'] ) && '1' === $_POST['names'];
 		// phpcs:enable
 		if ( ! $gallery || PostTypes::GALLERY !== get_post_type( $gallery ) || ! current_user_can( 'edit_post', $gallery ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 
 		$ids   = array_slice( Query::attachment_ids( $gallery, Settings::get( $gallery ) ), 0, self::MAX_ITEMS );

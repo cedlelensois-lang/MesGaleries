@@ -1,14 +1,14 @@
 <?php
 /**
  * « Utilisée dans » : pages, articles et widgets où chaque galerie est insérée
- * (code court [mesgallery id="…"] / [mesgalleries id="…"] ou bloc MesGalleries).
+ * (code court [mesgalerie id="…"], ou ancien nom [mesgallery …], ou bloc MesGaleries).
  *
  * Le résultat est mis en cache et recalculé dès qu'un contenu est enregistré ou supprimé.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Usage {
 
-	const CACHE = 'mesgalleries_usage';
+	const CACHE = 'mesgaleries_usage';
 
 	/**
 	 * Hooks (administration).
@@ -61,7 +61,7 @@ class Usage {
 				WHERE post_status IN ('publish','future','draft','pending','private')
 				AND post_type NOT IN ({$ph})
 				AND ( post_content LIKE %s OR post_content LIKE %s )",
-				array_merge( $excluded, array( '%[mesgallery%', '%wp:mesgalleries/gallery%' ) )
+				array_merge( $excluded, array( '%[mesgal%', '%wp:mesgalleries/gallery%' ) )
 			)
 		);
 		// phpcs:enable
@@ -93,9 +93,9 @@ class Usage {
 				}
 				foreach ( self::ids_in( (string) $widget['content'] ) as $gid ) {
 					$map[ $gid ][ 'w' . $num ] = array(
-						'type'   => __( 'Widget', 'mesgalleries' ),
+						'type'   => __( 'Widget', 'mesgaleries' ),
 						'id'     => 0,
-						'title'  => __( 'Zone de widgets', 'mesgalleries' ),
+						'title'  => __( 'Zone de widgets', 'mesgaleries' ),
 						'status' => 'publish',
 						'edit'   => admin_url( 'widgets.php' ),
 						'view'   => '',
@@ -120,7 +120,7 @@ class Usage {
 	public static function ids_in( string $content ): array {
 		$ids = array();
 		// Codes courts (y compris dans un bloc « Code court » ou un bloc classique).
-		if ( preg_match_all( '/\[mesgaller(?:y|ies)\b([^\]]*)\]/i', $content, $m ) ) {
+		if ( preg_match_all( '/\[mesgal(?:erie|eries|lery|leries)\b([^\]]*)\]/i', $content, $m ) ) {
 			foreach ( $m[1] as $atts ) {
 				$parsed = shortcode_parse_atts( $atts );
 				if ( is_array( $parsed ) && ! empty( $parsed['id'] ) ) {
@@ -128,7 +128,7 @@ class Usage {
 				}
 			}
 		}
-		// Blocs MesGalleries : <!-- wp:mesgalleries/gallery {"id":12,…} /-->.
+		// Blocs MesGaleries : <!-- wp:mesgalleries/gallery {"id":12,…} /-->.
 		if ( preg_match_all( '#<!--\s+wp:mesgalleries/gallery\s+(\{.*?\})\s+/?-->#s', $content, $m ) ) {
 			foreach ( $m[1] as $json ) {
 				$attrs = json_decode( $json, true );
@@ -148,16 +148,16 @@ class Usage {
 	 */
 	private static function list_html( array $list, bool $compact ): string {
 		$statuses = array(
-			'draft'   => __( 'brouillon', 'mesgalleries' ),
-			'pending' => __( 'en attente', 'mesgalleries' ),
-			'private' => __( 'privé', 'mesgalleries' ),
-			'future'  => __( 'planifié', 'mesgalleries' ),
+			'draft'   => __( 'brouillon', 'mesgaleries' ),
+			'pending' => __( 'en attente', 'mesgaleries' ),
+			'private' => __( 'privé', 'mesgaleries' ),
+			'future'  => __( 'planifié', 'mesgaleries' ),
 		);
 		$html = '<ul class="mg-usage">';
 		foreach ( $list as $i => $item ) {
 			if ( $compact && $i >= 4 ) {
 				/* translators: %d: nombre de contenus supplémentaires */
-				$html .= '<li class="mg-usage-more">' . esc_html( sprintf( __( '+ %d autre(s)', 'mesgalleries' ), count( $list ) - 4 ) ) . '</li>';
+				$html .= '<li class="mg-usage-more">' . esc_html( sprintf( __( '+ %d autre(s)', 'mesgaleries' ), count( $list ) - 4 ) ) . '</li>';
 				break;
 			}
 			$html .= '<li>';
@@ -173,7 +173,7 @@ class Usage {
 				$html .= ' <span class="mg-usage-meta">(' . esc_html( implode( ', ', $extra ) ) . ')</span>';
 			}
 			if ( '' !== $item['view'] ) {
-				$html .= ' <a class="mg-usage-view" href="' . esc_url( $item['view'] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( sprintf( /* translators: %s: titre */ __( 'Voir « %s »', 'mesgalleries' ), $item['title'] ) ) . '"><span class="dashicons dashicons-external" aria-hidden="true"></span></a>';
+				$html .= ' <a class="mg-usage-view" href="' . esc_url( $item['view'] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( sprintf( /* translators: %s: titre */ __( 'Voir « %s »', 'mesgaleries' ), $item['title'] ) ) . '"><span class="dashicons dashicons-external" aria-hidden="true"></span></a>';
 			}
 			$html .= '</li>';
 		}
@@ -190,11 +190,11 @@ class Usage {
 		foreach ( $cols as $key => $label ) {
 			$out[ $key ] = $label;
 			if ( 'mg_shortcode' === $key ) {
-				$out['mg_usage'] = __( 'Utilisée dans', 'mesgalleries' );
+				$out['mg_usage'] = __( 'Utilisée dans', 'mesgaleries' );
 			}
 		}
 		if ( ! isset( $out['mg_usage'] ) ) {
-			$out['mg_usage'] = __( 'Utilisée dans', 'mesgalleries' );
+			$out['mg_usage'] = __( 'Utilisée dans', 'mesgaleries' );
 		}
 		return $out;
 	}
@@ -211,7 +211,7 @@ class Usage {
 		}
 		$map = self::map();
 		if ( empty( $map[ (int) $post_id ] ) ) {
-			echo '<span class="mg-usage-none" aria-label="' . esc_attr__( 'Utilisée nulle part', 'mesgalleries' ) . '">—</span>';
+			echo '<span class="mg-usage-none" aria-label="' . esc_attr__( 'Utilisée nulle part', 'mesgaleries' ) . '">—</span>';
 			return;
 		}
 		echo self::list_html( $map[ (int) $post_id ], true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans list_html().
@@ -221,7 +221,7 @@ class Usage {
 	 * Boîte latérale sur l'écran de la galerie.
 	 */
 	public function meta_box() {
-		add_meta_box( 'mg-usage', __( 'Utilisée dans', 'mesgalleries' ), array( $this, 'box' ), null, 'side', 'default' );
+		add_meta_box( 'mg-usage', __( 'Utilisée dans', 'mesgaleries' ), array( $this, 'box' ), null, 'side', 'default' );
 	}
 
 	/**
@@ -232,7 +232,7 @@ class Usage {
 	public function box( $post ) {
 		$map = self::map();
 		if ( empty( $map[ (int) $post->ID ] ) ) {
-			echo '<p>' . esc_html__( 'Cette galerie n’est insérée dans aucune page, aucun article ni aucun widget pour l’instant.', 'mesgalleries' ) . '</p>';
+			echo '<p>' . esc_html__( 'Cette galerie n’est insérée dans aucune page, aucun article ni aucun widget pour l’instant.', 'mesgaleries' ) . '</p>';
 			return;
 		}
 		echo self::list_html( $map[ (int) $post->ID ], false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans list_html().

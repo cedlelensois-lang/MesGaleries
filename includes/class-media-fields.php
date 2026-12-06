@@ -5,10 +5,10 @@
  * Les mots-clés photo, eux, apparaissent automatiquement dans la fenêtre
  * des médias (champ géré par WordPress pour les taxonomies de pièces jointes).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,10 +38,10 @@ class MediaFields {
 			return $fields;
 		}
 		$fields['mg_url'] = array(
-			'label' => __( 'Lien personnalisé (MesGalleries)', 'mesgalleries' ),
+			'label' => __( 'Lien personnalisé (MesGaleries)', 'mesgaleries' ),
 			'input' => 'text',
 			'value' => (string) get_post_meta( $post->ID, self::META_URL, true ), // Échappé par WordPress à l'affichage.
-			'helps' => __( 'Utilisé quand une galerie est réglée sur « URL personnalisée ».', 'mesgalleries' ),
+			'helps' => __( 'Utilisé quand une galerie est réglée sur « URL personnalisée ».', 'mesgaleries' ),
 		);
 		return $fields;
 	}

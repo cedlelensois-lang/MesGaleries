@@ -2,10 +2,10 @@
 /**
  * Affichage public d'une galerie (code court et bloc).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ class Renderer {
 	private static $instances = array();
 
 	/**
-	 * Code court [mesgallery id="123"].
+	 * Code court [mesgalerie id="123"].
 	 *
 	 * @param array|string $atts Attributs.
 	 */
@@ -48,7 +48,7 @@ class Renderer {
 	/**
 	 * Réglages imposés à l'insertion (code court ou bloc), validés par le schéma.
 	 *
-	 * Exemple : [mesgallery id="12" layout="slideshow"] ou [mesgallery id="12" layout="grid" columns="4" per_page="12"].
+	 * Exemple : [mesgalerie id="12" layout="slideshow"] ou [mesgalerie id="12" layout="grid" columns="4" per_page="12"].
 	 *
 	 * @param mixed $layout   Mise en page.
 	 * @param mixed $columns  Colonnes (auto, 1-6).
@@ -112,7 +112,7 @@ class Renderer {
 			return '<p class="mesgallery-notice">' . esc_html(
 				sprintf(
 					/* translators: %s: titre de la galerie */
-					__( 'MesGalleries : la galerie « %s » est dans la corbeille. Elle n’est pas affichée (ce message n’est visible que par les administrateurs).', 'mesgalleries' ),
+					__( 'MesGaleries : la galerie « %s » est dans la corbeille. Elle n’est pas affichée (ce message n’est visible que par les administrateurs).', 'mesgaleries' ),
 					get_the_title( $post )
 				)
 			) . '</p>';
@@ -124,7 +124,7 @@ class Renderer {
 			$notice = '<p class="mesgallery-notice">' . esc_html(
 				sprintf(
 					/* translators: %s: titre de la galerie */
-					__( 'MesGalleries : la galerie « %s » n’est pas publiée. Vous la voyez parce que vous pouvez la modifier ; les visiteurs ne la voient pas.', 'mesgalleries' ),
+					__( 'MesGaleries : la galerie « %s » n’est pas publiée. Vous la voyez parce que vous pouvez la modifier ; les visiteurs ne la voient pas.', 'mesgaleries' ),
 					get_the_title( $post )
 				)
 			) . '</p>';
@@ -137,7 +137,7 @@ class Renderer {
 		Thumbnails::$missing = false;
 		$ids = Query::attachment_ids( $id, $s );
 		if ( ! $ids ) {
-			return $can_edit ? '<p class="mesgallery-empty">' . esc_html__( 'MesGalleries : cette galerie ne contient aucune image pour le moment.', 'mesgalleries' ) . '</p>' : '';
+			return $can_edit ? '<p class="mesgallery-empty">' . esc_html__( 'MesGaleries : cette galerie ne contient aucune image pour le moment.', 'mesgaleries' ) . '</p>' : '';
 		}
 
 		$layout = $s['layout'];
@@ -188,14 +188,14 @@ class Renderer {
 		}
 
 		// Ressources.
-		wp_enqueue_style( 'mesgalleries' );
-		wp_enqueue_script( 'mesgalleries' );
+		wp_enqueue_style( 'mesgaleries' );
+		wp_enqueue_script( 'mesgaleries' );
 
 		self::$instances[ $id ] = ( self::$instances[ $id ] ?? 0 ) + 1;
 		if ( 1 === self::$instances[ $id ] ) {
 			$css = Settings::sanitize_css( get_post_meta( $id, Settings::META_CSS, true ) );
 			if ( '' !== $css ) {
-				wp_add_inline_style( 'mesgalleries', $css );
+				wp_add_inline_style( 'mesgaleries', $css );
 			}
 		}
 		$dom_id = 'mesgallery-' . $id . ( self::$instances[ $id ] > 1 ? '-' . self::$instances[ $id ] : '' );
@@ -306,10 +306,10 @@ class Renderer {
 		);
 		$html .= self::filters_html( $terms_used, $s );
 		if ( $s['slideshow_link'] && 'lightbox' === $s['link'] && $index > 1 ) {
-			$html .= '<p class="mg-toolbar"><button type="button" class="mg-slideshow-link" hidden><span aria-hidden="true">&#9654;</span> ' . esc_html__( 'Diaporama', 'mesgalleries' ) . '</button></p>';
+			$html .= '<p class="mg-toolbar"><button type="button" class="mg-slideshow-link" hidden><span aria-hidden="true">&#9654;</span> ' . esc_html__( 'Diaporama', 'mesgaleries' ) . '</button></p>';
 		}
 		if ( $s['search_enabled'] ) {
-			$html .= '<div class="mg-search"><input type="search" class="mg-search-input" placeholder="' . esc_attr__( 'Rechercher dans la galerie…', 'mesgalleries' ) . '" aria-label="' . esc_attr__( 'Rechercher dans la galerie', 'mesgalleries' ) . '"><span class="mg-search-status" aria-live="polite"></span></div>';
+			$html .= '<div class="mg-search"><input type="search" class="mg-search-input" placeholder="' . esc_attr__( 'Rechercher dans la galerie…', 'mesgaleries' ) . '" aria-label="' . esc_attr__( 'Rechercher dans la galerie', 'mesgaleries' ) . '"><span class="mg-search-status" aria-live="polite"></span></div>';
 		}
 		if ( in_array( $layout, self::STAGE_LAYOUTS, true ) && $first ) {
 			$html .= self::stage_html( $first, $s, $index );
@@ -317,9 +317,9 @@ class Renderer {
 
 		if ( 'carousel' === $layout ) {
 			$html .= '<div class="mg-carousel">';
-			$html .= '<button type="button" class="mg-carousel-btn mg-carousel-prev" aria-label="' . esc_attr__( 'Images précédentes', 'mesgalleries' ) . '"><span aria-hidden="true">&#8249;</span></button>';
+			$html .= '<button type="button" class="mg-carousel-btn mg-carousel-prev" aria-label="' . esc_attr__( 'Images précédentes', 'mesgaleries' ) . '"><span aria-hidden="true">&#8249;</span></button>';
 			$html .= '<div class="mg-items" tabindex="0" role="list">' . $items_html . '</div>';
-			$html .= '<button type="button" class="mg-carousel-btn mg-carousel-next" aria-label="' . esc_attr__( 'Images suivantes', 'mesgalleries' ) . '"><span aria-hidden="true">&#8250;</span></button>';
+			$html .= '<button type="button" class="mg-carousel-btn mg-carousel-next" aria-label="' . esc_attr__( 'Images suivantes', 'mesgaleries' ) . '"><span aria-hidden="true">&#8250;</span></button>';
 			$html .= '</div>';
 		} else {
 			$html .= '<div class="mg-items" role="list">' . $items_html . '</div>';
@@ -342,7 +342,7 @@ class Renderer {
 			Warmup::schedule( $id );
 		}
 
-		return (string) apply_filters( 'mesgalleries_gallery_html', $notice . $html, $id, $s );
+		return (string) apply_filters( 'mesgaleries_gallery_html', $notice . $html, $id, $s );
 	}
 
 	/**
@@ -563,12 +563,12 @@ class Renderer {
 
 		if ( 'single' === $s['layout'] && 0 === $index && $total > 1 ) {
 			/* translators: %d: nombre de photos */
-			$inner .= '<span class="mg-count">' . esc_html( sprintf( _n( '%d photo', '%d photos', $total, 'mesgalleries' ), $total ) ) . '</span>';
+			$inner .= '<span class="mg-count">' . esc_html( sprintf( _n( '%d photo', '%d photos', $total, 'mesgaleries' ), $total ) ) . '</span>';
 		}
 
 		if ( '' !== $item['href'] ) {
 			$is_lb = 'lightbox' === $s['link'];
-			$label = '' !== $item['title'] ? $item['title'] : ( '' !== $item['alt'] ? $item['alt'] : __( 'Ouvrir l’image', 'mesgalleries' ) );
+			$label = '' !== $item['title'] ? $item['title'] : ( '' !== $item['alt'] ? $item['alt'] : __( 'Ouvrir l’image', 'mesgaleries' ) );
 			$a     = '<a class="mg-link' . ( $is_lb ? ' mg-open' : '' ) . '" href="' . esc_url( $item['href'] ) . '"';
 			if ( $is_lb ) {
 				$a .= sprintf(
@@ -614,7 +614,7 @@ class Renderer {
 	private static function stage_html( array $item, array $s, int $total ): string {
 		$st     = $item['stage'];
 		$layout = $s['layout'];
-		$html   = '<div class="mg-stage" tabindex="0" role="region" aria-roledescription="' . esc_attr__( 'diaporama', 'mesgalleries' ) . '" aria-label="' . esc_attr__( 'Image principale de la galerie (flèches gauche et droite pour naviguer)', 'mesgalleries' ) . '">';
+		$html   = '<div class="mg-stage" tabindex="0" role="region" aria-roledescription="' . esc_attr__( 'diaporama', 'mesgaleries' ) . '" aria-label="' . esc_attr__( 'Image principale de la galerie (flèches gauche et droite pour naviguer)', 'mesgaleries' ) . '">';
 		$html  .= '<div class="mg-stage-frame">';
 		$html  .= sprintf(
 			'<img class="mg-stage-img is-in" src="%1$s"%2$s sizes="100vw" width="%3$d" height="%4$d" alt="%5$s" decoding="async" fetchpriority="high">',
@@ -626,8 +626,8 @@ class Renderer {
 		);
 		$html .= '</div>';
 		if ( $total > 1 ) {
-			$html .= '<button type="button" class="mg-stage-btn mg-stage-prev" aria-label="' . esc_attr__( 'Image précédente', 'mesgalleries' ) . '"><span aria-hidden="true">&#8249;</span></button>';
-			$html .= '<button type="button" class="mg-stage-btn mg-stage-next" aria-label="' . esc_attr__( 'Image suivante', 'mesgalleries' ) . '"><span aria-hidden="true">&#8250;</span></button>';
+			$html .= '<button type="button" class="mg-stage-btn mg-stage-prev" aria-label="' . esc_attr__( 'Image précédente', 'mesgaleries' ) . '"><span aria-hidden="true">&#8249;</span></button>';
+			$html .= '<button type="button" class="mg-stage-btn mg-stage-next" aria-label="' . esc_attr__( 'Image suivante', 'mesgaleries' ) . '"><span aria-hidden="true">&#8250;</span></button>';
 		}
 		$show_caption = 'none' !== $s['caption_position'];
 		$html        .= '<div class="mg-stage-caption"' . ( $show_caption && ( '' !== $item['title'] || '' !== $item['desc'] ) ? '' : ' hidden' ) . ' data-mg-show="' . ( $show_caption ? '1' : '0' ) . '">';
@@ -637,10 +637,10 @@ class Renderer {
 			$html .= '<div class="mg-stage-bar">';
 			$html .= '<span class="mg-stage-counter" aria-live="polite">1 / ' . (int) $total . '</span>';
 			if ( 'browser' !== $layout ) {
-				$html .= '<button type="button" class="mg-stage-play" aria-pressed="false"><span class="mg-stage-play-icon" aria-hidden="true"></span><span class="screen-reader-text mg-sr">' . esc_html__( 'Lecture / pause', 'mesgalleries' ) . '</span></button>';
+				$html .= '<button type="button" class="mg-stage-play" aria-pressed="false"><span class="mg-stage-play-icon" aria-hidden="true"></span><span class="screen-reader-text mg-sr">' . esc_html__( 'Lecture / pause', 'mesgaleries' ) . '</span></button>';
 			}
 			if ( 'slideshow' === $layout && $total <= 30 ) {
-				$html .= '<span class="mg-stage-dots" role="group" aria-label="' . esc_attr__( 'Choisir une image', 'mesgalleries' ) . '"></span>';
+				$html .= '<span class="mg-stage-dots" role="group" aria-label="' . esc_attr__( 'Choisir une image', 'mesgaleries' ) . '"></span>';
 			}
 			$html .= '</div>';
 		}
@@ -677,9 +677,9 @@ class Renderer {
 			}
 		);
 
-		$all        = '' !== $s['filter_all'] ? $s['filter_all'] : __( 'Tout', 'mesgalleries' );
+		$all        = '' !== $s['filter_all'] ? $s['filter_all'] : __( 'Tout', 'mesgaleries' );
 		$cloud_only = 'tagcloud' === $s['layout'] && ! $s['cloud_show_all'];
-		$html       = '<div class="mg-filters mg-filters-' . esc_attr( $s['filter_align'] ) . ( 'cloud' === $s['filter_style'] ? ' mg-filters-cloud' : '' ) . '" role="group" aria-label="' . esc_attr__( 'Filtrer la galerie', 'mesgalleries' ) . '">';
+		$html       = '<div class="mg-filters mg-filters-' . esc_attr( $s['filter_align'] ) . ( 'cloud' === $s['filter_style'] ? ' mg-filters-cloud' : '' ) . '" role="group" aria-label="' . esc_attr__( 'Filtrer la galerie', 'mesgaleries' ) . '">';
 		if ( ! $cloud_only ) {
 			$html .= '<a class="mg-filter is-active" href="' . esc_url( remove_query_arg( 'mgtag' ) ) . '" data-mg-filter="" aria-current="true">' . esc_html( $all ) . '</a>';
 		}
@@ -703,7 +703,7 @@ class Renderer {
 		}
 		$html .= '</div>';
 		if ( 'tagcloud' === $s['layout'] ) {
-			$html .= '<p class="mg-cloud-hint"' . ( $cloud_only ? '' : ' hidden' ) . '>' . esc_html__( 'Cliquez sur un mot-clé pour afficher ses photos.', 'mesgalleries' ) . '</p>';
+			$html .= '<p class="mg-cloud-hint"' . ( $cloud_only ? '' : ' hidden' ) . '>' . esc_html__( 'Cliquez sur un mot-clé pour afficher ses photos.', 'mesgaleries' ) . '</p>';
 			$html .= '<h3 class="mg-cloud-title" hidden tabindex="-1"></h3>';
 		}
 		return $html;

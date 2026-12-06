@@ -6,10 +6,10 @@
  * les tailles déjà préparées par WordPress et une tâche est programmée pour créer les miniatures
  * par petits lots. Elle se reprogramme tant qu'il en reste (au plus quelques fois par galerie).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Warmup {
 
-	const HOOK      = 'mesgalleries_warm';
+	const HOOK      = 'mesgaleries_warm';
 	const MAX_RUNS  = 30;
 
 	/**

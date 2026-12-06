@@ -2,12 +2,12 @@
 /**
  * Génération et cache des miniatures aux dimensions exactes de chaque galerie.
  *
- * Les fichiers sont créés à la demande dans wp-content/uploads/mesgalleries/.
+ * Les fichiers sont créés à la demande dans wp-content/uploads/mesgaleries/.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,6 +17,7 @@ defined( 'ABSPATH' ) || exit;
 class Thumbnails {
 
 	const META = '_mg_thumbs';
+	// Nom de dossier hérité de l'ancien nom de l'extension, conservé : les miniatures déjà créées restent valides.
 	const DIR  = 'mesgalleries';
 
 	/**
@@ -54,8 +55,8 @@ class Thumbnails {
 		if ( null === self::$started ) {
 			self::$started = microtime( true );
 		}
-		$max_count = self::$warming ? 40 : (int) apply_filters( 'mesgalleries_max_generate_per_request', 8 );
-		$max_time  = self::$warming ? 12.0 : (float) apply_filters( 'mesgalleries_max_generate_seconds', 5 );
+		$max_count = self::$warming ? 40 : (int) apply_filters( 'mesgaleries_max_generate_per_request', 8 );
+		$max_time  = self::$warming ? 12.0 : (float) apply_filters( 'mesgaleries_max_generate_seconds', 5 );
 		return self::$generated < $max_count && ( microtime( true ) - self::$started ) < $max_time;
 	}
 
@@ -161,7 +162,7 @@ class Thumbnails {
 		// Pendant une visite, on ne crée jamais de miniature : le traitement d'image peut faire couper
 		// la page par l'hébergeur. On sert la taille WordPress la plus proche et on signale le manque ;
 		// la création se fait en arrière-plan (tâche programmée) ou via « Préparer les miniatures ».
-		if ( ! self::$warming && ! apply_filters( 'mesgalleries_generate_on_view', false ) ) {
+		if ( ! self::$warming && ! apply_filters( 'mesgaleries_generate_on_view', false ) ) {
 			self::$missing = true;
 			return self::fallback( $id, $w, $h );
 		}

@@ -1,5 +1,5 @@
 /**
- * Bloc « MesGalleries » (JavaScript natif, sans compilation).
+ * Bloc « MesGaleries » (JavaScript natif, sans compilation).
  */
 ( function ( wp ) {
 	'use strict';
@@ -31,14 +31,14 @@
 				};
 			}, [] );
 
-			var options = [ { value: 0, label: __( '— Choisir une galerie —', 'mesgalleries' ) } ];
+			var options = [ { value: 0, label: __( '— Choisir une galerie —', 'mesgaleries' ) } ];
 			( data.galleries || [] ).forEach( function ( g ) {
 				var title = ( g.title && ( g.title.raw || g.title.rendered ) ) || ( '#' + g.id );
 				options.push( { value: g.id, label: title + ( g.status !== 'publish' ? ' (' + g.status + ')' : '' ) } );
 			} );
 
 			var select = el( c.SelectControl, {
-				label: __( 'Galerie', 'mesgalleries' ),
+				label: __( 'Galerie', 'mesgaleries' ),
 				value: id,
 				options: options,
 				onChange: function ( v ) {
@@ -48,20 +48,20 @@
 				__next40pxDefaultSize: true
 			} );
 
-			var layouts = ( window.MesGalleriesBlock && window.MesGalleriesBlock.layouts ) || {};
-			var layoutOptions = [ { value: '', label: __( 'Comme réglé dans la galerie', 'mesgalleries' ) } ];
+			var layouts = ( window.MesGaleriesBlock && window.MesGaleriesBlock.layouts ) || {};
+			var layoutOptions = [ { value: '', label: __( 'Comme réglé dans la galerie', 'mesgaleries' ) } ];
 			Object.keys( layouts ).forEach( function ( k ) {
 				layoutOptions.push( { value: k, label: layouts[ k ] } );
 			} );
-			var colOptions = [ { value: '', label: __( 'Comme réglé dans la galerie', 'mesgalleries' ) }, { value: 'auto', label: __( 'Auto', 'mesgalleries' ) } ];
+			var colOptions = [ { value: '', label: __( 'Comme réglé dans la galerie', 'mesgaleries' ) }, { value: 'auto', label: __( 'Auto', 'mesgaleries' ) } ];
 			for ( var n = 1; n <= 6; n++ ) {
 				colOptions.push( { value: String( n ), label: String( n ) } );
 			}
 			var layout = props.attributes.layout;
-			var display = id ? el( c.PanelBody, { title: __( 'Affichage pour cette page', 'mesgalleries' ), initialOpen: true },
-				el( 'p', { className: 'components-base-control__help' }, __( 'Ces choix ne s’appliquent qu’à cette insertion ; les réglages de la galerie ne changent pas.', 'mesgalleries' ) ),
+			var display = id ? el( c.PanelBody, { title: __( 'Affichage pour cette page', 'mesgaleries' ), initialOpen: true },
+				el( 'p', { className: 'components-base-control__help' }, __( 'Ces choix ne s’appliquent qu’à cette insertion ; les réglages de la galerie ne changent pas.', 'mesgaleries' ) ),
 				el( c.SelectControl, {
-					label: __( 'Mise en page', 'mesgalleries' ),
+					label: __( 'Mise en page', 'mesgaleries' ),
 					value: layout,
 					options: layoutOptions,
 					onChange: function ( v ) {
@@ -71,7 +71,7 @@
 					__next40pxDefaultSize: true
 				} ),
 				( layout === 'grid' || layout === 'masonry' || ( ! layout ) ) ? el( c.SelectControl, {
-					label: __( 'Colonnes (Grille, Masonry)', 'mesgalleries' ),
+					label: __( 'Colonnes (Grille, Masonry)', 'mesgaleries' ),
 					value: props.attributes.columns,
 					options: colOptions,
 					onChange: function ( v ) {
@@ -83,8 +83,8 @@
 				el( c.TextControl, {
 					type: 'number',
 					min: 0,
-					label: __( 'Images par page', 'mesgalleries' ),
-					help: __( '0 = comme réglé dans la galerie.', 'mesgalleries' ),
+					label: __( 'Images par page', 'mesgaleries' ),
+					help: __( '0 = comme réglé dans la galerie.', 'mesgaleries' ),
 					value: props.attributes.perPage || 0,
 					onChange: function ( v ) {
 						props.setAttributes( { perPage: Math.max( 0, parseInt( v, 10 ) || 0 ) } );
@@ -96,13 +96,13 @@
 
 			var inspector = el( InspectorControls, null,
 				display,
-				el( c.PanelBody, { title: __( 'Galerie', 'mesgalleries' ) },
+				el( c.PanelBody, { title: __( 'Galerie', 'mesgaleries' ) },
 					select,
 					id ? el( 'p', { style: { marginTop: '12px' } },
-						el( c.ExternalLink, { href: editUrl( id ) }, __( 'Modifier la galerie et ses réglages', 'mesgalleries' ) )
+						el( c.ExternalLink, { href: editUrl( id ) }, __( 'Modifier la galerie et ses réglages', 'mesgaleries' ) )
 					) : null,
 					el( 'p', null,
-						el( c.ExternalLink, { href: 'post-new.php?post_type=mg_gallery' }, __( 'Créer une nouvelle galerie', 'mesgalleries' ) )
+						el( c.ExternalLink, { href: 'post-new.php?post_type=mg_gallery' }, __( 'Créer une nouvelle galerie', 'mesgaleries' ) )
 					)
 				)
 			);
@@ -112,8 +112,8 @@
 					inspector,
 					el( c.Placeholder, {
 						icon: 'format-gallery',
-						label: 'MesGalleries',
-						instructions: __( 'Choisissez la galerie à afficher.', 'mesgalleries' )
+						label: 'MesGaleries',
+						instructions: __( 'Choisissez la galerie à afficher.', 'mesgaleries' )
 					}, data.loading ? el( c.Spinner ) : select )
 				);
 			}
@@ -124,7 +124,7 @@
 					el( c.ToolbarGroup, null,
 						el( c.ToolbarButton, {
 							icon: 'edit',
-							label: __( 'Changer de galerie', 'mesgalleries' ),
+							label: __( 'Changer de galerie', 'mesgaleries' ),
 							onClick: function () {
 								props.setAttributes( { id: 0 } );
 							}

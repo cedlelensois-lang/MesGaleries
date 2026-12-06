@@ -2,10 +2,10 @@
 /**
  * Résolution de la liste des images d'une galerie.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -70,7 +70,7 @@ class Query {
 					'include_children' => (bool) $source['children'],
 				);
 			}
-			$limit                  = (int) $source['limit'] > 0 ? (int) $source['limit'] : (int) apply_filters( 'mesgalleries_default_tag_limit', 500 );
+			$limit                  = (int) $source['limit'] > 0 ? (int) $source['limit'] : (int) apply_filters( 'mesgaleries_default_tag_limit', 500 );
 			$args['tax_query']      = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 			$args['posts_per_page'] = max( 1, min( Source::MAX_LIMIT, $limit ) );
 			$args                  += self::order_args( $sort, array( 'orderby' => 'date', 'order' => 'DESC' ) );
@@ -108,7 +108,7 @@ class Query {
 		 * @param array $settings   Réglages.
 		 * @param array $source     Source.
 		 */
-		return (array) apply_filters( 'mesgalleries_attachment_ids', $ids, $gallery_id, $settings, $source );
+		return (array) apply_filters( 'mesgaleries_attachment_ids', $ids, $gallery_id, $settings, $source );
 	}
 
 	/**

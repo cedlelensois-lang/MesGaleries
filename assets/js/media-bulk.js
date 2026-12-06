@@ -1,10 +1,10 @@
 /**
- * MesGalleries – mots-clés photo en masse dans la médiathèque.
+ * MesGaleries – mots-clés photo en masse dans la médiathèque.
  */
 ( function ( $ ) {
 	'use strict';
 
-	var cfg = window.MesGalleriesBulk || {};
+	var cfg = window.MesGaleriesBulk || {};
 	var t = cfg.i18n || {};
 
 	function fmt( s, n ) {
@@ -192,7 +192,7 @@
 			var ids = sel.pluck( 'id' );
 			$panel.find( 'button' ).prop( 'disabled', true );
 			$msg.text( t.working );
-			$.post( cfg.ajaxUrl, { action: 'mesgalleries_bulk_tags', nonce: cfg.nonce, op: op, tags: tags, ids: ids } )
+			$.post( cfg.ajaxUrl, { action: 'mesgaleries_bulk_tags', nonce: cfg.nonce, op: op, tags: tags, ids: ids } )
 				.done( function ( r ) {
 					if ( ! r || ! r.success ) {
 						$msg.text( ( r && r.data && r.data.message ) || t.error );

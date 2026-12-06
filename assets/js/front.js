@@ -1,10 +1,10 @@
 /**
- * MesGalleries – galeries et visionneuse (sans dépendance).
+ * MesGaleries – galeries et visionneuse (sans dépendance).
  */
 ( function () {
 	'use strict';
 
-	var L = window.MesGalleriesL10n || {};
+	var L = window.MesGaleriesL10n || {};
 	var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	function toArray( list ) {
@@ -1164,7 +1164,7 @@
 			}
 		} );
 	}
-	window.MesGalleries = { init: init };
+	window.MesGaleries = { init: init };
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', function () {

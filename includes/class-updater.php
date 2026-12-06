@@ -8,13 +8,13 @@
  *
  * - Seule requête externe : https://api.github.com (une fois toutes les 12 heures au plus),
  *   sans aucune donnée du site.
- * - Le fichier installé est la pièce jointe « mesgalleries.zip » de la version GitHub.
- * - Désactivable : define( 'MESGALLERIES_DISABLE_UPDATES', true ); dans wp-config.php.
+ * - Le fichier installé est la pièce jointe « mesgaleries.zip » de la version GitHub.
+ * - Désactivable : define( 'MESGALERIES_DISABLE_UPDATES', true ); dans wp-config.php.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -23,15 +23,15 @@ defined( 'ABSPATH' ) || exit;
  */
 class Updater {
 
-	const REPO      = 'cedlelensois-lang/MesGalleries';
-	const ASSET     = 'mesgalleries.zip';
-	const TRANSIENT = 'mesgalleries_github_release';
+	const REPO      = 'cedlelensois-lang/MesGaleries';
+	const ASSET     = 'mesgaleries.zip';
+	const TRANSIENT = 'mesgaleries_github_release';
 
 	/**
 	 * Hooks.
 	 */
 	public static function init() {
-		if ( defined( 'MESGALLERIES_DISABLE_UPDATES' ) && MESGALLERIES_DISABLE_UPDATES ) {
+		if ( defined( 'MESGALERIES_DISABLE_UPDATES' ) && MESGALERIES_DISABLE_UPDATES ) {
 			return;
 		}
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
@@ -62,7 +62,7 @@ class Updater {
 				'timeout' => 8,
 				'headers' => array(
 					'Accept'     => 'application/vnd.github+json',
-					'User-Agent' => 'MesGalleries/' . MESGALLERIES_VERSION . '; WordPress',
+					'User-Agent' => 'MesGaleries/' . MESGALERIES_VERSION . '; WordPress',
 				),
 			)
 		);
@@ -102,16 +102,16 @@ class Updater {
 	 * @return array|false
 	 */
 	public static function check( $update, $plugin_data, $plugin_file ) {
-		if ( plugin_basename( MESGALLERIES_FILE ) !== $plugin_file ) {
+		if ( plugin_basename( MESGALERIES_FILE ) !== $plugin_file ) {
 			return $update; // Une autre extension hébergée sur GitHub.
 		}
 		$latest = self::latest();
-		if ( ! $latest || version_compare( $latest['version'], MESGALLERIES_VERSION, '<=' ) ) {
+		if ( ! $latest || version_compare( $latest['version'], MESGALERIES_VERSION, '<=' ) ) {
 			return $update;
 		}
 		return array(
 			'id'           => 'https://github.com/' . self::REPO,
-			'slug'         => 'mesgalleries',
+			'slug'         => 'mesgaleries',
 			'plugin'       => $plugin_file,
 			'version'      => $latest['version'],
 			'new_version'  => $latest['version'],
@@ -130,7 +130,7 @@ class Updater {
 	 * @return false|object|array
 	 */
 	public static function details( $result, $action, $args ) {
-		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'mesgalleries' !== $args->slug ) {
+		if ( 'plugin_information' !== $action || empty( $args->slug ) || 'mesgaleries' !== $args->slug ) {
 			return $result;
 		}
 		$latest = self::latest();
@@ -138,8 +138,8 @@ class Updater {
 			return $result;
 		}
 		return (object) array(
-			'name'          => 'MesGalleries',
-			'slug'          => 'mesgalleries',
+			'name'          => 'MesGaleries',
+			'slug'          => 'mesgaleries',
 			'version'       => $latest['version'],
 			'author'        => '<a href="https://malvache.net">Cédric Malvache</a>',
 			'homepage'      => 'https://github.com/' . self::REPO,
@@ -148,7 +148,7 @@ class Updater {
 			'last_updated'  => $latest['date'],
 			'download_link' => $latest['package'],
 			'sections'      => array(
-				'changelog' => '<pre>' . esc_html( $latest['notes'] ) . '</pre><p><a href="' . esc_url( $latest['url'] ) . '">' . esc_html__( 'Voir la version sur GitHub', 'mesgalleries' ) . '</a></p>',
+				'changelog' => '<pre>' . esc_html( $latest['notes'] ) . '</pre><p><a href="' . esc_url( $latest['url'] ) . '">' . esc_html__( 'Voir la version sur GitHub', 'mesgaleries' ) . '</a></p>',
 			),
 		);
 	}

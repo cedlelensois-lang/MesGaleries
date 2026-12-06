@@ -4,9 +4,9 @@
  *
  * Les photos elles-mêmes restent dans la médiathèque. Les mots-clés et dossiers photo sont CONSERVÉS (ce sont des données sur vos
  * photos, réutilisables si l'extension est réinstallée). Pour les supprimer aussi,
- * ajoutez dans wp-config.php : define( 'MESGALLERIES_DELETE_TAGS', true );
+ * ajoutez dans wp-config.php : define( 'MESGALERIES_DELETE_TAGS', true );
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
@@ -14,13 +14,16 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 /**
  * Nettoie un site.
  */
-function mesgalleries_uninstall_site() {
+function mesgaleries_uninstall_site() {
 	global $wpdb;
 
 	// Tâches programmées de préparation des miniatures.
-	wp_unschedule_hook( 'mesgalleries_warm' );
+	wp_unschedule_hook( 'mesgaleries_warm' );
+	wp_unschedule_hook( 'mesgalleries_warm' ); // Ancien nom de l'extension.
 
-	delete_transient( 'mesgalleries_usage' );
+	delete_transient( 'mesgaleries_usage' );
+	delete_site_transient( 'mesgaleries_github_release' );
+	delete_transient( 'mesgalleries_usage' ); // Ancien nom de l'extension.
 	delete_site_transient( 'mesgalleries_github_release' );
 
 	// Galeries.
@@ -47,7 +50,7 @@ function mesgalleries_uninstall_site() {
 	// Miniatures générées.
 	$uploads = wp_upload_dir( null, false );
 	$base    = realpath( $uploads['basedir'] );
-	$dir     = realpath( trailingslashit( $uploads['basedir'] ) . 'mesgalleries' );
+	$dir     = realpath( trailingslashit( $uploads['basedir'] ) . 'mesgalleries' ); // Dossier hérité de l'ancien nom.
 	if ( $base && $dir && 0 === strpos( $dir, $base . DIRECTORY_SEPARATOR ) && is_dir( $dir ) ) {
 		foreach ( (array) glob( $dir . '/*' ) as $file ) {
 			if ( is_file( $file ) ) {
@@ -58,7 +61,7 @@ function mesgalleries_uninstall_site() {
 	}
 
 	// Mots-clés photo (optionnel).
-	if ( defined( 'MESGALLERIES_DELETE_TAGS' ) && MESGALLERIES_DELETE_TAGS ) {
+	if ( defined( 'MESGALERIES_DELETE_TAGS' ) && MESGALERIES_DELETE_TAGS ) {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		$tt_ids = $wpdb->get_col( $wpdb->prepare( "SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy IN (%s, %s)", 'mg_media_tag', 'mg_media_folder' ) );
 		foreach ( $tt_ids as $tt_id ) {
@@ -82,9 +85,9 @@ function mesgalleries_uninstall_site() {
 if ( is_multisite() ) {
 	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $site_id ) {
 		switch_to_blog( $site_id );
-		mesgalleries_uninstall_site();
+		mesgaleries_uninstall_site();
 		restore_current_blog();
 	}
 } else {
-	mesgalleries_uninstall_site();
+	mesgaleries_uninstall_site();
 }

@@ -10,15 +10,15 @@
  * Ce qui est repris : fichier (la copie de sauvegarde d'origine « _backup » si elle existe),
  * titre (texte alternatif), description, texte alternatif, date, tags, ordre de la galerie.
  * Chaque galerie NextGEN devient un dossier de la photothèque (rangé sous le nom de son album,
- * en option) et une galerie MesGalleries dans le même ordre.
+ * en option) et une galerie MesGaleries dans le même ordre.
  *
  * NextGEN n'est ni modifié ni désactivé : ses fichiers sont copiés, jamais déplacés.
  * Fonctionne aussi si NextGEN est déjà désactivé (lecture directe de ses tables).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Nextgen {
 
-	const NONCE       = 'mesgalleries_ngg';
+	const NONCE       = 'mesgaleries_ngg';
 	const META_ID     = '_mg_ngg_id';
 	const META_GAL    = '_mg_ngg_gallery';
 	const BATCH_SIZE  = 2;
@@ -37,8 +37,8 @@ class Nextgen {
 	 * Hooks.
 	 */
 	public function __construct() {
-		add_action( 'wp_ajax_mesgalleries_ngg_scan', array( $this, 'ajax_scan' ) );
-		add_action( 'wp_ajax_mesgalleries_ngg_batch', array( $this, 'ajax_batch' ) );
+		add_action( 'wp_ajax_mesgaleries_ngg_scan', array( $this, 'ajax_scan' ) );
+		add_action( 'wp_ajax_mesgaleries_ngg_batch', array( $this, 'ajax_batch' ) );
 	}
 
 	/**
@@ -143,27 +143,27 @@ class Nextgen {
 		$sum = self::summary();
 		?>
 		<div class="mg-gmedia mg-migrate card">
-			<h2><?php esc_html_e( 'Importer depuis NextGEN Gallery (Imagely)', 'mesgalleries' ); ?></h2>
+			<h2><?php esc_html_e( 'Importer depuis NextGEN Gallery (Imagely)', 'mesgaleries' ); ?></h2>
 			<p>
 				<?php
 				printf(
 					/* translators: 1: nombre d'images, 2: nombre de galeries */
-					esc_html__( 'NextGEN est détecté sur ce site : %1$d image(s) dans %2$d galerie(s).', 'mesgalleries' ),
+					esc_html__( 'NextGEN est détecté sur ce site : %1$d image(s) dans %2$d galerie(s).', 'mesgaleries' ),
 					(int) $sum['images'],
 					count( $sum['galleries'] )
 				);
 				?>
-				<?php esc_html_e( 'Les photos sont copiées dans la médiathèque ; NextGEN et ses galeries ne sont pas modifiés.', 'mesgalleries' ); ?>
+				<?php esc_html_e( 'Les photos sont copiées dans la médiathèque ; NextGEN et ses galeries ne sont pas modifiés.', 'mesgaleries' ); ?>
 			</p>
 			<form id="mg-ngg-form" onsubmit="return false;">
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Quelles photos', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Quelles photos', 'mesgaleries' ); ?></th>
 						<td>
 							<fieldset>
-								<legend class="screen-reader-text"><?php esc_html_e( 'Quelles photos', 'mesgalleries' ); ?></legend>
-								<label><input type="radio" name="scope" value="all" checked> <?php esc_html_e( 'Toutes les galeries NextGEN', 'mesgalleries' ); ?></label><br>
-								<label><input type="radio" name="scope" value="some"> <?php esc_html_e( 'Seulement les galeries cochées :', 'mesgalleries' ); ?></label>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Quelles photos', 'mesgaleries' ); ?></legend>
+								<label><input type="radio" name="scope" value="all" checked> <?php esc_html_e( 'Toutes les galeries NextGEN', 'mesgaleries' ); ?></label><br>
+								<label><input type="radio" name="scope" value="some"> <?php esc_html_e( 'Seulement les galeries cochées :', 'mesgaleries' ); ?></label>
 							</fieldset>
 							<?php if ( $sum['galleries'] ) : ?>
 								<ul class="mg-term-list mg-gmedia-albums">
@@ -172,18 +172,18 @@ class Nextgen {
 									<?php endforeach; ?>
 								</ul>
 							<?php endif; ?>
-							<label><input type="checkbox" name="skip_excluded" value="1"> <?php esc_html_e( 'Ignorer les photos masquées (« exclues ») dans NextGEN', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="skip_excluded" value="1"> <?php esc_html_e( 'Ignorer les photos masquées (« exclues ») dans NextGEN', 'mesgaleries' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Galeries', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Galeries', 'mesgaleries' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="folders" value="1" checked> <?php esc_html_e( 'Créer un dossier de la photothèque par galerie', 'mesgalleries' ); ?></label><br>
-							<label><input type="checkbox" name="album_parent" value="1" checked> <?php esc_html_e( 'Ranger ces dossiers sous le nom de leur album NextGEN', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="folders" value="1" checked> <?php esc_html_e( 'Créer un dossier de la photothèque par galerie', 'mesgaleries' ); ?></label><br>
+							<label><input type="checkbox" name="album_parent" value="1" checked> <?php esc_html_e( 'Ranger ces dossiers sous le nom de leur album NextGEN', 'mesgaleries' ); ?></label>
 							<p>
-								<label for="mg-ngg-parent"><?php esc_html_e( 'Dans le dossier :', 'mesgalleries' ); ?></label>
+								<label for="mg-ngg-parent"><?php esc_html_e( 'Dans le dossier :', 'mesgaleries' ); ?></label>
 								<select id="mg-ngg-parent" name="parent">
-									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgalleries' ); ?></option>
+									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgaleries' ); ?></option>
 									<?php
 									foreach ( Import::folder_options() as $fid => $label ) {
 										printf( '<option value="%1$d">%2$s</option>', (int) $fid, esc_html( $label ) );
@@ -191,20 +191,20 @@ class Nextgen {
 									?>
 								</select>
 							</p>
-							<label><input type="checkbox" name="galleries_create" value="1" checked> <?php esc_html_e( 'Créer une galerie MesGalleries par galerie NextGEN (même ordre)', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="galleries_create" value="1" checked> <?php esc_html_e( 'Créer une galerie MesGaleries par galerie NextGEN (même ordre)', 'mesgaleries' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Mots-clés', 'mesgalleries' ); ?></th>
-						<td><label><input type="checkbox" name="tags" value="1" checked> <?php esc_html_e( 'Reprendre les tags NextGEN comme mots-clés photo', 'mesgalleries' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Mots-clés', 'mesgaleries' ); ?></th>
+						<td><label><input type="checkbox" name="tags" value="1" checked> <?php esc_html_e( 'Reprendre les tags NextGEN comme mots-clés photo', 'mesgaleries' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Déjà importées', 'mesgalleries' ); ?></th>
-						<td><label><input type="checkbox" name="update_existing" value="1" checked> <?php esc_html_e( 'Ne pas recopier les photos déjà importées, mais compléter leurs mots-clés, dossier et galeries', 'mesgalleries' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Déjà importées', 'mesgaleries' ); ?></th>
+						<td><label><input type="checkbox" name="update_existing" value="1" checked> <?php esc_html_e( 'Ne pas recopier les photos déjà importées, mais compléter leurs mots-clés, dossier et galeries', 'mesgaleries' ); ?></label></td>
 					</tr>
 				</table>
 				<p>
-					<button type="button" class="button" id="mg-ngg-scan"><?php esc_html_e( 'Analyser', 'mesgalleries' ); ?></button>
+					<button type="button" class="button" id="mg-ngg-scan"><?php esc_html_e( 'Analyser', 'mesgaleries' ); ?></button>
 					<button type="button" class="button button-primary" id="mg-ngg-start" hidden></button>
 				</p>
 				<div id="mg-ngg-status" class="mg-import-status" aria-live="polite"></div>
@@ -225,7 +225,7 @@ class Nextgen {
 	private function check() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! Import::can() || ! self::available() ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 	}
 
@@ -250,7 +250,7 @@ class Nextgen {
 		$parent    = isset( $_POST['parent'] ) ? absint( $_POST['parent'] ) : 0;
 		// phpcs:enable
 		if ( $some && ! $galleries ) {
-			wp_send_json_error( array( 'message' => __( 'Cochez au moins une galerie.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Cochez au moins une galerie.', 'mesgaleries' ) ), 400 );
 		}
 
 		$p     = self::table( 'ngg_pictures' );
@@ -303,7 +303,7 @@ class Nextgen {
 		// phpcs:enable
 		$job = $token ? get_transient( self::key( $token ) ) : false;
 		if ( ! is_array( $job ) ) {
-			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgaleries' ) ), 400 );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -321,7 +321,7 @@ class Nextgen {
 			try {
 				$res = self::import_one( $pid, $job );
 			} catch ( \Throwable $e ) {
-				$res = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgalleries' ) );
+				$res = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgaleries' ) );
 			}
 			$out[] = array_merge( array( 'file' => $res['label'] ?? ( '#' . $pid ) ), $res );
 			++$offset;
@@ -401,7 +401,7 @@ class Nextgen {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT p.*, g.path, g.title AS gtitle, g.name AS gname FROM {$p} p LEFT JOIN {$g} g ON g.gid = p.galleryid WHERE p.pid = %d", $pid ) );
 		if ( ! $row ) {
-			return array( 'status' => 'error', 'message' => __( 'Photo introuvable dans NextGEN.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'message' => __( 'Photo introuvable dans NextGEN.', 'mesgaleries' ) );
 		}
 		$opts   = $job['opts'];
 		$name   = wp_basename( (string) $row->filename );
@@ -418,7 +418,7 @@ class Nextgen {
 				return array( 'status' => 'tagged', 'label' => $label, 'id' => $existing );
 			}
 			self::remember( $existing, $gid, $gtitle, (int) $row->sortorder, $pid, $job );
-			return array( 'status' => 'skipped', 'label' => $label, 'message' => __( 'Déjà importée.', 'mesgalleries' ) );
+			return array( 'status' => 'skipped', 'label' => $label, 'message' => __( 'Déjà importée.', 'mesgaleries' ) );
 		}
 
 		// Dossier de la galerie : chemin relatif à la racine de WordPress, sans en sortir.
@@ -440,12 +440,12 @@ class Nextgen {
 			}
 		}
 		if ( ! $src ) {
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Fichier introuvable dans le dossier de la galerie NextGEN.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Fichier introuvable dans le dossier de la galerie NextGEN.', 'mesgaleries' ) );
 		}
 		$check = wp_check_filetype_and_ext( $src, $name ); // Type d'après le vrai nom, contenu vérifié.
 		$mime  = $check['type'] ? $check['type'] : wp_get_image_mime( $src );
 		if ( ! $mime || 0 !== strpos( (string) $mime, 'image/' ) ) {
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgaleries' ) );
 		}
 
 		$date    = ( $row->imagedate && '0000-00-00 00:00:00' !== $row->imagedate ) ? (string) $row->imagedate : '';
@@ -455,7 +455,7 @@ class Nextgen {
 		}
 		$dest = wp_normalize_path( $uploads['path'] . '/' . wp_unique_filename( $uploads['path'], sanitize_file_name( $name ) ) );
 		if ( ! @copy( $src, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgaleries' ) );
 		}
 		$stat = stat( dirname( $dest ) );
 		chmod( $dest, $stat['mode'] & 0000666 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod
@@ -519,7 +519,7 @@ class Nextgen {
 	}
 
 	/**
-	 * Mémorise la place de la photo pour la galerie MesGalleries correspondante.
+	 * Mémorise la place de la photo pour la galerie MesGaleries correspondante.
 	 *
 	 * @param int    $id     Pièce jointe.
 	 * @param int    $gid    Galerie NextGEN.
@@ -557,7 +557,7 @@ class Nextgen {
 	}
 
 	/**
-	 * Crée ou complète une galerie MesGalleries par galerie NextGEN, dans le même ordre.
+	 * Crée ou complète une galerie MesGaleries par galerie NextGEN, dans le même ordre.
 	 *
 	 * @param array $job Session.
 	 */

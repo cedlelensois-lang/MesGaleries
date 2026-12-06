@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Génère languages/mesgalleries.pot à partir des chaînes traduisibles (PHP et JavaScript).
+"""Génère languages/mesgaleries.pot à partir des chaînes traduisibles (PHP et JavaScript).
 
 Usage : python3 bin/make-pot.py   (depuis la racine de l'extension)
 """
 import re, glob, os, datetime
 
-DOMAIN = 'mesgalleries'
+DOMAIN = 'mesgaleries'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STR = r"'((?:[^'\\]|\\.)*)'"
 SINGLE = re.compile(r"\b(__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*" + STR + r"\s*,\s*'" + DOMAIN + r"'\s*\)")
@@ -27,7 +27,7 @@ def unescape(s):
 def po(s):
     return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n') + '"'
 
-files = sorted(glob.glob(os.path.join(ROOT, 'includes', '*.php'))) + [os.path.join(ROOT, 'mesgalleries.php')] + \
+files = sorted(glob.glob(os.path.join(ROOT, 'includes', '*.php'))) + [os.path.join(ROOT, 'mesgaleries.php')] + \
         sorted(glob.glob(os.path.join(ROOT, 'blocks', '**', '*.js'), recursive=True))
 for path in files:
     rel = os.path.relpath(path, ROOT)
@@ -46,8 +46,8 @@ out = [
     '# Copyright (C) %d Cédric Malvache' % datetime.date.today().year,
     '# This file is distributed under the GPL-2.0-or-later.',
     'msgid ""', 'msgstr ""',
-    '"Project-Id-Version: MesGalleries\\n"',
-    '"Report-Msgid-Bugs-To: https://github.com/cedlelensois-lang/MesGalleries/issues\\n"',
+    '"Project-Id-Version: MesGaleries\\n"',
+    '"Report-Msgid-Bugs-To: https://github.com/cedlelensois-lang/MesGaleries/issues\\n"',
     '"POT-Creation-Date: %s\\n"' % datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M+0000'),
     '"MIME-Version: 1.0\\n"', '"Content-Type: text/plain; charset=UTF-8\\n"', '"Content-Transfer-Encoding: 8bit\\n"',
     '"Language: fr_FR\\n"', '"X-Domain: ' + DOMAIN + '\\n"', '',

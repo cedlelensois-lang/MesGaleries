@@ -9,10 +9,10 @@
  *
  * Réservé aux administrateurs (manage_options + upload_files).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -21,8 +21,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Import {
 
-	const NONCE      = 'mesgalleries_import';
-	const PAGE       = 'mesgalleries-import';
+	const NONCE      = 'mesgaleries_import';
+	const PAGE       = 'mesgaleries-import';
 	const MAX_SCAN   = 5000;
 	const BATCH_SIZE = 2;
 	const EXTENSIONS = array( 'jpg', 'jpeg', 'jpe', 'png', 'gif', 'webp', 'avif' );
@@ -34,9 +34,9 @@ class Import {
 	public function __construct() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
-		add_action( 'wp_ajax_mesgalleries_import_browse', array( $this, 'ajax_browse' ) );
-		add_action( 'wp_ajax_mesgalleries_import_scan', array( $this, 'ajax_scan' ) );
-		add_action( 'wp_ajax_mesgalleries_import_batch', array( $this, 'ajax_batch' ) );
+		add_action( 'wp_ajax_mesgaleries_import_browse', array( $this, 'ajax_browse' ) );
+		add_action( 'wp_ajax_mesgaleries_import_scan', array( $this, 'ajax_scan' ) );
+		add_action( 'wp_ajax_mesgaleries_import_batch', array( $this, 'ajax_batch' ) );
 	}
 
 	/**
@@ -50,7 +50,7 @@ class Import {
 	 * Dossiers racines autorisés.
 	 *
 	 * Pour autoriser un dossier situé hors de WordPress (ex. TNG installé à côté) :
-	 * add_filter( 'mesgalleries_import_roots', function ( $roots ) {
+	 * add_filter( 'mesgaleries_import_roots', function ( $roots ) {
 	 *     $roots['tng'] = array( 'label' => 'TNG', 'path' => '/chemin/vers/tng/photos' );
 	 *     return $roots;
 	 * } );
@@ -61,15 +61,15 @@ class Import {
 		$uploads = wp_upload_dir( null, false );
 		$roots   = array(
 			'wordpress' => array(
-				'label' => __( 'Dossier du site WordPress', 'mesgalleries' ),
+				'label' => __( 'Dossier du site WordPress', 'mesgaleries' ),
 				'path'  => ABSPATH,
 			),
 			'uploads'   => array(
-				'label' => __( 'Dossier des médias (uploads)', 'mesgalleries' ),
+				'label' => __( 'Dossier des médias (uploads)', 'mesgaleries' ),
 				'path'  => $uploads['basedir'],
 			),
 		);
-		$roots = (array) apply_filters( 'mesgalleries_import_roots', $roots );
+		$roots = (array) apply_filters( 'mesgaleries_import_roots', $roots );
 		$out   = array();
 		foreach ( $roots as $key => $root ) {
 			$key  = sanitize_key( (string) $key );
@@ -130,7 +130,7 @@ class Import {
 	 */
 	private static function ignored_dirs( string $raw ): array {
 		$names = array_filter( array_map( 'trim', explode( ',', strtolower( $raw ) ) ) );
-		return array_unique( array_merge( $names, array( 'wp-admin', 'wp-includes', 'mesgalleries' ) ) );
+		return array_unique( array_merge( $names, array( 'wp-admin', 'wp-includes', 'mesgaleries' ) ) );
 	}
 
 	/**
@@ -168,8 +168,8 @@ class Import {
 	public function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . PostTypes::GALLERY,
-			__( 'Importer des photos', 'mesgalleries' ),
-			__( 'Importer', 'mesgalleries' ),
+			__( 'Importer des photos', 'mesgaleries' ),
+			__( 'Importer', 'mesgaleries' ),
 			'manage_options',
 			self::PAGE,
 			array( $this, 'page' )
@@ -185,49 +185,49 @@ class Import {
 		if ( PostTypes::GALLERY . '_page_' . self::PAGE !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'mesgalleries-admin', MESGALLERIES_URL . 'assets/css/admin.css', array(), MESGALLERIES_VERSION );
-		wp_enqueue_script( 'mesgalleries-import', MESGALLERIES_URL . 'assets/js/import.js', array( 'jquery' ), MESGALLERIES_VERSION, true );
+		wp_enqueue_style( 'mesgaleries-admin', MESGALERIES_URL . 'assets/css/admin.css', array(), MESGALERIES_VERSION );
+		wp_enqueue_script( 'mesgaleries-import', MESGALERIES_URL . 'assets/js/import.js', array( 'jquery' ), MESGALERIES_VERSION, true );
 		if ( Gmedia::available() || Nextgen::available() ) {
-			wp_enqueue_script( 'mesgalleries-migrate', MESGALLERIES_URL . 'assets/js/migrate.js', array( 'jquery', 'mesgalleries-import' ), MESGALLERIES_VERSION, true );
+			wp_enqueue_script( 'mesgaleries-migrate', MESGALERIES_URL . 'assets/js/migrate.js', array( 'jquery', 'mesgaleries-import' ), MESGALERIES_VERSION, true );
 			wp_localize_script(
-				'mesgalleries-migrate',
-				'MesGalleriesMigrate',
+				'mesgaleries-migrate',
+				'MesGaleriesMigrate',
 				array(
 					'gmedia' => Gmedia::available() ? wp_create_nonce( Gmedia::NONCE ) : '',
 					'ngg'    => Nextgen::available() ? wp_create_nonce( Nextgen::NONCE ) : '',
 					'i18n'  => array(
 						/* translators: %d: nombre d'images */
-						'galleries' => __( 'Galeries créées ou complétées :', 'mesgalleries' ),
-						'photos'    => __( '%d photo(s)', 'mesgalleries' ),
+						'galleries' => __( 'Galeries créées ou complétées :', 'mesgaleries' ),
+						'photos'    => __( '%d photo(s)', 'mesgaleries' ),
 					),
 				)
 			);
 		}
 		wp_localize_script(
-			'mesgalleries-import',
-			'MesGalleriesImport',
+			'mesgaleries-import',
+			'MesGaleriesImport',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( self::NONCE ),
 				'i18n'    => array(
-					'loading'   => __( 'Chargement…', 'mesgalleries' ),
-					'error'     => __( 'Erreur', 'mesgalleries' ),
-					'root'      => __( 'Racine', 'mesgalleries' ),
-					'up'        => __( 'Dossier parent', 'mesgalleries' ),
+					'loading'   => __( 'Chargement…', 'mesgaleries' ),
+					'error'     => __( 'Erreur', 'mesgaleries' ),
+					'root'      => __( 'Racine', 'mesgaleries' ),
+					'up'        => __( 'Dossier parent', 'mesgaleries' ),
 					/* translators: %d: nombre d'images */
-					'here'      => __( '%d image(s) dans ce dossier (hors sous-dossiers)', 'mesgalleries' ),
-					'noSubdirs' => __( 'Aucun sous-dossier.', 'mesgalleries' ),
+					'here'      => __( '%d image(s) dans ce dossier (hors sous-dossiers)', 'mesgaleries' ),
+					'noSubdirs' => __( 'Aucun sous-dossier.', 'mesgaleries' ),
 					/* translators: %d: nombre d'images */
-					'found'     => __( '%d image(s) trouvée(s).', 'mesgalleries' ),
-					'truncated' => __( 'Limite atteinte : relancez l’import ensuite pour traiter la suite (les photos déjà importées seront ignorées).', 'mesgalleries' ),
+					'found'     => __( '%d image(s) trouvée(s).', 'mesgaleries' ),
+					'truncated' => __( 'Limite atteinte : relancez l’import ensuite pour traiter la suite (les photos déjà importées seront ignorées).', 'mesgaleries' ),
 					/* translators: %d: nombre d'images */
-					'start'     => __( 'Importer %d image(s)', 'mesgalleries' ),
-					'none'      => __( 'Aucune image à importer dans ce dossier.', 'mesgalleries' ),
-					'running'   => __( 'Import en cours… gardez cette page ouverte.', 'mesgalleries' ),
-					'done'      => __( 'Import terminé.', 'mesgalleries' ),
+					'start'     => __( 'Importer %d image(s)', 'mesgaleries' ),
+					'none'      => __( 'Aucune image à importer dans ce dossier.', 'mesgaleries' ),
+					'running'   => __( 'Import en cours… gardez cette page ouverte.', 'mesgaleries' ),
+					'done'      => __( 'Import terminé.', 'mesgaleries' ),
 					/* translators: 1: importées, 2: mots-clés ajoutés à des existantes, 3: ignorées, 4: erreurs */
-					'summary'   => __( '%1$d importée(s) · %2$d existante(s) complétée(s) · %3$d ignorée(s) · %4$d erreur(s)', 'mesgalleries' ),
-					'confirm'   => __( 'Quitter la page interrompra l’import.', 'mesgalleries' ),
+					'summary'   => __( '%1$d importée(s) · %2$d existante(s) complétée(s) · %3$d ignorée(s) · %4$d erreur(s)', 'mesgaleries' ),
+					'confirm'   => __( 'Quitter la page interrompra l’import.', 'mesgaleries' ),
 				),
 			)
 		);
@@ -238,7 +238,7 @@ class Import {
 	 */
 	public function page() {
 		if ( ! self::can() ) {
-			wp_die( esc_html__( 'Vous n’avez pas l’autorisation d’accéder à cette page.', 'mesgalleries' ) );
+			wp_die( esc_html__( 'Vous n’avez pas l’autorisation d’accéder à cette page.', 'mesgaleries' ) );
 		}
 		$roots     = self::roots();
 		$galleries = get_posts(
@@ -253,28 +253,28 @@ class Import {
 		$uploads   = wp_upload_dir( null, false );
 		?>
 		<div class="wrap mg-import">
-			<h1><?php esc_html_e( 'Importer des photos', 'mesgalleries' ); ?></h1>
+			<h1><?php esc_html_e( 'Importer des photos', 'mesgaleries' ); ?></h1>
 			<?php Gmedia::render_section(); ?>
 			<?php Nextgen::render_section(); ?>
-			<h2 class="mg-import-title"><?php esc_html_e( 'Depuis un dossier du serveur', 'mesgalleries' ); ?></h2>
+			<h2 class="mg-import-title"><?php esc_html_e( 'Depuis un dossier du serveur', 'mesgaleries' ); ?></h2>
 			<p class="mg-import-intro">
-				<?php esc_html_e( 'Envoyez vos photos par FTP dans un dossier du site (par exemple wp-content/uploads/import/montagne/), puis choisissez ce dossier ci-dessous. Les dossiers d’autres outils (TNG, Gmedia, NextGEN…) peuvent aussi être importés.', 'mesgalleries' ); ?>
+				<?php esc_html_e( 'Envoyez vos photos par FTP dans un dossier du site (par exemple wp-content/uploads/import/montagne/), puis choisissez ce dossier ci-dessous. Les dossiers d’autres outils (TNG, Gmedia, NextGEN…) peuvent aussi être importés.', 'mesgaleries' ); ?>
 			</p>
 			<div class="notice notice-info inline"><p>
 				<?php
 				printf(
 					/* translators: %s: dossier uploads */
-					esc_html__( 'Les images situées dans %s sont ajoutées sur place, sans copie. Les autres sont copiées dans le dossier des médias du mois en cours ; l’original n’est jamais modifié ni supprimé.', 'mesgalleries' ),
+					esc_html__( 'Les images situées dans %s sont ajoutées sur place, sans copie. Les autres sont copiées dans le dossier des médias du mois en cours ; l’original n’est jamais modifié ni supprimé.', 'mesgaleries' ),
 					'<code>' . esc_html( wp_normalize_path( $uploads['basedir'] ) ) . '</code>'
 				);
 				?>
 			</p></div>
 
 			<form id="mg-import-form" onsubmit="return false;">
-				<h2><?php esc_html_e( '1. Dossier', 'mesgalleries' ); ?></h2>
+				<h2><?php esc_html_e( '1. Dossier', 'mesgaleries' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="mg-import-root"><?php esc_html_e( 'Point de départ', 'mesgalleries' ); ?></label></th>
+						<th scope="row"><label for="mg-import-root"><?php esc_html_e( 'Point de départ', 'mesgaleries' ); ?></label></th>
 						<td>
 							<select id="mg-import-root" name="root">
 								<?php foreach ( $roots as $key => $root ) : ?>
@@ -284,7 +284,7 @@ class Import {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Dossier choisi', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Dossier choisi', 'mesgaleries' ); ?></th>
 						<td>
 							<input type="hidden" id="mg-import-path" name="path" value="">
 							<div class="mg-browser" aria-live="polite">
@@ -296,50 +296,50 @@ class Import {
 					</tr>
 				</table>
 
-				<h2><?php esc_html_e( '2. Options', 'mesgalleries' ); ?></h2>
+				<h2><?php esc_html_e( '2. Options', 'mesgaleries' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Sous-dossiers', 'mesgalleries' ); ?></th>
-						<td><label><input type="checkbox" name="recursive" value="1" checked> <?php esc_html_e( 'Inclure les images des sous-dossiers', 'mesgalleries' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Sous-dossiers', 'mesgaleries' ); ?></th>
+						<td><label><input type="checkbox" name="recursive" value="1" checked> <?php esc_html_e( 'Inclure les images des sous-dossiers', 'mesgaleries' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Mots-clés depuis les dossiers', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Mots-clés depuis les dossiers', 'mesgaleries' ); ?></th>
 						<td>
 							<fieldset>
-								<legend class="screen-reader-text"><?php esc_html_e( 'Mots-clés depuis les dossiers', 'mesgalleries' ); ?></legend>
-								<label><input type="radio" name="folder_tags" value="last" checked> <?php esc_html_e( 'Le nom du dossier qui contient la photo (montagne/photo.jpg → « montagne »)', 'mesgalleries' ); ?></label><br>
-								<label><input type="radio" name="folder_tags" value="all"> <?php esc_html_e( 'Chaque dossier du chemin, à partir du dossier choisi (voyages/alpes/photo.jpg → « voyages », « alpes »)', 'mesgalleries' ); ?></label><br>
-								<label><input type="radio" name="folder_tags" value="none"> <?php esc_html_e( 'Aucun', 'mesgalleries' ); ?></label>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Mots-clés depuis les dossiers', 'mesgaleries' ); ?></legend>
+								<label><input type="radio" name="folder_tags" value="last" checked> <?php esc_html_e( 'Le nom du dossier qui contient la photo (montagne/photo.jpg → « montagne »)', 'mesgaleries' ); ?></label><br>
+								<label><input type="radio" name="folder_tags" value="all"> <?php esc_html_e( 'Chaque dossier du chemin, à partir du dossier choisi (voyages/alpes/photo.jpg → « voyages », « alpes »)', 'mesgaleries' ); ?></label><br>
+								<label><input type="radio" name="folder_tags" value="none"> <?php esc_html_e( 'Aucun', 'mesgaleries' ); ?></label>
 							</fieldset>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="mg-import-tags"><?php esc_html_e( 'Mots-clés à ajouter', 'mesgalleries' ); ?></label></th>
+						<th scope="row"><label for="mg-import-tags"><?php esc_html_e( 'Mots-clés à ajouter', 'mesgaleries' ); ?></label></th>
 						<td>
-							<input type="text" id="mg-import-tags" name="tags" class="regular-text" placeholder="<?php esc_attr_e( 'famille, 1950', 'mesgalleries' ); ?>">
-							<p class="description"><?php esc_html_e( 'Ajoutés à toutes les photos importées. Séparez par des virgules.', 'mesgalleries' ); ?></p>
+							<input type="text" id="mg-import-tags" name="tags" class="regular-text" placeholder="<?php esc_attr_e( 'famille, 1950', 'mesgaleries' ); ?>">
+							<p class="description"><?php esc_html_e( 'Ajoutés à toutes les photos importées. Séparez par des virgules.', 'mesgaleries' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Informations des photos', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Informations des photos', 'mesgaleries' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="iptc_tags" value="1" checked> <?php esc_html_e( 'Reprendre les mots-clés enregistrés dans les photos (IPTC : Lightroom, Photoshop, digiKam…)', 'mesgalleries' ); ?></label><br>
-							<label><input type="checkbox" name="exif_date" value="1" checked> <?php esc_html_e( 'Dater les photos selon la date de prise de vue (EXIF) quand elle existe', 'mesgalleries' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Le titre et la légende enregistrés dans la photo sont repris ; sinon le titre vient du nom du fichier.', 'mesgalleries' ); ?></p>
+							<label><input type="checkbox" name="iptc_tags" value="1" checked> <?php esc_html_e( 'Reprendre les mots-clés enregistrés dans les photos (IPTC : Lightroom, Photoshop, digiKam…)', 'mesgaleries' ); ?></label><br>
+							<label><input type="checkbox" name="exif_date" value="1" checked> <?php esc_html_e( 'Dater les photos selon la date de prise de vue (EXIF) quand elle existe', 'mesgaleries' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Le titre et la légende enregistrés dans la photo sont repris ; sinon le titre vient du nom du fichier.', 'mesgaleries' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Photos déjà importées', 'mesgalleries' ); ?></th>
-						<td><label><input type="checkbox" name="tag_existing" value="1" checked> <?php esc_html_e( 'Ne pas les réimporter, mais leur ajouter les mots-clés', 'mesgalleries' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Photos déjà importées', 'mesgaleries' ); ?></th>
+						<td><label><input type="checkbox" name="tag_existing" value="1" checked> <?php esc_html_e( 'Ne pas les réimporter, mais leur ajouter les mots-clés', 'mesgaleries' ); ?></label></td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Photothèque', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Photothèque', 'mesgaleries' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="library" value="1" checked> <?php esc_html_e( 'Ajouter les photos à la photothèque', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="library" value="1" checked> <?php esc_html_e( 'Ajouter les photos à la photothèque', 'mesgaleries' ); ?></label>
 							<p>
-								<label for="mg-import-folder"><?php esc_html_e( 'Ranger dans le dossier :', 'mesgalleries' ); ?></label>
+								<label for="mg-import-folder"><?php esc_html_e( 'Ranger dans le dossier :', 'mesgaleries' ); ?></label>
 								<select id="mg-import-folder" name="folder">
-									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgalleries' ); ?></option>
+									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgaleries' ); ?></option>
 									<?php
 									foreach ( self::folder_options() as $fid => $label ) {
 										printf( '<option value="%1$d">%2$s</option>', (int) $fid, esc_html( $label ) );
@@ -347,34 +347,34 @@ class Import {
 									?>
 								</select>
 							</p>
-							<label><input type="checkbox" name="mirror" value="1" checked> <?php esc_html_e( 'Recréer les sous-dossiers du serveur comme dossiers de la photothèque', 'mesgalleries' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Exemple : en important « vacances », la photo vacances/2019/plage.jpg est rangée dans le dossier « vacances › 2019 ».', 'mesgalleries' ); ?></p>
+							<label><input type="checkbox" name="mirror" value="1" checked> <?php esc_html_e( 'Recréer les sous-dossiers du serveur comme dossiers de la photothèque', 'mesgaleries' ); ?></label>
+							<p class="description"><?php esc_html_e( 'Exemple : en important « vacances », la photo vacances/2019/plage.jpg est rangée dans le dossier « vacances › 2019 ».', 'mesgaleries' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="mg-import-gallery"><?php esc_html_e( 'Ajouter à une galerie', 'mesgalleries' ); ?></label></th>
+						<th scope="row"><label for="mg-import-gallery"><?php esc_html_e( 'Ajouter à une galerie', 'mesgaleries' ); ?></label></th>
 						<td>
 							<select id="mg-import-gallery" name="gallery">
-								<option value="0"><?php esc_html_e( '— Aucune —', 'mesgalleries' ); ?></option>
+								<option value="0"><?php esc_html_e( '— Aucune —', 'mesgaleries' ); ?></option>
 								<?php foreach ( $galleries as $g ) : ?>
 									<option value="<?php echo (int) $g->ID; ?>"><?php echo esc_html( ( '' !== $g->post_title ? $g->post_title : '#' . $g->ID ) ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'Ajoute les photos à la sélection manuelle de cette galerie. Inutile pour une galerie par mots-clés : elle se remplit seule.', 'mesgalleries' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Ajoute les photos à la sélection manuelle de cette galerie. Inutile pour une galerie par mots-clés : elle se remplit seule.', 'mesgaleries' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><label for="mg-import-ignore"><?php esc_html_e( 'Dossiers ignorés', 'mesgalleries' ); ?></label></th>
+						<th scope="row"><label for="mg-import-ignore"><?php esc_html_e( 'Dossiers ignorés', 'mesgaleries' ); ?></label></th>
 						<td>
 							<input type="text" id="mg-import-ignore" name="ignore" class="regular-text" value="thumbs, thumb, thumbnails, cache, dynamic, _backup, image_original, .trash">
-							<p class="description"><?php esc_html_e( 'Noms de dossiers à ne pas parcourir (miniatures créées par d’autres extensions…). Dans le dossier des médias, les tailles générées par WordPress (photo-300x200.jpg) sont toujours ignorées.', 'mesgalleries' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Noms de dossiers à ne pas parcourir (miniatures créées par d’autres extensions…). Dans le dossier des médias, les tailles générées par WordPress (photo-300x200.jpg) sont toujours ignorées.', 'mesgaleries' ); ?></p>
 						</td>
 					</tr>
 				</table>
 
-				<h2><?php esc_html_e( '3. Import', 'mesgalleries' ); ?></h2>
+				<h2><?php esc_html_e( '3. Import', 'mesgaleries' ); ?></h2>
 				<p>
-					<button type="button" class="button button-secondary" id="mg-import-scan"><?php esc_html_e( 'Analyser le dossier', 'mesgalleries' ); ?></button>
+					<button type="button" class="button button-secondary" id="mg-import-scan"><?php esc_html_e( 'Analyser le dossier', 'mesgaleries' ); ?></button>
 					<button type="button" class="button button-primary" id="mg-import-start" hidden></button>
 				</p>
 				<div id="mg-import-status" class="mg-import-status" aria-live="polite"></div>
@@ -395,7 +395,7 @@ class Import {
 	private function check() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! self::can() ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 	}
 
@@ -418,7 +418,7 @@ class Import {
 		$path = self::param( 'path' );
 		$abs  = self::resolve( $root, $path );
 		if ( ! $abs || ! is_dir( $abs ) ) {
-			wp_send_json_error( array( 'message' => __( 'Dossier introuvable ou non autorisé.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Dossier introuvable ou non autorisé.', 'mesgaleries' ) ), 400 );
 		}
 		$ignored = self::ignored_dirs( self::param( 'ignore' ) );
 		$dirs    = array();
@@ -438,7 +438,7 @@ class Import {
 				}
 			}
 		} catch ( \Exception $e ) {
-			wp_send_json_error( array( 'message' => __( 'Dossier illisible.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Dossier illisible.', 'mesgaleries' ) ), 400 );
 		}
 		natcasesort( $dirs );
 		$rel = self::relative( $root, $abs );
@@ -460,7 +460,7 @@ class Import {
 		$root = sanitize_key( self::param( 'root' ) );
 		$abs  = self::resolve( $root, self::param( 'path' ) );
 		if ( ! $abs || ! is_dir( $abs ) ) {
-			wp_send_json_error( array( 'message' => __( 'Dossier introuvable ou non autorisé.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Dossier introuvable ou non autorisé.', 'mesgaleries' ) ), 400 );
 		}
 
 		$ignore_raw = self::param( 'ignore' );
@@ -518,7 +518,7 @@ class Import {
 				}
 			}
 		} catch ( \Exception $e ) {
-			wp_send_json_error( array( 'message' => __( 'Dossier illisible.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Dossier illisible.', 'mesgaleries' ) ), 400 );
 		}
 
 		natcasesort( $files );
@@ -544,7 +544,7 @@ class Import {
 		$token = preg_replace( '/[^A-Za-z0-9]/', '', self::param( 'token' ) );
 		$job   = $token ? get_transient( self::transient_key( $token ) ) : false;
 		if ( ! is_array( $job ) ) {
-			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgaleries' ) ), 400 );
 		}
 		$offset = absint( self::param( 'offset' ) );
 		$total  = count( $job['files'] );
@@ -564,7 +564,7 @@ class Import {
 			try {
 				$result = self::import_file( $rel, $job['opts'] );
 			} catch ( \Throwable $e ) {
-				$result = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgalleries' ) );
+				$result = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgaleries' ) );
 			}
 			$out[]  = array_merge( array( 'file' => $rel ), $result );
 			if ( ! empty( $result['id'] ) ) {
@@ -627,14 +627,14 @@ class Import {
 	private static function import_file( string $rel, array $opts ): array {
 		$abs = self::resolve( $opts['root'], $rel );
 		if ( ! $abs || ! is_file( $abs ) || ! is_readable( $abs ) || ! self::is_image_file( $abs ) ) {
-			return array( 'status' => 'error', 'message' => __( 'Fichier introuvable ou non autorisé.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'message' => __( 'Fichier introuvable ou non autorisé.', 'mesgaleries' ) );
 		}
 
 		// Vérification du contenu réel (pas seulement l'extension).
 		$check = wp_check_filetype_and_ext( $abs, wp_basename( $abs ) );
 		$mime  = $check['type'] ? $check['type'] : wp_get_image_mime( $abs );
 		if ( ! $mime || 0 !== strpos( (string) $mime, 'image/' ) || ! @getimagesize( $abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			return array( 'status' => 'error', 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgaleries' ) );
 		}
 
 		$tags     = self::tags_for( $rel, $opts );
@@ -655,7 +655,7 @@ class Import {
 				self::to_library( $existing, $rel, $opts, true );
 				return array( 'status' => 'tagged', 'id' => $existing );
 			}
-			return array( 'status' => 'skipped', 'message' => __( 'Déjà dans la médiathèque.', 'mesgalleries' ), 'id' => $existing );
+			return array( 'status' => 'skipped', 'message' => __( 'Déjà dans la médiathèque.', 'mesgaleries' ), 'id' => $existing );
 		}
 
 		// Sur place (uploads) ou copie.
@@ -670,7 +670,7 @@ class Import {
 			$name = wp_unique_filename( $uploads['path'], sanitize_file_name( wp_basename( $abs ) ) );
 			$file = wp_normalize_path( $uploads['path'] . '/' . $name );
 			if ( ! @copy( $abs, $file ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-				return array( 'status' => 'error', 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgalleries' ) );
+				return array( 'status' => 'error', 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgaleries' ) );
 			}
 			$stat  = stat( dirname( $file ) );
 			$perms = $stat['mode'] & 0000666;

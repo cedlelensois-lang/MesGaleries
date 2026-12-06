@@ -2,13 +2,13 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "mesgalleries/gallery",
-	"version": "1.12.0",
-	"title": "MesGalleries",
+	"version": "1.13.0",
+	"title": "MesGaleries",
 	"category": "media",
 	"icon": "format-gallery",
-	"description": "Affiche une galerie MesGalleries.",
+	"description": "Affiche une galerie MesGaleries.",
 	"keywords": [ "galerie", "photos", "images", "lightbox" ],
-	"textdomain": "mesgalleries",
+	"textdomain": "mesgaleries",
 	"attributes": {
 		"id": {
 			"type": "number",
@@ -33,5 +33,5 @@
 		"spacing": { "margin": true }
 	},
 	"editorScript": "file:./index.js",
-	"editorStyle": "mesgalleries"
+	"editorStyle": "mesgaleries"
 }

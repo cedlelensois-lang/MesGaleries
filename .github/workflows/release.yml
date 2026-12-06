@@ -1,6 +1,6 @@
-# Construit mesgalleries.zip et le joint à la version GitHub, dans deux cas :
-# - une version est publiée depuis le site GitHub (Releases → Draft a new release, étiquette v1.12.0) ;
-# - une étiquette « v* » est poussée depuis un ordinateur (git push origin v1.12.0).
+# Construit mesgaleries.zip et le joint à la version GitHub, dans deux cas :
+# - une version est publiée depuis le site GitHub (Releases → Draft a new release, étiquette v1.13.0) ;
+# - une étiquette « v* » est poussée depuis un ordinateur (git push origin v1.13.0).
 name: Release
 
 on:
@@ -28,20 +28,20 @@ jobs:
       - name: Vérifier la cohérence des numéros de version
         run: |
           TAG="${GITHUB_REF_NAME#v}"
-          grep -q "Version:           $TAG" mesgalleries.php
-          grep -q "'MESGALLERIES_VERSION', '$TAG'" mesgalleries.php
+          grep -q "Version:           $TAG" mesgaleries.php
+          grep -q "'MESGALERIES_VERSION', '$TAG'" mesgaleries.php
           grep -q "Stable tag: $TAG" readme.txt
 
       - name: Vérifier la syntaxe PHP
         run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
-      - name: Construire mesgalleries.zip
-        run: git archive --format=zip --prefix=mesgalleries/ -o mesgalleries.zip "$GITHUB_REF_NAME"
+      - name: Construire mesgaleries.zip
+        run: git archive --format=zip --prefix=mesgaleries/ -o mesgaleries.zip "$GITHUB_REF_NAME"
 
       - name: Publier la version
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          files: mesgalleries.zip
+          files: mesgaleries.zip
           overwrite_files: true
           generate_release_notes: ${{ github.event_name == 'push' }}

@@ -2,10 +2,10 @@
 /**
  * Source des images d'une galerie : sélection manuelle ou mots-clés.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 

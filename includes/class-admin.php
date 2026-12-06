@@ -2,10 +2,10 @@
 /**
  * Écran d'édition des galeries, colonnes de liste et requêtes AJAX.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Admin {
 
-	const NONCE_AJAX = 'mesgalleries_admin';
+	const NONCE_AJAX = 'mesgaleries_admin';
 
 	/**
 	 * Hooks.
@@ -29,10 +29,10 @@ class Admin {
 		add_filter( 'manage_' . PostTypes::GALLERY . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . PostTypes::GALLERY . '_posts_custom_column', array( $this, 'column' ), 10, 2 );
 
-		add_action( 'wp_ajax_mesgalleries_terms', array( $this, 'ajax_terms' ) );
-		add_action( 'wp_ajax_mesgalleries_preview', array( $this, 'ajax_preview' ) );
-		add_action( 'wp_ajax_mesgalleries_clear_cache', array( $this, 'ajax_clear_cache' ) );
-		add_action( 'wp_ajax_mesgalleries_warm_cache', array( $this, 'ajax_warm_cache' ) );
+		add_action( 'wp_ajax_mesgaleries_terms', array( $this, 'ajax_terms' ) );
+		add_action( 'wp_ajax_mesgaleries_preview', array( $this, 'ajax_preview' ) );
+		add_action( 'wp_ajax_mesgaleries_clear_cache', array( $this, 'ajax_clear_cache' ) );
+		add_action( 'wp_ajax_mesgaleries_warm_cache', array( $this, 'ajax_warm_cache' ) );
 	}
 
 	/* ---------------------------------------------------------------------
@@ -47,7 +47,7 @@ class Admin {
 		if ( ! $screen || PostTypes::GALLERY !== $screen->post_type ) {
 			return;
 		}
-		wp_enqueue_style( 'mesgalleries-admin', MESGALLERIES_URL . 'assets/css/admin.css', array(), MESGALLERIES_VERSION );
+		wp_enqueue_style( 'mesgaleries-admin', MESGALERIES_URL . 'assets/css/admin.css', array(), MESGALERIES_VERSION );
 		if ( 'post' !== $screen->base ) {
 			return;
 		}
@@ -57,45 +57,45 @@ class Admin {
 		Library::enqueue_app();
 		$code_editor = current_user_can( 'unfiltered_html' ) ? wp_enqueue_code_editor( array( 'type' => 'text/css' ) ) : false;
 
-		wp_enqueue_script( 'mesgalleries-admin', MESGALLERIES_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable', 'wp-color-picker' ), MESGALLERIES_VERSION, true );
+		wp_enqueue_script( 'mesgaleries-admin', MESGALERIES_URL . 'assets/js/admin.js', array( 'jquery', 'jquery-ui-sortable', 'wp-color-picker' ), MESGALERIES_VERSION, true );
 		wp_localize_script(
-			'mesgalleries-admin',
-			'MesGalleriesAdmin',
+			'mesgaleries-admin',
+			'MesGaleriesAdmin',
 			array(
 				'ajaxUrl'    => admin_url( 'admin-ajax.php' ),
 				'nonce'      => wp_create_nonce( self::NONCE_AJAX ),
 				'codeEditor' => $code_editor ? $code_editor : null,
 				'i18n'       => array(
-					'mediaTitle'  => __( 'Ajouter des images à la galerie', 'mesgalleries' ),
-					'mediaButton' => __( 'Ajouter à la galerie', 'mesgalleries' ),
-					'remove'      => __( 'Retirer de la galerie', 'mesgalleries' ),
-					'confirmAll'  => __( 'Retirer toutes les images de cette galerie ? (Les fichiers ne sont pas supprimés de la médiathèque.)', 'mesgalleries' ),
-					'loading'     => __( 'Chargement…', 'mesgalleries' ),
-					'error'       => __( 'Une erreur est survenue. Rechargez la page et réessayez.', 'mesgalleries' ),
-					'noTerms'     => __( 'Cochez au moins un mot-clé à inclure.', 'mesgalleries' ),
+					'mediaTitle'  => __( 'Ajouter des images à la galerie', 'mesgaleries' ),
+					'mediaButton' => __( 'Ajouter à la galerie', 'mesgaleries' ),
+					'remove'      => __( 'Retirer de la galerie', 'mesgaleries' ),
+					'confirmAll'  => __( 'Retirer toutes les images de cette galerie ? (Les fichiers ne sont pas supprimés de la médiathèque.)', 'mesgaleries' ),
+					'loading'     => __( 'Chargement…', 'mesgaleries' ),
+					'error'       => __( 'Une erreur est survenue. Rechargez la page et réessayez.', 'mesgaleries' ),
+					'noTerms'     => __( 'Cochez au moins un mot-clé à inclure.', 'mesgaleries' ),
 					/* translators: %d: nombre d'images */
-					'found'       => __( '%d image(s) correspondent actuellement.', 'mesgalleries' ),
-					'copied'      => __( 'Copié !', 'mesgalleries' ),
-					'pickTitle'   => __( 'Piocher dans la photothèque', 'mesgalleries' ),
+					'found'       => __( '%d image(s) correspondent actuellement.', 'mesgaleries' ),
+					'copied'      => __( 'Copié !', 'mesgaleries' ),
+					'pickTitle'   => __( 'Piocher dans la photothèque', 'mesgaleries' ),
 					/* translators: 1: images traitées, 2: total */
-					'warming'     => __( 'Préparation : %1$d / %2$d images…', 'mesgalleries' ),
-					'warmDone'    => __( 'Miniatures prêtes.', 'mesgalleries' ),
+					'warming'     => __( 'Préparation : %1$d / %2$d images…', 'mesgaleries' ),
+					'warmDone'    => __( 'Miniatures prêtes.', 'mesgaleries' ),
 					/* translators: 1: images analysées, 2: total */
-					'dupesProgress' => __( 'Analyse : %1$d / %2$d images…', 'mesgalleries' ),
-					'dupesNone'     => __( 'Aucun doublon trouvé.', 'mesgalleries' ),
+					'dupesProgress' => __( 'Analyse : %1$d / %2$d images…', 'mesgaleries' ),
+					'dupesNone'     => __( 'Aucun doublon trouvé.', 'mesgaleries' ),
 					/* translators: %d: nombre de groupes */
-					'dupesFound'    => __( '%d groupe(s) de doublons possibles. Gardez la meilleure version de chaque groupe.', 'mesgalleries' ),
-					'dupesNoVisual' => __( 'La comparaison visuelle n’est pas disponible sur ce serveur (extension PHP GD absente) : seuls les fichiers identiques et les noms sont comparés.', 'mesgalleries' ),
-					'identical'     => __( 'Fichiers identiques', 'mesgalleries' ),
+					'dupesFound'    => __( '%d groupe(s) de doublons possibles. Gardez la meilleure version de chaque groupe.', 'mesgaleries' ),
+					'dupesNoVisual' => __( 'La comparaison visuelle n’est pas disponible sur ce serveur (extension PHP GD absente) : seuls les fichiers identiques et les noms sont comparés.', 'mesgaleries' ),
+					'identical'     => __( 'Fichiers identiques', 'mesgaleries' ),
 					/* translators: %d: pourcentage */
-					'similar'       => __( 'Photos ressemblantes (%d %%)', 'mesgalleries' ),
-					'sameName'      => __( 'Noms de fichiers semblables', 'mesgalleries' ),
-					'best'          => __( 'Meilleure qualité', 'mesgalleries' ),
-					'removeFrom'    => __( 'Retirer de la galerie', 'mesgalleries' ),
-					'removed'       => __( 'Retirée — pensez à enregistrer la galerie', 'mesgalleries' ),
-					'editMedia'     => __( 'Ouvrir le média', 'mesgalleries' ),
-					'notManual'     => __( 'Galerie automatique (mots-clés ou dossier) : pour écarter une photo, retirez-lui le mot-clé ou changez-la de dossier depuis la photothèque.', 'mesgalleries' ),
-					'close'       => __( 'Fermer', 'mesgalleries' ),
+					'similar'       => __( 'Photos ressemblantes (%d %%)', 'mesgaleries' ),
+					'sameName'      => __( 'Noms de fichiers semblables', 'mesgaleries' ),
+					'best'          => __( 'Meilleure qualité', 'mesgaleries' ),
+					'removeFrom'    => __( 'Retirer de la galerie', 'mesgaleries' ),
+					'removed'       => __( 'Retirée — pensez à enregistrer la galerie', 'mesgaleries' ),
+					'editMedia'     => __( 'Ouvrir le média', 'mesgaleries' ),
+					'notManual'     => __( 'Galerie automatique (mots-clés ou dossier) : pour écarter une photo, retirez-lui le mot-clé ou changez-la de dossier depuis la photothèque.', 'mesgaleries' ),
+					'close'       => __( 'Fermer', 'mesgaleries' ),
 				),
 			)
 		);
@@ -108,7 +108,7 @@ class Admin {
 	 * @param \WP_Post $post Article.
 	 */
 	public function title_placeholder( $text, $post ) {
-		return ( $post && PostTypes::GALLERY === $post->post_type ) ? __( 'Titre de la galerie', 'mesgalleries' ) : $text;
+		return ( $post && PostTypes::GALLERY === $post->post_type ) ? __( 'Titre de la galerie', 'mesgaleries' ) : $text;
 	}
 
 	/**
@@ -117,11 +117,11 @@ class Admin {
 	 * @param array $messages Messages.
 	 */
 	public function messages( $messages ) {
-		$saved                                 = __( 'Galerie enregistrée.', 'mesgalleries' );
+		$saved                                 = __( 'Galerie enregistrée.', 'mesgaleries' );
 		$messages[ PostTypes::GALLERY ]        = array_fill( 0, 11, $saved );
 		$messages[ PostTypes::GALLERY ][0]     = '';
-		$messages[ PostTypes::GALLERY ][6]     = __( 'Galerie publiée.', 'mesgalleries' );
-		$messages[ PostTypes::GALLERY ][10]    = __( 'Brouillon de galerie enregistré.', 'mesgalleries' );
+		$messages[ PostTypes::GALLERY ][6]     = __( 'Galerie publiée.', 'mesgaleries' );
+		$messages[ PostTypes::GALLERY ][10]    = __( 'Brouillon de galerie enregistré.', 'mesgaleries' );
 		return $messages;
 	}
 
@@ -133,13 +133,13 @@ class Admin {
 	 * Déclare les boîtes.
 	 */
 	public function meta_boxes() {
-		add_meta_box( 'mg-layout', __( 'Mise en page', 'mesgalleries' ), array( $this, 'box_layout' ), null, 'normal', 'high' );
-		add_meta_box( 'mg-items', __( 'Images de la galerie', 'mesgalleries' ), array( $this, 'box_items' ), null, 'normal', 'high' );
-		add_meta_box( 'mg-settings', __( 'Réglages de la galerie', 'mesgalleries' ), array( $this, 'box_settings' ), null, 'normal', 'default' );
-		add_meta_box( 'mg-css', __( 'CSS personnalisé', 'mesgalleries' ), array( $this, 'box_css' ), null, 'normal', 'low' );
-		add_meta_box( 'mg-shortcode', __( 'Code court', 'mesgalleries' ), array( $this, 'box_shortcode' ), null, 'side', 'high' );
-		add_meta_box( 'mg-sort', __( 'Tri des images', 'mesgalleries' ), array( $this, 'box_sort' ), null, 'side', 'default' );
-		add_meta_box( 'mg-cache', __( 'Miniatures', 'mesgalleries' ), array( $this, 'box_cache' ), null, 'side', 'low' );
+		add_meta_box( 'mg-layout', __( 'Mise en page', 'mesgaleries' ), array( $this, 'box_layout' ), null, 'normal', 'high' );
+		add_meta_box( 'mg-items', __( 'Images de la galerie', 'mesgaleries' ), array( $this, 'box_items' ), null, 'normal', 'high' );
+		add_meta_box( 'mg-settings', __( 'Réglages de la galerie', 'mesgaleries' ), array( $this, 'box_settings' ), null, 'normal', 'default' );
+		add_meta_box( 'mg-css', __( 'CSS personnalisé', 'mesgaleries' ), array( $this, 'box_css' ), null, 'normal', 'low' );
+		add_meta_box( 'mg-shortcode', __( 'Code court', 'mesgaleries' ), array( $this, 'box_shortcode' ), null, 'side', 'high' );
+		add_meta_box( 'mg-sort', __( 'Tri des images', 'mesgaleries' ), array( $this, 'box_sort' ), null, 'side', 'default' );
+		add_meta_box( 'mg-cache', __( 'Miniatures', 'mesgaleries' ), array( $this, 'box_cache' ), null, 'side', 'low' );
 	}
 
 	/**
@@ -148,9 +148,9 @@ class Admin {
 	 * @param \WP_Post $post Galerie.
 	 */
 	public function box_layout( $post ) {
-		wp_nonce_field( 'mesgalleries_save_' . $post->ID, 'mesgalleries_nonce' );
+		wp_nonce_field( 'mesgaleries_save_' . $post->ID, 'mesgaleries_nonce' );
 		$s = Settings::get( $post->ID );
-		echo '<div class="mg-layouts" role="radiogroup" aria-label="' . esc_attr__( 'Mise en page', 'mesgalleries' ) . '">';
+		echo '<div class="mg-layouts" role="radiogroup" aria-label="' . esc_attr__( 'Mise en page', 'mesgaleries' ) . '">';
 		foreach ( Settings::layouts() as $key => $layout ) {
 			$svg = '<svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" focusable="false">';
 			foreach ( $layout['rects'] as $r ) {
@@ -179,9 +179,9 @@ class Admin {
 		$taxonomies = PostTypes::attachment_taxonomies();
 		$tax_obj    = get_taxonomy( $source['taxonomy'] );
 		?>
-		<div class="mg-source-switch" role="radiogroup" aria-label="<?php esc_attr_e( 'Source des images', 'mesgalleries' ); ?>">
-			<label><input type="radio" name="mg_source[mode]" value="manual" <?php checked( $source['mode'], 'manual' ); ?>> <span class="dashicons dashicons-images-alt2" aria-hidden="true"></span> <?php esc_html_e( 'Sélection manuelle', 'mesgalleries' ); ?></label>
-			<label><input type="radio" name="mg_source[mode]" value="tags" <?php checked( $source['mode'], 'tags' ); ?>> <span class="dashicons dashicons-tag" aria-hidden="true"></span> <?php esc_html_e( 'Par mots-clés ou dossier (automatique)', 'mesgalleries' ); ?></label>
+		<div class="mg-source-switch" role="radiogroup" aria-label="<?php esc_attr_e( 'Source des images', 'mesgaleries' ); ?>">
+			<label><input type="radio" name="mg_source[mode]" value="manual" <?php checked( $source['mode'], 'manual' ); ?>> <span class="dashicons dashicons-images-alt2" aria-hidden="true"></span> <?php esc_html_e( 'Sélection manuelle', 'mesgaleries' ); ?></label>
+			<label><input type="radio" name="mg_source[mode]" value="tags" <?php checked( $source['mode'], 'tags' ); ?>> <span class="dashicons dashicons-tag" aria-hidden="true"></span> <?php esc_html_e( 'Par mots-clés ou dossier (automatique)', 'mesgaleries' ); ?></label>
 		</div>
 
 		<div class="mg-source-panel" data-mg-panel="manual">
@@ -197,29 +197,29 @@ class Admin {
 						(int) $id,
 						esc_url( $thumb ),
 						esc_attr( get_the_title( $id ) ),
-						esc_attr__( 'Retirer de la galerie', 'mesgalleries' )
+						esc_attr__( 'Retirer de la galerie', 'mesgaleries' )
 					);
 				}
 				?>
 			</ul>
-			<p id="mg-items-empty" class="mg-items-empty" <?php echo $items ? 'hidden' : ''; ?>><?php esc_html_e( 'Votre galerie est vide. Ajoutez des images pour la remplir.', 'mesgalleries' ); ?></p>
+			<p id="mg-items-empty" class="mg-items-empty" <?php echo $items ? 'hidden' : ''; ?>><?php esc_html_e( 'Votre galerie est vide. Ajoutez des images pour la remplir.', 'mesgaleries' ); ?></p>
 			<p class="mg-items-actions">
 				<?php if ( Library::can() ) : ?>
-					<button type="button" class="button button-primary" id="mg-pick-library"><span class="dashicons dashicons-images-alt2" aria-hidden="true"></span> <?php esc_html_e( 'Piocher dans la photothèque', 'mesgalleries' ); ?></button>
+					<button type="button" class="button button-primary" id="mg-pick-library"><span class="dashicons dashicons-images-alt2" aria-hidden="true"></span> <?php esc_html_e( 'Piocher dans la photothèque', 'mesgaleries' ); ?></button>
 				<?php endif; ?>
-				<button type="button" class="button" id="mg-add-media"><span class="dashicons dashicons-admin-media" aria-hidden="true"></span> <?php esc_html_e( 'Depuis la médiathèque', 'mesgalleries' ); ?></button>
-				<button type="button" class="button-link button-link-delete" id="mg-clear-items"><?php esc_html_e( 'Tout retirer', 'mesgalleries' ); ?></button>
+				<button type="button" class="button" id="mg-add-media"><span class="dashicons dashicons-admin-media" aria-hidden="true"></span> <?php esc_html_e( 'Depuis la médiathèque', 'mesgaleries' ); ?></button>
+				<button type="button" class="button-link button-link-delete" id="mg-clear-items"><?php esc_html_e( 'Tout retirer', 'mesgaleries' ); ?></button>
 			</p>
-			<p class="description"><?php esc_html_e( 'Glissez-déposez les vignettes pour changer l’ordre (tri « Par défaut »). Vous pouvez aussi téléverser de nouvelles images depuis la fenêtre de la médiathèque.', 'mesgalleries' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Glissez-déposez les vignettes pour changer l’ordre (tri « Par défaut »). Vous pouvez aussi téléverser de nouvelles images depuis la fenêtre de la médiathèque.', 'mesgaleries' ); ?></p>
 		</div>
 
 		<div class="mg-source-panel" data-mg-panel="tags">
 			<?php if ( ! $taxonomies ) : ?>
-				<p><?php esc_html_e( 'Aucune taxonomie de médias disponible.', 'mesgalleries' ); ?></p>
+				<p><?php esc_html_e( 'Aucune taxonomie de médias disponible.', 'mesgaleries' ); ?></p>
 			<?php else : ?>
 			<table class="form-table mg-fields" role="presentation">
 				<tr>
-					<th scope="row"><label for="mg-source-taxonomy"><?php esc_html_e( 'Taxonomie', 'mesgalleries' ); ?></label></th>
+					<th scope="row"><label for="mg-source-taxonomy"><?php esc_html_e( 'Taxonomie', 'mesgaleries' ); ?></label></th>
 					<td>
 						<select id="mg-source-taxonomy" name="mg_source[taxonomy]">
 							<?php foreach ( $taxonomies as $name => $label ) : ?>
@@ -230,45 +230,45 @@ class Admin {
 							<?php
 							printf(
 								/* translators: %s: lien vers la gestion des mots-clés */
-								esc_html__( 'Ajoutez des mots-clés à vos photos depuis la fiche de chaque média (champ « Mots-clés photo ») ou gérez-les dans %s.', 'mesgalleries' ),
-								'<a href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . PostTypes::TAG . '&post_type=attachment' ) ) . '">' . esc_html__( 'Médias → Mots-clés photo', 'mesgalleries' ) . '</a>'
+								esc_html__( 'Ajoutez des mots-clés à vos photos depuis la fiche de chaque média (champ « Mots-clés photo ») ou gérez-les dans %s.', 'mesgaleries' ),
+								'<a href="' . esc_url( admin_url( 'edit-tags.php?taxonomy=' . PostTypes::TAG . '&post_type=attachment' ) ) . '">' . esc_html__( 'Médias → Mots-clés photo', 'mesgaleries' ) . '</a>'
 							);
 							?>
 						</p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Inclure les images ayant', 'mesgalleries' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Inclure les images ayant', 'mesgaleries' ); ?></th>
 					<td>
 						<fieldset class="mg-relation">
-							<legend class="screen-reader-text"><?php esc_html_e( 'Logique', 'mesgalleries' ); ?></legend>
-							<label><input type="radio" name="mg_source[relation]" value="any" <?php checked( $source['relation'], 'any' ); ?>> <?php esc_html_e( 'au moins un des mots-clés cochés', 'mesgalleries' ); ?></label>
-							<label><input type="radio" name="mg_source[relation]" value="all" <?php checked( $source['relation'], 'all' ); ?>> <?php esc_html_e( 'tous les mots-clés cochés', 'mesgalleries' ); ?></label>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Logique', 'mesgaleries' ); ?></legend>
+							<label><input type="radio" name="mg_source[relation]" value="any" <?php checked( $source['relation'], 'any' ); ?>> <?php esc_html_e( 'au moins un des mots-clés cochés', 'mesgaleries' ); ?></label>
+							<label><input type="radio" name="mg_source[relation]" value="all" <?php checked( $source['relation'], 'all' ); ?>> <?php esc_html_e( 'tous les mots-clés cochés', 'mesgaleries' ); ?></label>
 						</fieldset>
 						<div class="mg-terms" id="mg-terms-include"><?php echo self::terms_checklist( $source['taxonomy'], $source['terms'], 'terms' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la méthode. ?></div>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Exclure les images ayant', 'mesgalleries' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Exclure les images ayant', 'mesgaleries' ); ?></th>
 					<td>
 						<div class="mg-terms mg-terms-exclude" id="mg-terms-exclude"><?php echo self::terms_checklist( $source['taxonomy'], $source['exclude'], 'exclude' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé dans la méthode. ?></div>
 					</td>
 				</tr>
 				<tr class="mg-children-row" <?php echo ( $tax_obj && $tax_obj->hierarchical ) ? '' : 'hidden'; ?>>
-					<th scope="row"><?php esc_html_e( 'Sous-catégories', 'mesgalleries' ); ?></th>
-					<td><label><input type="checkbox" name="mg_source[children]" value="1" <?php checked( $source['children'] ); ?>> <?php esc_html_e( 'Inclure les termes enfants', 'mesgalleries' ); ?></label></td>
+					<th scope="row"><?php esc_html_e( 'Sous-catégories', 'mesgaleries' ); ?></th>
+					<td><label><input type="checkbox" name="mg_source[children]" value="1" <?php checked( $source['children'] ); ?>> <?php esc_html_e( 'Inclure les termes enfants', 'mesgaleries' ); ?></label></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="mg-source-limit"><?php esc_html_e( 'Nombre maximum', 'mesgalleries' ); ?></label></th>
+					<th scope="row"><label for="mg-source-limit"><?php esc_html_e( 'Nombre maximum', 'mesgaleries' ); ?></label></th>
 					<td>
 						<input type="number" id="mg-source-limit" class="small-text" name="mg_source[limit]" min="0" max="<?php echo (int) Source::MAX_LIMIT; ?>" value="<?php echo (int) $source['limit']; ?>">
-						<p class="description"><?php esc_html_e( '0 = jusqu’à 500 images. Les nouvelles photos portant ces mots-clés apparaissent automatiquement.', 'mesgalleries' ); ?></p>
+						<p class="description"><?php esc_html_e( '0 = jusqu’à 500 images. Les nouvelles photos portant ces mots-clés apparaissent automatiquement.', 'mesgaleries' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Aperçu', 'mesgalleries' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Aperçu', 'mesgaleries' ); ?></th>
 					<td>
-						<button type="button" class="button" id="mg-preview-btn"><?php esc_html_e( 'Voir les images correspondantes', 'mesgalleries' ); ?></button>
+						<button type="button" class="button" id="mg-preview-btn"><?php esc_html_e( 'Voir les images correspondantes', 'mesgaleries' ); ?></button>
 						<div id="mg-preview" class="mg-preview" aria-live="polite"></div>
 					</td>
 				</tr>
@@ -296,7 +296,7 @@ class Admin {
 			)
 		);
 		if ( is_wp_error( $terms ) || ! $terms ) {
-			return '<p class="mg-no-terms">' . esc_html__( 'Aucun mot-clé pour l’instant. Ajoutez-en à vos photos dans la médiathèque.', 'mesgalleries' ) . '</p>';
+			return '<p class="mg-no-terms">' . esc_html__( 'Aucun mot-clé pour l’instant. Ajoutez-en à vos photos dans la médiathèque.', 'mesgaleries' ) . '</p>';
 		}
 		// Taxonomie hiérarchique (dossiers) : ordre de l'arborescence avec retrait.
 		$depths = array();
@@ -316,7 +316,7 @@ class Admin {
 			$walk( 0, 0 );
 			$terms = count( $ordered ) === count( $terms ) ? $ordered : $terms;
 		}
-		$html  = '<input type="search" class="mg-term-search" placeholder="' . esc_attr__( 'Filtrer la liste…', 'mesgalleries' ) . '" aria-label="' . esc_attr__( 'Filtrer la liste des mots-clés', 'mesgalleries' ) . '">';
+		$html  = '<input type="search" class="mg-term-search" placeholder="' . esc_attr__( 'Filtrer la liste…', 'mesgaleries' ) . '" aria-label="' . esc_attr__( 'Filtrer la liste des mots-clés', 'mesgaleries' ) . '">';
 		$html .= '<ul class="mg-term-list">';
 		foreach ( $terms as $term ) {
 			$html .= sprintf(
@@ -464,14 +464,14 @@ class Admin {
 	public function box_css( $post ) {
 		$css     = (string) get_post_meta( $post->ID, Settings::META_CSS, true );
 		$can_css = current_user_can( 'unfiltered_html' );
-		echo '<p>' . esc_html__( 'CSS appliqué à cette galerie uniquement. Exemple :', 'mesgalleries' ) . ' <code>.mesgallery-' . (int) $post->ID . ' .mg-item { }</code></p>';
+		echo '<p>' . esc_html__( 'CSS appliqué à cette galerie uniquement. Exemple :', 'mesgaleries' ) . ' <code>.mesgallery-' . (int) $post->ID . ' .mg-item { }</code></p>';
 		printf(
 			'<textarea id="mg-custom-css" name="mg_custom_css" rows="8" class="large-text code" spellcheck="false"%1$s>%2$s</textarea>',
 			$can_css ? '' : ' readonly',
 			esc_textarea( $css )
 		);
 		if ( ! $can_css ) {
-			echo '<p class="description">' . esc_html__( 'Seuls les utilisateurs autorisés à publier du code (administrateurs) peuvent modifier ce CSS.', 'mesgalleries' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Seuls les utilisateurs autorisés à publier du code (administrateurs) peuvent modifier ce CSS.', 'mesgaleries' ) . '</p>';
 		}
 	}
 
@@ -481,13 +481,13 @@ class Admin {
 	 * @param \WP_Post $post Galerie.
 	 */
 	public function box_shortcode( $post ) {
-		$code = '[mesgallery id="' . (int) $post->ID . '"]';
+		$code = '[mesgalerie id="' . (int) $post->ID . '"]';
 		?>
 		<div class="mg-shortcode">
-			<input type="text" readonly class="widefat code" id="mg-shortcode-input" value="<?php echo esc_attr( $code ); ?>" aria-label="<?php esc_attr_e( 'Code court', 'mesgalleries' ); ?>">
-			<button type="button" class="button" id="mg-copy-shortcode"><?php esc_html_e( 'Copier', 'mesgalleries' ); ?></button>
+			<input type="text" readonly class="widefat code" id="mg-shortcode-input" value="<?php echo esc_attr( $code ); ?>" aria-label="<?php esc_attr_e( 'Code court', 'mesgaleries' ); ?>">
+			<button type="button" class="button" id="mg-copy-shortcode"><?php esc_html_e( 'Copier', 'mesgaleries' ); ?></button>
 		</div>
-		<p class="description"><?php esc_html_e( 'Collez ce code dans une page ou un article, ou utilisez le bloc « MesGalleries » de l’éditeur.', 'mesgalleries' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Collez ce code dans une page ou un article, ou utilisez le bloc « MesGaleries » de l’éditeur.', 'mesgaleries' ); ?></p>
 		<?php
 	}
 
@@ -499,7 +499,7 @@ class Admin {
 	public function box_sort( $post ) {
 		$s     = Settings::get( $post->ID );
 		$field = Settings::schema()['_hidden']['fields']['sort'];
-		echo '<fieldset class="mg-sort"><legend class="screen-reader-text">' . esc_html__( 'Tri des images', 'mesgalleries' ) . '</legend>';
+		echo '<fieldset class="mg-sort"><legend class="screen-reader-text">' . esc_html__( 'Tri des images', 'mesgaleries' ) . '</legend>';
 		foreach ( $field['options'] as $key => $label ) {
 			printf(
 				'<label><input type="radio" name="mg_settings[sort]" value="%1$s"%2$s> %3$s</label>',
@@ -517,17 +517,17 @@ class Admin {
 	 * @param \WP_Post $post Galerie.
 	 */
 	public function box_cache( $post ) {
-		echo '<p>' . esc_html__( 'Les miniatures sont créées aux dimensions choisies. Préparez-les après avoir ajouté des photos ou changé la mise en page : les visiteurs n’attendront pas leur création.', 'mesgalleries' ) . '</p>';
+		echo '<p>' . esc_html__( 'Les miniatures sont créées aux dimensions choisies. Préparez-les après avoir ajouté des photos ou changé la mise en page : les visiteurs n’attendront pas leur création.', 'mesgaleries' ) . '</p>';
 		printf(
 			'<p><button type="button" class="button button-primary" id="mg-warm-cache" data-gallery="%1$d">%2$s</button></p><progress id="mg-warm-progress" max="100" value="0" hidden style="width:100%%"></progress><p class="mg-warm-status" aria-live="polite"></p>',
 			(int) $post->ID,
-			esc_html__( 'Préparer les miniatures', 'mesgalleries' )
+			esc_html__( 'Préparer les miniatures', 'mesgaleries' )
 		);
-		echo '<p class="description">' . esc_html__( 'Enregistrez d’abord la galerie. Après avoir retouché des images :', 'mesgalleries' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Enregistrez d’abord la galerie. Après avoir retouché des images :', 'mesgaleries' ) . '</p>';
 		printf(
 			'<button type="button" class="button" id="mg-clear-cache" data-gallery="%1$d">%2$s</button> <span class="mg-cache-status" aria-live="polite"></span>',
 			(int) $post->ID,
-			esc_html__( 'Effacer le cache des miniatures', 'mesgalleries' )
+			esc_html__( 'Effacer le cache des miniatures', 'mesgaleries' )
 		);
 	}
 
@@ -542,11 +542,11 @@ class Admin {
 	 * @param \WP_Post $post    Article.
 	 */
 	public function save( $post_id, $post ) {
-		if ( ! isset( $_POST['mesgalleries_nonce'] ) ) {
+		if ( ! isset( $_POST['mesgaleries_nonce'] ) ) {
 			return;
 		}
-		$nonce = sanitize_text_field( wp_unslash( $_POST['mesgalleries_nonce'] ) );
-		if ( ! wp_verify_nonce( $nonce, 'mesgalleries_save_' . $post_id ) ) {
+		$nonce = sanitize_text_field( wp_unslash( $_POST['mesgaleries_nonce'] ) );
+		if ( ! wp_verify_nonce( $nonce, 'mesgaleries_save_' . $post_id ) ) {
 			return;
 		}
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
@@ -588,13 +588,13 @@ class Admin {
 		$out = array();
 		foreach ( $cols as $key => $label ) {
 			if ( 'title' === $key ) {
-				$out['mg_preview'] = '<span class="screen-reader-text">' . esc_html__( 'Aperçu', 'mesgalleries' ) . '</span>';
+				$out['mg_preview'] = '<span class="screen-reader-text">' . esc_html__( 'Aperçu', 'mesgaleries' ) . '</span>';
 			}
 			$out[ $key ] = $label;
 			if ( 'title' === $key ) {
-				$out['mg_source']    = __( 'Source', 'mesgalleries' );
-				$out['mg_count']     = __( 'Images', 'mesgalleries' );
-				$out['mg_shortcode'] = __( 'Code court', 'mesgalleries' );
+				$out['mg_source']    = __( 'Source', 'mesgaleries' );
+				$out['mg_count']     = __( 'Images', 'mesgaleries' );
+				$out['mg_shortcode'] = __( 'Code court', 'mesgaleries' );
 			}
 		}
 		return $out;
@@ -628,7 +628,7 @@ class Admin {
 			case 'mg_source':
 				$source = Source::get( (int) $post_id );
 				if ( 'tags' !== $source['mode'] ) {
-					esc_html_e( 'Manuelle', 'mesgalleries' );
+					esc_html_e( 'Manuelle', 'mesgaleries' );
 					break;
 				}
 				$names = array();
@@ -642,7 +642,7 @@ class Admin {
 				break;
 
 			case 'mg_shortcode':
-				echo '<code>[mesgallery id="' . (int) $post_id . '"]</code>';
+				echo '<code>[mesgalerie id="' . (int) $post_id . '"]</code>';
 				break;
 		}
 	}
@@ -657,7 +657,7 @@ class Admin {
 	private function check_ajax() {
 		check_ajax_referer( self::NONCE_AJAX, 'nonce' );
 		if ( ! current_user_can( 'edit_posts' ) || ! current_user_can( 'upload_files' ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 	}
 
@@ -668,7 +668,7 @@ class Admin {
 		$this->check_ajax();
 		$tax = isset( $_POST['taxonomy'] ) ? sanitize_key( wp_unslash( $_POST['taxonomy'] ) ) : '';
 		if ( ! array_key_exists( $tax, PostTypes::attachment_taxonomies() ) ) {
-			wp_send_json_error( array( 'message' => __( 'Taxonomie invalide.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Taxonomie invalide.', 'mesgaleries' ) ), 400 );
 		}
 		wp_send_json_success(
 			array(
@@ -714,7 +714,7 @@ class Admin {
 		$id     = isset( $_POST['gallery'] ) ? absint( $_POST['gallery'] ) : 0;
 		$offset = isset( $_POST['offset'] ) ? absint( $_POST['offset'] ) : 0;
 		if ( ! $id || PostTypes::GALLERY !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 		$s     = Settings::get( $id );
 		$ids   = Query::attachment_ids( $id, $s );
@@ -750,7 +750,7 @@ class Admin {
 		$this->check_ajax();
 		$id = isset( $_POST['gallery'] ) ? absint( $_POST['gallery'] ) : 0;
 		if ( ! $id || PostTypes::GALLERY !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 		$files = 0;
 		foreach ( Query::attachment_ids( $id, Settings::get( $id ) ) as $aid ) {
@@ -759,7 +759,7 @@ class Admin {
 		wp_send_json_success(
 			array(
 				/* translators: %d: nombre de fichiers */
-				'message' => sprintf( _n( '%d fichier supprimé.', '%d fichiers supprimés.', $files, 'mesgalleries' ), $files ),
+				'message' => sprintf( _n( '%d fichier supprimé.', '%d fichiers supprimés.', $files, 'mesgaleries' ), $files ),
 			)
 		);
 	}

@@ -5,10 +5,10 @@
  * - Médiathèque en mode liste : actions groupées « Ajouter / Retirer des mots-clés photo ».
  * - Médiathèque en mode grille : panneau affiché pendant la « Sélection multiple ».
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class BulkTags {
 
-	const NONCE   = 'mesgalleries_bulk_tags';
+	const NONCE   = 'mesgaleries_bulk_tags';
 	const MAX_IDS = 1000;
 
 	/**
@@ -29,7 +29,7 @@ class BulkTags {
 		add_action( 'admin_notices', array( $this, 'notice' ) );
 		add_filter( 'removable_query_args', array( $this, 'removable' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
-		add_action( 'wp_ajax_mesgalleries_bulk_tags', array( $this, 'ajax' ) );
+		add_action( 'wp_ajax_mesgaleries_bulk_tags', array( $this, 'ajax' ) );
 	}
 
 	/**
@@ -112,11 +112,11 @@ class BulkTags {
 	 */
 	public function actions( $actions ) {
 		if ( Library::can() ) {
-			$actions['mg_add_library'] = __( 'Ajouter à la photothèque', 'mesgalleries' );
+			$actions['mg_add_library'] = __( 'Ajouter à la photothèque', 'mesgaleries' );
 		}
 		if ( self::can() ) {
-			$actions['mg_add_tags']    = __( 'Ajouter des mots-clés photo', 'mesgalleries' );
-			$actions['mg_remove_tags'] = __( 'Retirer des mots-clés photo', 'mesgalleries' );
+			$actions['mg_add_tags']    = __( 'Ajouter des mots-clés photo', 'mesgaleries' );
+			$actions['mg_remove_tags'] = __( 'Retirer des mots-clés photo', 'mesgaleries' );
 		}
 		return $actions;
 	}
@@ -181,20 +181,20 @@ class BulkTags {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- affichage seulement.
 		if ( isset( $_GET['mg_tag_err'] ) ) {
 			$msg = 'empty' === $_GET['mg_tag_err']
-				? __( 'Saisissez au moins un mot-clé dans le champ à côté de l’action.', 'mesgalleries' )
-				: __( 'Vous n’avez pas le droit de modifier les mots-clés.', 'mesgalleries' );
+				? __( 'Saisissez au moins un mot-clé dans le champ à côté de l’action.', 'mesgaleries' )
+				: __( 'Vous n’avez pas le droit de modifier les mots-clés.', 'mesgaleries' );
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 		} elseif ( isset( $_GET['mg_tagged'] ) ) {
 			$n   = absint( $_GET['mg_tagged'] );
 			$op  = isset( $_GET['mg_tag_op'] ) ? sanitize_key( $_GET['mg_tag_op'] ) : '';
 			$msg = 'library' === $op
 				/* translators: %d: nombre de médias */
-				? sprintf( _n( '%d média ajouté à la photothèque.', '%d médias ajoutés à la photothèque.', $n, 'mesgalleries' ), $n )
+				? sprintf( _n( '%d média ajouté à la photothèque.', '%d médias ajoutés à la photothèque.', $n, 'mesgaleries' ), $n )
 				: ( 'remove' === $op
 				/* translators: %d: nombre de médias */
-				? sprintf( _n( 'Mots-clés retirés de %d média.', 'Mots-clés retirés de %d médias.', $n, 'mesgalleries' ), $n )
+				? sprintf( _n( 'Mots-clés retirés de %d média.', 'Mots-clés retirés de %d médias.', $n, 'mesgaleries' ), $n )
 				/* translators: %d: nombre de médias */
-				: sprintf( _n( 'Mots-clés ajoutés à %d média.', 'Mots-clés ajoutés à %d médias.', $n, 'mesgalleries' ), $n ) );
+				: sprintf( _n( 'Mots-clés ajoutés à %d média.', 'Mots-clés ajoutés à %d médias.', $n, 'mesgaleries' ), $n ) );
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $msg ) . '</p></div>';
 		}
 		// phpcs:enable
@@ -232,35 +232,35 @@ class BulkTags {
 				'fields'     => 'names',
 			)
 		);
-		wp_enqueue_style( 'mesgalleries-media', MESGALLERIES_URL . 'assets/css/media-bulk.css', array(), MESGALLERIES_VERSION );
-		wp_enqueue_script( 'mesgalleries-media', MESGALLERIES_URL . 'assets/js/media-bulk.js', array( 'jquery', 'jquery-ui-autocomplete' ), MESGALLERIES_VERSION, true );
+		wp_enqueue_style( 'mesgaleries-media', MESGALERIES_URL . 'assets/css/media-bulk.css', array(), MESGALERIES_VERSION );
+		wp_enqueue_script( 'mesgaleries-media', MESGALERIES_URL . 'assets/js/media-bulk.js', array( 'jquery', 'jquery-ui-autocomplete' ), MESGALERIES_VERSION, true );
 		wp_localize_script(
-			'mesgalleries-media',
-			'MesGalleriesBulk',
+			'mesgaleries-media',
+			'MesGaleriesBulk',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( self::NONCE ),
 				'terms'   => is_wp_error( $terms ) ? array() : array_values( $terms ),
 				'manage'  => admin_url( 'edit-tags.php?taxonomy=' . PostTypes::TAG . '&post_type=attachment' ),
 				'i18n'    => array(
-					'placeholder' => __( 'Mots-clés photo (séparés par des virgules)', 'mesgalleries' ),
-					'label'       => __( 'Mots-clés photo', 'mesgalleries' ),
-					'add'         => __( 'Ajouter', 'mesgalleries' ),
-					'remove'      => __( 'Retirer', 'mesgalleries' ),
+					'placeholder' => __( 'Mots-clés photo (séparés par des virgules)', 'mesgaleries' ),
+					'label'       => __( 'Mots-clés photo', 'mesgaleries' ),
+					'add'         => __( 'Ajouter', 'mesgaleries' ),
+					'remove'      => __( 'Retirer', 'mesgaleries' ),
 					/* translators: %d: nombre de médias */
-					'selected'    => __( '%d média(s) sélectionné(s)', 'mesgalleries' ),
-					'noSelection' => __( 'Sélectionnez des images dans la grille.', 'mesgalleries' ),
-					'noTags'      => __( 'Saisissez au moins un mot-clé.', 'mesgalleries' ),
-					'working'     => __( 'Enregistrement…', 'mesgalleries' ),
+					'selected'    => __( '%d média(s) sélectionné(s)', 'mesgaleries' ),
+					'noSelection' => __( 'Sélectionnez des images dans la grille.', 'mesgaleries' ),
+					'noTags'      => __( 'Saisissez au moins un mot-clé.', 'mesgaleries' ),
+					'working'     => __( 'Enregistrement…', 'mesgaleries' ),
 					/* translators: %d: nombre de médias */
-					'added'       => __( 'Mots-clés ajoutés à %d média(s).', 'mesgalleries' ),
+					'added'       => __( 'Mots-clés ajoutés à %d média(s).', 'mesgaleries' ),
 					/* translators: %d: nombre de médias */
-					'removed'     => __( 'Mots-clés retirés de %d média(s).', 'mesgalleries' ),
-					'error'       => __( 'Une erreur est survenue.', 'mesgalleries' ),
-					'manageLink'  => __( 'Gérer les mots-clés', 'mesgalleries' ),
-					'addLibrary'  => __( 'Ajouter à la photothèque', 'mesgalleries' ),
+					'removed'     => __( 'Mots-clés retirés de %d média(s).', 'mesgaleries' ),
+					'error'       => __( 'Une erreur est survenue.', 'mesgaleries' ),
+					'manageLink'  => __( 'Gérer les mots-clés', 'mesgaleries' ),
+					'addLibrary'  => __( 'Ajouter à la photothèque', 'mesgaleries' ),
 					/* translators: %d: nombre de médias */
-					'libraryDone' => __( '%d média(s) ajouté(s) à la photothèque.', 'mesgalleries' ),
+					'libraryDone' => __( '%d média(s) ajouté(s) à la photothèque.', 'mesgaleries' ),
 				),
 			)
 		);
@@ -272,7 +272,7 @@ class BulkTags {
 	public function ajax() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! self::can() ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 		$ids   = isset( $_POST['ids'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['ids'] ) ) : array();
 		$names = self::parse_names( isset( $_POST['tags'] ) && is_string( $_POST['tags'] ) ? sanitize_text_field( wp_unslash( $_POST['tags'] ) ) : '' );
@@ -281,7 +281,7 @@ class BulkTags {
 			wp_send_json_success( array( 'count' => Library::add( $ids ) ) );
 		}
 		if ( ! $ids || ! $names ) {
-			wp_send_json_error( array( 'message' => __( 'Sélection ou mots-clés manquants.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Sélection ou mots-clés manquants.', 'mesgaleries' ) ), 400 );
 		}
 		wp_send_json_success( array( 'count' => self::apply( $ids, $names, $op ) ) );
 	}

@@ -1,10 +1,10 @@
 /**
- * MesGalleries – import depuis un dossier du serveur.
+ * MesGaleries – import depuis un dossier du serveur.
  */
 ( function ( $ ) {
 	'use strict';
 
-	var cfg = window.MesGalleriesImport || {};
+	var cfg = window.MesGaleriesImport || {};
 	var t = cfg.i18n || {};
 	var running = false;
 
@@ -55,7 +55,7 @@
 		/* ---------------- Navigateur de dossiers ---------------- */
 		function browse( path ) {
 			$dirs.html( $( '<li/>' ).text( t.loading ) );
-			call( 'mesgalleries_import_browse', { path: path } )
+			call( 'mesgaleries_import_browse', { path: path } )
 				.done( function ( r ) {
 					if ( ! r || ! r.success ) {
 						$dirs.html( $( '<li/>' ).text( t.error ) );
@@ -122,7 +122,7 @@
 			resetJob();
 			$log.empty();
 			$status.text( t.loading );
-			call( 'mesgalleries_import_scan' )
+			call( 'mesgaleries_import_scan' )
 				.done( function ( r ) {
 					if ( ! r || ! r.success ) {
 						$status.text( t.error );
@@ -164,7 +164,7 @@
 		}
 
 		function batch( offset ) {
-			call( 'mesgalleries_import_batch', { token: token, offset: offset } )
+			call( 'mesgaleries_import_batch', { token: token, offset: offset } )
 				.done( function ( r ) {
 					if ( ! r || ! r.success ) {
 						finish( ( r && r.data && r.data.message ) || t.error );

@@ -1,4 +1,4 @@
-/* MesGalleries – Photothèque */
+/* MesGaleries – Photothèque */
 
 .mg-library-wrap .description { margin-bottom: 12px; }
 .mgl { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: 1fr auto; min-height: 520px; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; }

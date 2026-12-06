@@ -7,10 +7,10 @@
  * L'appartenance à la photothèque est une simple métadonnée ; les dossiers sont
  * une taxonomie hiérarchique (mg_media_folder).
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -20,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 class Library {
 
 	const META     = '_mg_in_library';
-	const NONCE    = 'mesgalleries_library';
-	const PAGE     = 'mesgalleries-library';
+	const NONCE    = 'mesgaleries_library';
+	const PAGE     = 'mesgaleries-library';
 	const PER_PAGE = 60;
 
 	/**
@@ -38,7 +38,7 @@ class Library {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'page_assets' ) );
 		foreach ( array( 'query', 'folders', 'folder_save', 'action', 'upload' ) as $action ) {
-			add_action( 'wp_ajax_mesgalleries_lib_' . $action, array( $this, 'ajax_' . $action ) );
+			add_action( 'wp_ajax_mesgaleries_lib_' . $action, array( $this, 'ajax_' . $action ) );
 		}
 	}
 
@@ -187,8 +187,8 @@ class Library {
 	public function menu() {
 		add_submenu_page(
 			'edit.php?post_type=' . PostTypes::GALLERY,
-			__( 'Photothèque', 'mesgalleries' ),
-			__( 'Photothèque', 'mesgalleries' ),
+			__( 'Photothèque', 'mesgaleries' ),
+			__( 'Photothèque', 'mesgaleries' ),
 			'upload_files',
 			self::PAGE,
 			array( $this, 'page' ),
@@ -214,8 +214,8 @@ class Library {
 		if ( ! self::can() ) {
 			return;
 		}
-		wp_enqueue_style( 'mesgalleries-library', MESGALLERIES_URL . 'assets/css/library.css', array(), MESGALLERIES_VERSION );
-		wp_enqueue_script( 'mesgalleries-library', MESGALLERIES_URL . 'assets/js/library.js', array( 'jquery' ), MESGALLERIES_VERSION, true );
+		wp_enqueue_style( 'mesgaleries-library', MESGALERIES_URL . 'assets/css/library.css', array(), MESGALERIES_VERSION );
+		wp_enqueue_script( 'mesgaleries-library', MESGALERIES_URL . 'assets/js/library.js', array( 'jquery' ), MESGALERIES_VERSION, true );
 
 		$galleries = array();
 		foreach ( get_posts(
@@ -237,8 +237,8 @@ class Library {
 		$type = get_post_type_object( PostTypes::GALLERY );
 
 		wp_localize_script(
-			'mesgalleries-library',
-			'MesGalleriesLibrary',
+			'mesgaleries-library',
+			'MesGaleriesLibrary',
 			array(
 				'ajaxUrl'       => admin_url( 'admin-ajax.php' ),
 				'nonce'         => wp_create_nonce( self::NONCE ),
@@ -251,58 +251,58 @@ class Library {
 				'canTags'       => BulkTags::can(),
 				'maxUpload'     => (int) wp_max_upload_size(),
 				'i18n'          => array(
-					'folders'        => __( 'Dossiers', 'mesgalleries' ),
-					'allPhotos'      => __( 'Toutes les photos', 'mesgalleries' ),
-					'unfiled'        => __( 'Sans dossier', 'mesgalleries' ),
-					'newFolder'      => __( 'Nouveau dossier', 'mesgalleries' ),
-					'newFolderIn'    => __( 'Nom du nouveau dossier (créé dans « %s ») :', 'mesgalleries' ),
-					'newFolderRoot'  => __( 'Nom du nouveau dossier :', 'mesgalleries' ),
-					'rename'         => __( 'Renommer', 'mesgalleries' ),
-					'renamePrompt'   => __( 'Nouveau nom du dossier :', 'mesgalleries' ),
-					'delete'         => __( 'Supprimer', 'mesgalleries' ),
-					'deleteConfirm'  => __( 'Supprimer le dossier « %s » ? Les photos ne sont pas supprimées : elles passent dans le dossier parent ou « Sans dossier ».', 'mesgalleries' ),
-					'scopeLibrary'   => __( 'Photothèque', 'mesgalleries' ),
-					'scopeAll'       => __( 'Toute la médiathèque', 'mesgalleries' ),
-					'search'         => __( 'Rechercher…', 'mesgalleries' ),
-					'allTags'        => __( 'Tous les mots-clés', 'mesgalleries' ),
-					'untagged'       => __( 'Sans mot-clé', 'mesgalleries' ),
-					'orderNew'       => __( 'Plus récentes', 'mesgalleries' ),
-					'orderOld'       => __( 'Plus anciennes', 'mesgalleries' ),
-					'orderTitle'     => __( 'Titre A→Z', 'mesgalleries' ),
-					'upload'         => __( 'Ajouter des photos', 'mesgalleries' ),
-					'drop'           => __( 'Déposez vos images ici pour les ajouter', 'mesgalleries' ),
-					'dropIn'         => __( 'dans « %s »', 'mesgalleries' ),
-					'tooBig'         => __( 'Fichier trop volumineux', 'mesgalleries' ),
-					'notImage'       => __( 'Ce n’est pas une image', 'mesgalleries' ),
-					'uploading'      => __( 'Envoi…', 'mesgalleries' ),
-					'uploaded'       => __( 'Ajoutée', 'mesgalleries' ),
-					'total'          => __( '%d photo(s)', 'mesgalleries' ),
-					'empty'          => __( 'Aucune photo ici. Ajoutez-en avec le bouton « Ajouter des photos » ou en les glissant dans cette zone.', 'mesgalleries' ),
-					'emptyFilter'    => __( 'Aucune photo ne correspond à ces filtres.', 'mesgalleries' ),
-					'more'           => __( 'Charger plus', 'mesgalleries' ),
-					'loading'        => __( 'Chargement…', 'mesgalleries' ),
-					'error'          => __( 'Une erreur est survenue.', 'mesgalleries' ),
-					'selected'       => __( '%d sélectionnée(s)', 'mesgalleries' ),
-					'selectAll'      => __( 'Tout sélectionner', 'mesgalleries' ),
-					'clear'          => __( 'Désélectionner', 'mesgalleries' ),
-					'toGallery'      => __( 'Ajouter à la galerie…', 'mesgalleries' ),
-					'add'            => __( 'Ajouter', 'mesgalleries' ),
-					'newGallery'     => __( 'Nouvelle galerie avec la sélection', 'mesgalleries' ),
-					'newGalleryName' => __( 'Titre de la nouvelle galerie :', 'mesgalleries' ),
-					'moveTo'         => __( 'Déplacer vers…', 'mesgalleries' ),
-					'tagsPh'         => __( 'mots-clés, séparés par des virgules', 'mesgalleries' ),
-					'addTags'        => __( '+ Mots-clés', 'mesgalleries' ),
-					'removeTags'     => __( '− Mots-clés', 'mesgalleries' ),
-					'addLibrary'     => __( 'Ajouter à la photothèque', 'mesgalleries' ),
-					'removeLibrary'  => __( 'Retirer de la photothèque', 'mesgalleries' ),
-					'removeConfirm'  => __( 'Retirer ces photos de la photothèque ? Elles restent dans la médiathèque et dans les galeries.', 'mesgalleries' ),
-					'export'         => __( 'Exporter (ZIP)', 'mesgalleries' ),
-					'outside'        => __( 'Hors photothèque', 'mesgalleries' ),
-					'edit'           => __( 'Modifier le média', 'mesgalleries' ),
-					'pickAdd'        => __( 'Ajouter %d photo(s) à la galerie', 'mesgalleries' ),
-					'cancel'         => __( 'Annuler', 'mesgalleries' ),
-					'done'           => __( 'C’est fait.', 'mesgalleries' ),
-					'dragHint'       => __( 'Astuce : glissez des photos sur un dossier pour les y ranger.', 'mesgalleries' ),
+					'folders'        => __( 'Dossiers', 'mesgaleries' ),
+					'allPhotos'      => __( 'Toutes les photos', 'mesgaleries' ),
+					'unfiled'        => __( 'Sans dossier', 'mesgaleries' ),
+					'newFolder'      => __( 'Nouveau dossier', 'mesgaleries' ),
+					'newFolderIn'    => __( 'Nom du nouveau dossier (créé dans « %s ») :', 'mesgaleries' ),
+					'newFolderRoot'  => __( 'Nom du nouveau dossier :', 'mesgaleries' ),
+					'rename'         => __( 'Renommer', 'mesgaleries' ),
+					'renamePrompt'   => __( 'Nouveau nom du dossier :', 'mesgaleries' ),
+					'delete'         => __( 'Supprimer', 'mesgaleries' ),
+					'deleteConfirm'  => __( 'Supprimer le dossier « %s » ? Les photos ne sont pas supprimées : elles passent dans le dossier parent ou « Sans dossier ».', 'mesgaleries' ),
+					'scopeLibrary'   => __( 'Photothèque', 'mesgaleries' ),
+					'scopeAll'       => __( 'Toute la médiathèque', 'mesgaleries' ),
+					'search'         => __( 'Rechercher…', 'mesgaleries' ),
+					'allTags'        => __( 'Tous les mots-clés', 'mesgaleries' ),
+					'untagged'       => __( 'Sans mot-clé', 'mesgaleries' ),
+					'orderNew'       => __( 'Plus récentes', 'mesgaleries' ),
+					'orderOld'       => __( 'Plus anciennes', 'mesgaleries' ),
+					'orderTitle'     => __( 'Titre A→Z', 'mesgaleries' ),
+					'upload'         => __( 'Ajouter des photos', 'mesgaleries' ),
+					'drop'           => __( 'Déposez vos images ici pour les ajouter', 'mesgaleries' ),
+					'dropIn'         => __( 'dans « %s »', 'mesgaleries' ),
+					'tooBig'         => __( 'Fichier trop volumineux', 'mesgaleries' ),
+					'notImage'       => __( 'Ce n’est pas une image', 'mesgaleries' ),
+					'uploading'      => __( 'Envoi…', 'mesgaleries' ),
+					'uploaded'       => __( 'Ajoutée', 'mesgaleries' ),
+					'total'          => __( '%d photo(s)', 'mesgaleries' ),
+					'empty'          => __( 'Aucune photo ici. Ajoutez-en avec le bouton « Ajouter des photos » ou en les glissant dans cette zone.', 'mesgaleries' ),
+					'emptyFilter'    => __( 'Aucune photo ne correspond à ces filtres.', 'mesgaleries' ),
+					'more'           => __( 'Charger plus', 'mesgaleries' ),
+					'loading'        => __( 'Chargement…', 'mesgaleries' ),
+					'error'          => __( 'Une erreur est survenue.', 'mesgaleries' ),
+					'selected'       => __( '%d sélectionnée(s)', 'mesgaleries' ),
+					'selectAll'      => __( 'Tout sélectionner', 'mesgaleries' ),
+					'clear'          => __( 'Désélectionner', 'mesgaleries' ),
+					'toGallery'      => __( 'Ajouter à la galerie…', 'mesgaleries' ),
+					'add'            => __( 'Ajouter', 'mesgaleries' ),
+					'newGallery'     => __( 'Nouvelle galerie avec la sélection', 'mesgaleries' ),
+					'newGalleryName' => __( 'Titre de la nouvelle galerie :', 'mesgaleries' ),
+					'moveTo'         => __( 'Déplacer vers…', 'mesgaleries' ),
+					'tagsPh'         => __( 'mots-clés, séparés par des virgules', 'mesgaleries' ),
+					'addTags'        => __( '+ Mots-clés', 'mesgaleries' ),
+					'removeTags'     => __( '− Mots-clés', 'mesgaleries' ),
+					'addLibrary'     => __( 'Ajouter à la photothèque', 'mesgaleries' ),
+					'removeLibrary'  => __( 'Retirer de la photothèque', 'mesgaleries' ),
+					'removeConfirm'  => __( 'Retirer ces photos de la photothèque ? Elles restent dans la médiathèque et dans les galeries.', 'mesgaleries' ),
+					'export'         => __( 'Exporter (ZIP)', 'mesgaleries' ),
+					'outside'        => __( 'Hors photothèque', 'mesgaleries' ),
+					'edit'           => __( 'Modifier le média', 'mesgaleries' ),
+					'pickAdd'        => __( 'Ajouter %d photo(s) à la galerie', 'mesgaleries' ),
+					'cancel'         => __( 'Annuler', 'mesgaleries' ),
+					'done'           => __( 'C’est fait.', 'mesgaleries' ),
+					'dragHint'       => __( 'Astuce : glissez des photos sur un dossier pour les y ranger.', 'mesgaleries' ),
 				),
 			)
 		);
@@ -313,12 +313,12 @@ class Library {
 	 */
 	public function page() {
 		if ( ! self::can() ) {
-			wp_die( esc_html__( 'Vous n’avez pas l’autorisation d’accéder à cette page.', 'mesgalleries' ) );
+			wp_die( esc_html__( 'Vous n’avez pas l’autorisation d’accéder à cette page.', 'mesgaleries' ) );
 		}
-		echo '<div class="wrap mg-library-wrap"><h1>' . esc_html__( 'Photothèque', 'mesgalleries' ) . '</h1>';
-		echo '<p class="description">' . esc_html__( 'Rangez ici vos photos, puis sélectionnez-les pour composer vos galeries. Elles restent aussi visibles dans la médiathèque WordPress.', 'mesgalleries' ) . '</p>';
+		echo '<div class="wrap mg-library-wrap"><h1>' . esc_html__( 'Photothèque', 'mesgaleries' ) . '</h1>';
+		echo '<p class="description">' . esc_html__( 'Rangez ici vos photos, puis sélectionnez-les pour composer vos galeries. Elles restent aussi visibles dans la médiathèque WordPress.', 'mesgaleries' ) . '</p>';
 		echo '<div id="mg-library-app" class="mg-library-app"></div>';
-		echo '<noscript><p>' . esc_html__( 'La photothèque nécessite JavaScript.', 'mesgalleries' ) . '</p></noscript></div>';
+		echo '<noscript><p>' . esc_html__( 'La photothèque nécessite JavaScript.', 'mesgaleries' ) . '</p></noscript></div>';
 	}
 
 	/* ---------------------------------------------------------------------
@@ -331,7 +331,7 @@ class Library {
 	private function check() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! self::can() ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 	}
 
@@ -525,7 +525,7 @@ class Library {
 
 		if ( 'create' === $op ) {
 			if ( ! current_user_can( $tax->cap->edit_terms ) || '' === $name ) {
-				wp_send_json_error( array( 'message' => __( 'Nom manquant ou action non autorisée.', 'mesgalleries' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'Nom manquant ou action non autorisée.', 'mesgaleries' ) ), 400 );
 			}
 			$parent = absint( self::param( 'parent' ) );
 			if ( $parent && ! term_exists( $parent, PostTypes::FOLDER ) ) {
@@ -534,16 +534,16 @@ class Library {
 			$res = wp_insert_term( $name, PostTypes::FOLDER, array( 'parent' => $parent ) );
 		} elseif ( 'rename' === $op ) {
 			if ( ! current_user_can( $tax->cap->edit_terms ) || '' === $name || ! term_exists( $id, PostTypes::FOLDER ) ) {
-				wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 400 );
 			}
 			$res = wp_update_term( $id, PostTypes::FOLDER, array( 'name' => $name ) );
 		} elseif ( 'delete' === $op ) {
 			if ( ! current_user_can( $tax->cap->delete_terms ) || ! term_exists( $id, PostTypes::FOLDER ) ) {
-				wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+				wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 			}
 			$res = wp_delete_term( $id, PostTypes::FOLDER );
 		} else {
-			wp_send_json_error( array( 'message' => __( 'Action inconnue.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Action inconnue.', 'mesgaleries' ) ), 400 );
 		}
 
 		if ( is_wp_error( $res ) ) {
@@ -560,7 +560,7 @@ class Library {
 		$ids = self::ids();
 		$op  = self::param( 'op' );
 		if ( ! $ids ) {
-			wp_send_json_error( array( 'message' => __( 'Aucune photo sélectionnée.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Aucune photo sélectionnée.', 'mesgaleries' ) ), 400 );
 		}
 
 		switch ( $op ) {
@@ -579,11 +579,11 @@ class Library {
 			case 'add_tags':
 			case 'remove_tags':
 				if ( ! BulkTags::can() ) {
-					wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+					wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 				}
 				$names = BulkTags::parse_names( self::param( 'tags' ) );
 				if ( ! $names ) {
-					wp_send_json_error( array( 'message' => __( 'Saisissez au moins un mot-clé.', 'mesgalleries' ) ), 400 );
+					wp_send_json_error( array( 'message' => __( 'Saisissez au moins un mot-clé.', 'mesgaleries' ) ), 400 );
 				}
 				$n = BulkTags::apply( $ids, $names, 'add_tags' === $op ? 'add' : 'remove' );
 				break;
@@ -591,14 +591,14 @@ class Library {
 			case 'add_to_gallery':
 				$gallery = absint( self::param( 'gallery' ) );
 				if ( ! $gallery || PostTypes::GALLERY !== get_post_type( $gallery ) || ! current_user_can( 'edit_post', $gallery ) ) {
-					wp_send_json_error( array( 'message' => __( 'Galerie introuvable ou non autorisée.', 'mesgalleries' ) ), 403 );
+					wp_send_json_error( array( 'message' => __( 'Galerie introuvable ou non autorisée.', 'mesgaleries' ) ), 403 );
 				}
 				$valid = Source::sanitize_items( $ids );
 				$items = array_values( array_unique( array_merge( Source::items( $gallery ), $valid ) ) );
 				update_post_meta( $gallery, Source::META_ITEMS, $items );
 				$n       = count( $valid );
 				$message = 'tags' === Source::get( $gallery )['mode']
-					? __( 'Photos ajoutées à la sélection manuelle. Attention : cette galerie est réglée sur « Par mots-clés » ; passez-la en « Sélection manuelle » pour les afficher.', 'mesgalleries' )
+					? __( 'Photos ajoutées à la sélection manuelle. Attention : cette galerie est réglée sur « Par mots-clés » ; passez-la en « Sélection manuelle » pour les afficher.', 'mesgaleries' )
 					: '';
 				wp_send_json_success(
 					array(
@@ -612,14 +612,14 @@ class Library {
 			case 'new_gallery':
 				$type = get_post_type_object( PostTypes::GALLERY );
 				if ( ! $type || ! current_user_can( $type->cap->create_posts ) ) {
-					wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+					wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 				}
 				$title = self::param( 'title' );
 				$id    = wp_insert_post(
 					array(
 						'post_type'   => PostTypes::GALLERY,
 						'post_status' => 'draft',
-						'post_title'  => '' !== $title ? $title : __( 'Nouvelle galerie', 'mesgalleries' ),
+						'post_title'  => '' !== $title ? $title : __( 'Nouvelle galerie', 'mesgaleries' ),
 					),
 					true
 				);
@@ -637,7 +637,7 @@ class Library {
 				break;
 
 			default:
-				wp_send_json_error( array( 'message' => __( 'Action inconnue.', 'mesgalleries' ) ), 400 );
+				wp_send_json_error( array( 'message' => __( 'Action inconnue.', 'mesgaleries' ) ), 400 );
 		}
 
 		wp_send_json_success( array( 'count' => $n ) );
@@ -649,7 +649,7 @@ class Library {
 	public function ajax_upload() {
 		$this->check();
 		if ( empty( $_FILES['file'] ) ) {
-			wp_send_json_error( array( 'message' => __( 'Aucun fichier reçu.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Aucun fichier reçu.', 'mesgaleries' ) ), 400 );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -662,14 +662,14 @@ class Library {
 		try {
 			$id = media_handle_upload( 'file', 0, array(), array( 'test_form' => false ) );
 		} catch ( \Throwable $e ) {
-			wp_send_json_error( array( 'message' => __( 'Le serveur n’a pas pu traiter cette image (trop lourde ?).', 'mesgalleries' ) ), 500 );
+			wp_send_json_error( array( 'message' => __( 'Le serveur n’a pas pu traiter cette image (trop lourde ?).', 'mesgaleries' ) ), 500 );
 		}
 		if ( is_wp_error( $id ) ) {
 			wp_send_json_error( array( 'message' => $id->get_error_message() ), 400 );
 		}
 		if ( ! wp_attachment_is_image( $id ) ) {
 			wp_delete_attachment( $id, true );
-			wp_send_json_error( array( 'message' => __( 'Seules les images sont acceptées.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Seules les images sont acceptées.', 'mesgaleries' ) ), 400 );
 		}
 
 		update_post_meta( $id, self::META, '1' );

@@ -1,12 +1,12 @@
 /**
- * MesGalleries – Photothèque (page de gestion et sélecteur de l'écran galerie).
+ * MesGaleries – Photothèque (page de gestion et sélecteur de l'écran galerie).
  *
- * MesGalleriesLibraryApp.mount( element, { mode: 'manage' | 'pick', onPick: fn, onCancel: fn } )
+ * MesGaleriesLibraryApp.mount( element, { mode: 'manage' | 'pick', onPick: fn, onCancel: fn } )
  */
 ( function ( $ ) {
 	'use strict';
 
-	var C = window.MesGalleriesLibrary || {};
+	var C = window.MesGaleriesLibrary || {};
 	var t = C.i18n || {};
 
 	function fmt( s ) {
@@ -22,7 +22,7 @@
 		} );
 	}
 	function post( action, data ) {
-		return $.post( C.ajaxUrl, $.extend( { action: 'mesgalleries_lib_' + action, nonce: C.nonce }, data || {} ) );
+		return $.post( C.ajaxUrl, $.extend( { action: 'mesgaleries_lib_' + action, nonce: C.nonce }, data || {} ) );
 	}
 	function errorText( xhr ) {
 		var r = xhr && xhr.responseJSON;
@@ -638,7 +638,7 @@
 		}
 		// Formulaire POST : pas de limite de longueur d'URL pour les grandes sélections.
 		var $f = $( '<form method="post" target="_self" hidden/>' ).attr( 'action', C.exportUrl );
-		$.each( { action: 'mesgalleries_export', _wpnonce: C.exportNonce, ids: this.selectedOrder.join( ',' ), size: 'original' }, function ( k, v ) {
+		$.each( { action: 'mesgaleries_export', _wpnonce: C.exportNonce, ids: this.selectedOrder.join( ',' ), size: 'original' }, function ( k, v ) {
 			$( '<input type="hidden"/>' ).attr( 'name', k ).val( v ).appendTo( $f );
 		} );
 		$f.appendTo( document.body ).trigger( 'submit' ).remove();
@@ -682,7 +682,7 @@
 				return;
 			}
 			var fd = new window.FormData();
-			fd.append( 'action', 'mesgalleries_lib_upload' );
+			fd.append( 'action', 'mesgaleries_lib_upload' );
 			fd.append( 'nonce', C.nonce );
 			fd.append( 'folder', folder );
 			fd.append( 'file', job.file );
@@ -728,7 +728,7 @@
 	};
 
 	/* ================================================================== */
-	window.MesGalleriesLibraryApp = {
+	window.MesGaleriesLibraryApp = {
 		mount: function ( el, opts ) {
 			return new App( el, opts || {} );
 		}
@@ -737,7 +737,7 @@
 	$( function () {
 		var el = document.getElementById( 'mg-library-app' );
 		if ( el ) {
-			window.MesGalleriesLibraryApp.mount( el, { mode: 'manage' } );
+			window.MesGaleriesLibraryApp.mount( el, { mode: 'manage' } );
 		}
 	} );
 }( jQuery ) );

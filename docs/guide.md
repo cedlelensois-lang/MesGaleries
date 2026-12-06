@@ -1,6 +1,6 @@
-# MesGalleries : guide d'utilisation
+# MesGaleries : guide d'utilisation
 
-Ce guide explique pas à pas comment utiliser MesGalleries : ranger ses photos, créer des galeries, les afficher dans une page, importer des photos depuis d'autres extensions, et régler l'apparence.
+Ce guide explique pas à pas comment utiliser MesGaleries : ranger ses photos, créer des galeries, les afficher dans une page, importer des photos depuis d'autres extensions, et régler l'apparence.
 
 ## Sommaire
 
@@ -27,15 +27,23 @@ Ce guide explique pas à pas comment utiliser MesGalleries : ranger ses photos, 
 
 **Installer :**
 
-1. Téléchargez `mesgalleries.zip` depuis la [dernière version GitHub](https://github.com/cedlelensois-lang/MesGalleries/releases/latest). Prenez le fichier joint à la version, et non « Source code ».
+1. Téléchargez `mesgaleries.zip` depuis la [dernière version GitHub](https://github.com/cedlelensois-lang/MesGaleries/releases/latest). Prenez le fichier joint à la version, et non « Source code ».
 2. Dans WordPress, ouvrez **Extensions → Ajouter → Téléverser une extension**.
 3. Choisissez le fichier, cliquez sur **Installer maintenant**, puis sur **Activer**.
 
 **Mettre à jour :** les nouvelles versions apparaissent dans **Tableau de bord → Mises à jour**, comme pour toute extension. Vous pouvez aussi téléverser la nouvelle archive : WordPress propose alors « Remplacer la version installée ». Vos galeries et vos réglages sont conservés.
 
+**Vous aviez l'ancienne version « MesGalleries » (avant 1.13.0) :** l'extension a changé de nom, WordPress la voit donc comme une nouvelle extension et ne la propose pas en mise à jour.
+
+1. Installez et activez MesGaleries comme ci-dessus, **sans supprimer l'ancienne d'abord**. L'activation désactive MesGalleries et reprend vos galeries, réglages, mots-clés, dossiers et miniatures.
+2. Vérifiez une page contenant une galerie. Les anciens codes courts `[mesgallery …]` et les blocs déjà insérés fonctionnent toujours.
+3. Supprimez l'ancienne extension MesGalleries dans **Extensions**. MesGaleries étant active, cette suppression ne touche plus aux galeries.
+
+Les versions suivantes de MesGaleries arrivent ensuite par les mises à jour habituelles.
+
 ## 2. Vue d'ensemble
 
-Le menu **MesGalleries** contient :
+Le menu **MesGaleries** contient :
 
 | Menu | Rôle |
 |---|---|
@@ -44,13 +52,13 @@ Le menu **MesGalleries** contient :
 | **Ajouter** | Créer une nouvelle galerie |
 | **Importer** | Importer des photos depuis un dossier du serveur, depuis Gmedia ou depuis NextGEN Gallery |
 
-Dans le menu **Médias**, MesGalleries ajoute aussi la taxonomie **Mots-clés photo**.
+Dans le menu **Médias**, MesGaleries ajoute aussi la taxonomie **Mots-clés photo**.
 
 **Principe :** les photos restent des médias WordPress ordinaires. La photothèque les range en dossiers, les mots-clés les décrivent, et une galerie est une sélection de photos accompagnée de ses réglages d'affichage.
 
 ## 3. La photothèque
 
-**MesGalleries → Photothèque** est l'endroit où vous rangez vos photos et où vous les choisissez pour composer vos galeries.
+**MesGaleries → Photothèque** est l'endroit où vous rangez vos photos et où vous les choisissez pour composer vos galeries.
 
 ### Ajouter des photos
 
@@ -101,7 +109,7 @@ Les mots-clés servent à trois choses : remplir automatiquement les galeries, f
 
 ## 5. Créer une galerie
 
-1. Ouvrez **MesGalleries → Ajouter** et donnez un titre à la galerie.
+1. Ouvrez **MesGaleries → Ajouter** et donnez un titre à la galerie.
 2. **Mise en page :** cliquez sur une vignette (voir les [12 mises en page](#7-les-12-mises-en-page)). Les réglages qui ne concernent pas la mise en page choisie sont masqués.
 3. **Images de la galerie :** choisissez la source.
 
@@ -129,16 +137,16 @@ Les mots-clés servent à trois choses : remplir automatiquement les galeries, f
 
 ### Avec le bloc (éditeur WordPress)
 
-1. Ajoutez le bloc **MesGalleries** (catégorie Médias).
+1. Ajoutez le bloc **MesGaleries** (catégorie Médias).
 2. Choisissez la galerie dans la liste : un aperçu s'affiche.
 3. Dans la colonne de droite, **Affichage pour cette page** permet de changer la **mise en page**, les **colonnes** ou le nombre d'**images par page** pour cette insertion seulement. Les réglages de la galerie ne changent pas.
 
 ### Avec le code court
 
 ```text
-[mesgallery id="12"]
-[mesgallery id="12" layout="slideshow"]
-[mesgallery id="12" layout="grid" columns="4" per_page="12"]
+[mesgalerie id="12"]
+[mesgalerie id="12" layout="slideshow"]
+[mesgalerie id="12" layout="grid" columns="4" per_page="12"]
 ```
 
 Valeurs possibles de `layout` : `responsive`, `grid`, `justified`, `masonry`, `mosaic`, `blog`, `single`, `carousel`, `slideshow`, `browser`, `filmstrip`, `tagcloud`. Les valeurs de `columns` vont de `auto` à `6`, et `per_page` active une pagination numérotée. Les valeurs incorrectes sont ignorées.
@@ -211,7 +219,7 @@ Boîte réservée aux administrateurs. Exemple : `.mesgallery-12 .mg-item { bord
 
 ## 9. Importer des photos
 
-**MesGalleries → Importer** (réservé aux administrateurs). L'import se fait par petits lots, avec une barre de progression et un journal ; gardez la page ouverte jusqu'à la fin. Relancer un import ne crée **jamais de doublon** : les photos déjà importées sont ignorées ou complétées.
+**MesGaleries → Importer** (réservé aux administrateurs). L'import se fait par petits lots, avec une barre de progression et un journal ; gardez la page ouverte jusqu'à la fin. Relancer un import ne crée **jamais de doublon** : les photos déjà importées sont ignorées ou complétées.
 
 ### Depuis Gmedia
 
@@ -220,7 +228,7 @@ Le bloc s'affiche si Gmedia est présent sur le site.
 1. Choisissez toutes les images, ou certains albums.
 2. Options :
    - un dossier de la photothèque par album, rangé où vous voulez ;
-   - une galerie MesGalleries par album, dans l'ordre de l'album ;
+   - une galerie MesGaleries par album, dans l'ordre de l'album ;
    - les tags et catégories Gmedia repris comme mots-clés photo.
 3. Cliquez sur **Analyser**, puis sur **Importer**.
 
@@ -233,11 +241,11 @@ Le bloc s'affiche si les données NextGEN existent, même si NextGEN est désact
 1. Choisissez toutes les galeries, ou certaines. Une option ignore les photos masquées.
 2. Options :
    - un dossier par galerie, éventuellement rangé sous le nom de son album NextGEN ;
-   - une galerie MesGalleries par galerie NextGEN, dans le même ordre ;
+   - une galerie MesGaleries par galerie NextGEN, dans le même ordre ;
    - les tags NextGEN repris comme mots-clés.
 3. Cliquez sur **Analyser**, puis sur **Importer**.
 
-Le fichier d'origine `_backup` (avant redimensionnement par NextGEN) est repris s'il existe. Les codes courts NextGEN des pages (`[ngg …]`, `[imagely …]`) ne sont pas convertis : remplacez-les par le bloc MesGalleries des galeries créées. Les liens vers ces galeries s'affichent à la fin de l'import.
+Le fichier d'origine `_backup` (avant redimensionnement par NextGEN) est repris s'il existe. Les codes courts NextGEN des pages (`[ngg …]`, `[imagely …]`) ne sont pas convertis : remplacez-les par le bloc MesGaleries des galeries créées. Les liens vers ces galeries s'affichent à la fin de l'import.
 
 ### Depuis un dossier du serveur
 
@@ -255,7 +263,7 @@ Le fichier d'origine `_backup` (avant redimensionnement par NextGEN) est repris 
 
 Les images qui sont déjà dans `wp-content/uploads` sont ajoutées **sans copie**. Les autres sont **copiées** dans le dossier des médias, et l'original n'est jamais modifié.
 
-Pour importer depuis un dossier situé hors de WordPress (par exemple TNG installé à côté), voir le filtre `mesgalleries_import_roots` à la [section 13](#13-pour-les-développeurs).
+Pour importer depuis un dossier situé hors de WordPress (par exemple TNG installé à côté), voir le filtre `mesgaleries_import_roots` à la [section 13](#13-pour-les-développeurs).
 
 ## 10. Outils
 
@@ -317,7 +325,7 @@ Mise en page **Diaporama**, hauteur 500 px, cadrage « Remplir le cadre », déf
 | Problème | Solution |
 |---|---|
 | Photos un peu floues ou mal cadrées à la première visite | Les miniatures sont en cours de préparation en arrière-plan. Cliquez sur **Préparer les miniatures** pour tout créer tout de suite |
-| Erreurs 500 intermittentes | MesGalleries ne crée plus d'images pendant les visites. Si l'erreur arrive aussi sur des pages sans galerie, c'est une limite de l'hébergement : robots trop nombreux, extensions lourdes. Consultez les journaux de l'hébergeur, bloquez les robots gourmands, et utilisez un cache de pages |
+| Erreurs 500 intermittentes | MesGaleries ne crée plus d'images pendant les visites. Si l'erreur arrive aussi sur des pages sans galerie, c'est une limite de l'hébergement : robots trop nombreux, extensions lourdes. Consultez les journaux de l'hébergeur, bloquez les robots gourmands, et utilisez un cache de pages |
 | Les couleurs ou la mise en page ne changent pas | Videz le cache de votre extension de cache, puis le cache du navigateur (Ctrl + F5). Vérifiez aussi que la boîte CSS personnalisé ne force pas d'autres valeurs |
 | Le nom d'un mot-clé contient `''` | Ancienne donnée NextGEN : renommez-le dans Médias → Mots-clés photo |
 | Une galerie reste vide | Pour une galerie automatique, vérifiez les mots-clés cochés avec **Voir les images correspondantes** ; une galerie non publiée n'est pas montrée aux visiteurs |
@@ -332,23 +340,23 @@ Mise en page **Diaporama**, hauteur 500 px, cadrage « Remplir le cadre », déf
 
 | Constante | Effet |
 |---|---|
-| `MESGALLERIES_DISABLE_UPDATES` | `true` : ne vérifie pas les mises à jour sur GitHub |
-| `MESGALLERIES_DELETE_TAGS` | `true` : la désinstallation supprime aussi les mots-clés, les dossiers et l'appartenance à la photothèque |
+| `MESGALERIES_DISABLE_UPDATES` | `true` : ne vérifie pas les mises à jour sur GitHub |
+| `MESGALERIES_DELETE_TAGS` | `true` : la désinstallation supprime aussi les mots-clés, les dossiers et l'appartenance à la photothèque |
 
 ### Filtres
 
 | Filtre | Rôle |
 |---|---|
-| `mesgalleries_attachment_ids( $ids, $gallery_id, $settings, $source )` | Modifie la liste finale des images d'une galerie |
-| `mesgalleries_gallery_html( $html, $gallery_id, $settings )` | Modifie le HTML d'une galerie |
-| `mesgalleries_default_tag_limit( 500 )` | Nombre maximal d'images d'une galerie automatique sans limite fixée |
-| `mesgalleries_import_roots( $roots )` | Dossiers racines autorisés pour l'import par dossier |
-| `mesgalleries_generate_on_view( false )` | `true` : crée les miniatures pendant les visites (déconseillé) |
+| `mesgaleries_attachment_ids( $ids, $gallery_id, $settings, $source )` | Modifie la liste finale des images d'une galerie |
+| `mesgaleries_gallery_html( $html, $gallery_id, $settings )` | Modifie le HTML d'une galerie |
+| `mesgaleries_default_tag_limit( 500 )` | Nombre maximal d'images d'une galerie automatique sans limite fixée |
+| `mesgaleries_import_roots( $roots )` | Dossiers racines autorisés pour l'import par dossier |
+| `mesgaleries_generate_on_view( false )` | `true` : crée les miniatures pendant les visites (déconseillé) |
 
 Exemple : autoriser l'import depuis le dossier des photos de TNG installé à côté de WordPress :
 
 ```php
-add_filter( 'mesgalleries_import_roots', function ( $roots ) {
+add_filter( 'mesgaleries_import_roots', function ( $roots ) {
 	$roots['tng'] = array( 'label' => 'TNG', 'path' => '/chemin/vers/tng/photos' );
 	return $roots;
 } );
@@ -362,12 +370,12 @@ add_filter( 'mesgalleries_import_roots', function ( $roots ) {
 | Mots-clés photo / dossiers | taxonomies `mg_media_tag` / `mg_media_folder` (sur les médias) |
 | Réglages, source, sélection, CSS d'une galerie | métadonnées `_mg_settings`, `_mg_source`, `_mg_items`, `_mg_custom_css` |
 | Photothèque, lien personnalisé, miniatures, empreintes | métadonnées des médias `_mg_in_library`, `_mg_url`, `_mg_thumbs`, `_mg_hash` |
-| Miniatures générées | `wp-content/uploads/mesgalleries/` |
-| Tâche de préparation des miniatures | événement programmé `mesgalleries_warm` |
+| Miniatures générées | `wp-content/uploads/mesgaleries/` |
+| Tâche de préparation des miniatures | événement programmé `mesgaleries_warm` |
 
 ### Traduction
 
-L'interface est rédigée en français. Le modèle `languages/mesgalleries.pot` sert à créer d'autres langues (avec Loco Translate ou Poedit). Pour le régénérer après une modification : `python3 bin/make-pot.py`.
+L'interface est rédigée en français. Le modèle `languages/mesgaleries.pot` sert à créer d'autres langues (avec Loco Translate ou Poedit). Pour le régénérer après une modification : `python3 bin/make-pot.py`.
 
 ## 14. Désinstallation
 
@@ -379,6 +387,6 @@ Désactiver l'extension ne supprime rien. **Supprimer** l'extension (Extensions 
 Sont **conservés** :
 
 - vos photos, qui restent dans la médiathèque ;
-- les mots-clés, les dossiers et l'appartenance à la photothèque, sauf si `MESGALLERIES_DELETE_TAGS` vaut `true` dans `wp-config.php`.
+- les mots-clés, les dossiers et l'appartenance à la photothèque, sauf si `MESGALERIES_DELETE_TAGS` vaut `true` dans `wp-config.php`.
 
 Avant de supprimer l'extension, retirez ses blocs et codes courts des pages : la colonne **Utilisée dans** indique où ils se trouvent.

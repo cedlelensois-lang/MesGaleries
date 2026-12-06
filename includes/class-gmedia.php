@@ -8,14 +8,14 @@
  *
  * Ce qui est repris : fichier original, titre, description, date, lien, mots-clés (gmedia_tag),
  * catégories (gmedia_category, en mots-clés), albums (gmedia_album → dossiers de la photothèque,
- * et galeries MesGalleries dans l'ordre de l'album).
+ * et galeries MesGaleries dans l'ordre de l'album).
  *
  * Gmedia n'est ni modifié ni désactivé : ses fichiers sont copiés, jamais déplacés.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Gmedia {
 
-	const NONCE      = 'mesgalleries_gmedia';
+	const NONCE      = 'mesgaleries_gmedia';
 	const META_ID    = '_mg_gmedia_id';
 	const META_ALBUM = '_mg_gmedia_album';
 	const BATCH_SIZE = 2;
@@ -34,8 +34,8 @@ class Gmedia {
 	 * Hooks.
 	 */
 	public function __construct() {
-		add_action( 'wp_ajax_mesgalleries_gmedia_scan', array( $this, 'ajax_scan' ) );
-		add_action( 'wp_ajax_mesgalleries_gmedia_batch', array( $this, 'ajax_batch' ) );
+		add_action( 'wp_ajax_mesgaleries_gmedia_scan', array( $this, 'ajax_scan' ) );
+		add_action( 'wp_ajax_mesgaleries_gmedia_batch', array( $this, 'ajax_batch' ) );
 	}
 
 	/**
@@ -110,30 +110,30 @@ class Gmedia {
 		$base = self::base_dir();
 		?>
 		<div class="mg-gmedia card">
-			<h2><?php esc_html_e( 'Importer depuis Gmedia', 'mesgalleries' ); ?></h2>
+			<h2><?php esc_html_e( 'Importer depuis Gmedia', 'mesgaleries' ); ?></h2>
 			<p>
 				<?php
 				printf(
 					/* translators: 1: nombre d'images, 2: nombre d'albums */
-					esc_html__( 'Gmedia est détecté sur ce site : %1$d image(s) dans %2$d album(s).', 'mesgalleries' ),
+					esc_html__( 'Gmedia est détecté sur ce site : %1$d image(s) dans %2$d album(s).', 'mesgaleries' ),
 					(int) $sum['images'],
 					count( $sum['albums'] )
 				);
 				?>
-				<?php esc_html_e( 'Les photos sont copiées dans la médiathèque ; Gmedia et ses galeries ne sont pas modifiés.', 'mesgalleries' ); ?>
+				<?php esc_html_e( 'Les photos sont copiées dans la médiathèque ; Gmedia et ses galeries ne sont pas modifiés.', 'mesgaleries' ); ?>
 			</p>
 			<?php if ( ! $base ) : ?>
-				<div class="notice notice-error inline"><p><?php esc_html_e( 'Le dossier wp-content/grand-media est introuvable : les fichiers ne pourront pas être copiés.', 'mesgalleries' ); ?></p></div>
+				<div class="notice notice-error inline"><p><?php esc_html_e( 'Le dossier wp-content/grand-media est introuvable : les fichiers ne pourront pas être copiés.', 'mesgaleries' ); ?></p></div>
 			<?php endif; ?>
 			<form id="mg-gmedia-form" onsubmit="return false;">
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Quelles photos', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Quelles photos', 'mesgaleries' ); ?></th>
 						<td>
 							<fieldset>
-								<legend class="screen-reader-text"><?php esc_html_e( 'Quelles photos', 'mesgalleries' ); ?></legend>
-								<label><input type="radio" name="scope" value="all" checked> <?php esc_html_e( 'Toutes les images Gmedia', 'mesgalleries' ); ?></label><br>
-								<label><input type="radio" name="scope" value="albums"> <?php esc_html_e( 'Seulement les albums cochés :', 'mesgalleries' ); ?></label>
+								<legend class="screen-reader-text"><?php esc_html_e( 'Quelles photos', 'mesgaleries' ); ?></legend>
+								<label><input type="radio" name="scope" value="all" checked> <?php esc_html_e( 'Toutes les images Gmedia', 'mesgaleries' ); ?></label><br>
+								<label><input type="radio" name="scope" value="albums"> <?php esc_html_e( 'Seulement les albums cochés :', 'mesgaleries' ); ?></label>
 							</fieldset>
 							<?php if ( $sum['albums'] ) : ?>
 								<ul class="mg-term-list mg-gmedia-albums">
@@ -145,13 +145,13 @@ class Gmedia {
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Albums', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Albums', 'mesgaleries' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="album_folders" value="1" checked> <?php esc_html_e( 'Créer un dossier de la photothèque par album', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="album_folders" value="1" checked> <?php esc_html_e( 'Créer un dossier de la photothèque par album', 'mesgaleries' ); ?></label>
 							<p>
-								<label for="mg-gmedia-parent"><?php esc_html_e( 'Dans le dossier :', 'mesgalleries' ); ?></label>
+								<label for="mg-gmedia-parent"><?php esc_html_e( 'Dans le dossier :', 'mesgaleries' ); ?></label>
 								<select id="mg-gmedia-parent" name="parent">
-									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgalleries' ); ?></option>
+									<option value="0"><?php esc_html_e( '— Racine de la photothèque —', 'mesgaleries' ); ?></option>
 									<?php
 									foreach ( Import::folder_options() as $fid => $label ) {
 										printf( '<option value="%1$d">%2$s</option>', (int) $fid, esc_html( $label ) );
@@ -159,23 +159,23 @@ class Gmedia {
 									?>
 								</select>
 							</p>
-							<label><input type="checkbox" name="album_galleries" value="1" checked> <?php esc_html_e( 'Créer une galerie MesGalleries par album (photos dans l’ordre de l’album)', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="album_galleries" value="1" checked> <?php esc_html_e( 'Créer une galerie MesGaleries par album (photos dans l’ordre de l’album)', 'mesgaleries' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Mots-clés', 'mesgalleries' ); ?></th>
+						<th scope="row"><?php esc_html_e( 'Mots-clés', 'mesgaleries' ); ?></th>
 						<td>
-							<label><input type="checkbox" name="tags" value="1" checked> <?php esc_html_e( 'Reprendre les tags Gmedia comme mots-clés photo', 'mesgalleries' ); ?></label><br>
-							<label><input type="checkbox" name="categories" value="1" checked> <?php esc_html_e( 'Reprendre aussi les catégories Gmedia comme mots-clés photo', 'mesgalleries' ); ?></label>
+							<label><input type="checkbox" name="tags" value="1" checked> <?php esc_html_e( 'Reprendre les tags Gmedia comme mots-clés photo', 'mesgaleries' ); ?></label><br>
+							<label><input type="checkbox" name="categories" value="1" checked> <?php esc_html_e( 'Reprendre aussi les catégories Gmedia comme mots-clés photo', 'mesgaleries' ); ?></label>
 						</td>
 					</tr>
 					<tr>
-						<th scope="row"><?php esc_html_e( 'Déjà importées', 'mesgalleries' ); ?></th>
-						<td><label><input type="checkbox" name="update_existing" value="1" checked> <?php esc_html_e( 'Ne pas recopier les photos déjà importées, mais compléter leurs mots-clés, dossier et galeries', 'mesgalleries' ); ?></label></td>
+						<th scope="row"><?php esc_html_e( 'Déjà importées', 'mesgaleries' ); ?></th>
+						<td><label><input type="checkbox" name="update_existing" value="1" checked> <?php esc_html_e( 'Ne pas recopier les photos déjà importées, mais compléter leurs mots-clés, dossier et galeries', 'mesgaleries' ); ?></label></td>
 					</tr>
 				</table>
 				<p>
-					<button type="button" class="button" id="mg-gmedia-scan"><?php esc_html_e( 'Analyser', 'mesgalleries' ); ?></button>
+					<button type="button" class="button" id="mg-gmedia-scan"><?php esc_html_e( 'Analyser', 'mesgaleries' ); ?></button>
 					<button type="button" class="button button-primary" id="mg-gmedia-start" hidden></button>
 				</p>
 				<div id="mg-gmedia-status" class="mg-import-status" aria-live="polite"></div>
@@ -196,7 +196,7 @@ class Gmedia {
 	private function check() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! Import::can() || ! self::available() ) {
-			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgalleries' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'Action non autorisée.', 'mesgaleries' ) ), 403 );
 		}
 	}
 
@@ -222,7 +222,7 @@ class Gmedia {
 		$parent = isset( $_POST['parent'] ) ? absint( $_POST['parent'] ) : 0;
 		// phpcs:enable
 		if ( 'albums' === $scope && ! $albums ) {
-			wp_send_json_error( array( 'message' => __( 'Cochez au moins un album.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Cochez au moins un album.', 'mesgaleries' ) ), 400 );
 		}
 
 		$g = self::table( 'gmedia' );
@@ -281,7 +281,7 @@ class Gmedia {
 		// phpcs:enable
 		$job = $token ? get_transient( self::key( $token ) ) : false;
 		if ( ! is_array( $job ) ) {
-			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgalleries' ) ), 400 );
+			wp_send_json_error( array( 'message' => __( 'Session d’import expirée. Relancez l’analyse.', 'mesgaleries' ) ), 400 );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/image.php';
@@ -299,7 +299,7 @@ class Gmedia {
 			try {
 				$res = self::import_one( $gid, $job );
 			} catch ( \Throwable $e ) {
-				$res = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgalleries' ) );
+				$res = array( 'status' => 'error', 'message' => __( 'Erreur inattendue pendant le traitement de cette image (fichier trop lourd ou abîmé ?).', 'mesgaleries' ) );
 			}
 			$out[] = array_merge( array( 'file' => $res['label'] ?? ( '#' . $gid ) ), $res );
 			++$offset;
@@ -361,7 +361,7 @@ class Gmedia {
 		);
 		// phpcs:enable
 		if ( ! $row ) {
-			return array( 'status' => 'error', 'message' => __( 'Image introuvable dans Gmedia.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'message' => __( 'Image introuvable dans Gmedia.', 'mesgaleries' ) );
 		}
 		$name  = wp_basename( (string) $row->gmuid );
 		$label = $name . ( '' !== trim( (string) $row->title ) ? ' — ' . wp_strip_all_tags( $row->title ) : '' );
@@ -392,7 +392,7 @@ class Gmedia {
 					$job['names'][ (int) $album->term_id ] = wp_specialchars_decode( wp_strip_all_tags( (string) $album->name ), ENT_QUOTES );
 					$job['map'][ (int) $album->term_id ][] = array( (int) $album->gmedia_order, $existing );
 				}
-				return array( 'status' => 'skipped', 'label' => $label, 'message' => __( 'Déjà importée.', 'mesgalleries' ) );
+				return array( 'status' => 'skipped', 'label' => $label, 'message' => __( 'Déjà importée.', 'mesgaleries' ) );
 			}
 			self::attach_terms( $existing, $tags, $album, $opts, $job );
 			return array( 'status' => 'tagged', 'label' => $label, 'id' => $existing );
@@ -411,12 +411,12 @@ class Gmedia {
 			}
 		}
 		if ( ! $src ) {
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Fichier introuvable dans wp-content/grand-media.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Fichier introuvable dans wp-content/grand-media.', 'mesgaleries' ) );
 		}
 		$check = wp_check_filetype_and_ext( $src, $name );
 		$mime  = $check['type'] ? $check['type'] : wp_get_image_mime( $src );
 		if ( ! $mime || 0 !== strpos( (string) $mime, 'image/' ) || ! @getimagesize( $src ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Ce fichier n’est pas une image valide.', 'mesgaleries' ) );
 		}
 
 		// Copie dans le dossier des médias du mois de la photo Gmedia.
@@ -427,7 +427,7 @@ class Gmedia {
 		}
 		$dest = wp_normalize_path( $uploads['path'] . '/' . wp_unique_filename( $uploads['path'], sanitize_file_name( $name ) ) );
 		if ( ! @copy( $src, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgalleries' ) );
+			return array( 'status' => 'error', 'label' => $label, 'message' => __( 'Copie impossible (droits d’écriture ?).', 'mesgaleries' ) );
 		}
 		$stat = stat( dirname( $dest ) );
 		chmod( $dest, $stat['mode'] & 0000666 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_chmod

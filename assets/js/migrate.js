@@ -1,11 +1,11 @@
 /**
- * MesGalleries – imports depuis Gmedia et NextGEN (même déroulé ; textes de l'import par dossier).
+ * MesGaleries – imports depuis Gmedia et NextGEN (même déroulé ; textes de l'import par dossier).
  */
 ( function ( $ ) {
 	'use strict';
 
-	var base = window.MesGalleriesImport || {};
-	var cfg = window.MesGalleriesMigrate || {};
+	var base = window.MesGaleriesImport || {};
+	var cfg = window.MesGaleriesMigrate || {};
 	var t = $.extend( {}, base.i18n || {}, cfg.i18n || {} );
 
 	function fmt( s ) {
@@ -54,7 +54,7 @@
 				var $btn = $( this ).prop( 'disabled', true );
 				$log.empty();
 				$status.text( t.loading );
-				call( 'mesgalleries_' + prefix + '_scan' )
+				call( 'mesgaleries_' + prefix + '_scan' )
 					.done( function ( r ) {
 						if ( ! r || ! r.success ) {
 							$status.text( t.error );
@@ -93,7 +93,7 @@
 			}
 
 			function batch( offset ) {
-				call( 'mesgalleries_' + prefix + '_batch', { token: token, offset: offset } )
+				call( 'mesgaleries_' + prefix + '_batch', { token: token, offset: offset } )
 					.done( function ( r ) {
 						if ( ! r || ! r.success ) {
 							finish( ( r && r.data && r.data.message ) || t.error );

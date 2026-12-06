@@ -1,12 +1,18 @@
 # Historique des versions
 
-Toutes les modifications notables de MesGalleries. Les versions suivent la numérotation [SemVer](https://semver.org/lang/fr/).
+Toutes les modifications notables de MesGaleries. Les versions suivent la numérotation [SemVer](https://semver.org/lang/fr/).
+
+## 1.13.0
+
+- Nouveau nom : MesGalleries devient MesGaleries (orthographe française). Le code court affiché devient [mesgalerie id="…"] ; [mesgallery], [mesgalleries] et le bloc existant continuent de fonctionner.
+- Activer MesGaleries désactive l'ancienne extension MesGalleries et reprend ses galeries, réglages, mots-clés et miniatures sans rien recréer.
+- Supprimer ensuite l'ancienne extension depuis l'administration ne supprime plus les galeries.
 
 ## 1.12.0
 
 - Première publication sur GitHub.
 - Mises à jour automatiques depuis les versions GitHub (désactivables).
-- Fichier de traduction (languages/mesgalleries.pot) et traductions du bloc.
+- Fichier de traduction (languages/mesgaleries.pot) et traductions du bloc.
 - Audit de sécurité et de conformité WordPress ; documentation complète.
 
 ## 1.11.2

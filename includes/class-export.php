@@ -6,10 +6,10 @@
  * galerie, et un fichier photos.csv (titre, légende, description, texte alternatif,
  * mots-clés, dossier, date) lisible dans Excel / LibreOffice.
  *
- * @package MesGalleries
+ * @package MesGaleries
  */
 
-namespace MesGalleries;
+namespace MesGaleries;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  */
 class Export {
 
-	const NONCE  = 'mesgalleries_export';
-	const ACTION = 'mesgalleries_export';
+	const NONCE  = 'mesgaleries_export';
+	const ACTION = 'mesgaleries_export';
 
 	/**
 	 * Hooks.
@@ -61,7 +61,7 @@ class Export {
 	 * Boîte latérale « Exporter ».
 	 */
 	public function meta_box() {
-		add_meta_box( 'mg-export', __( 'Exporter les photos', 'mesgalleries' ), array( $this, 'box' ), null, 'side', 'low' );
+		add_meta_box( 'mg-export', __( 'Exporter les photos', 'mesgaleries' ), array( $this, 'box' ), null, 'side', 'low' );
 	}
 
 	/**
@@ -71,20 +71,20 @@ class Export {
 	 */
 	public function box( $post ) {
 		if ( ! self::available() ) {
-			echo '<p>' . esc_html__( 'L’export ZIP nécessite l’extension PHP « zip », absente de ce serveur. Demandez à votre hébergeur de l’activer.', 'mesgalleries' ) . '</p>';
+			echo '<p>' . esc_html__( 'L’export ZIP nécessite l’extension PHP « zip », absente de ce serveur. Demandez à votre hébergeur de l’activer.', 'mesgaleries' ) . '</p>';
 			return;
 		}
 		if ( 'auto-draft' === $post->post_status ) {
-			echo '<p>' . esc_html__( 'Enregistrez la galerie pour pouvoir l’exporter.', 'mesgalleries' ) . '</p>';
+			echo '<p>' . esc_html__( 'Enregistrez la galerie pour pouvoir l’exporter.', 'mesgaleries' ) . '</p>';
 			return;
 		}
-		echo '<p>' . esc_html__( 'Télécharge un fichier ZIP avec les photos de la galerie (dans son ordre) et un tableau photos.csv de leurs informations. Enregistrez d’abord vos modifications.', 'mesgalleries' ) . '</p>';
+		echo '<p>' . esc_html__( 'Télécharge un fichier ZIP avec les photos de la galerie (dans son ordre) et un tableau photos.csv de leurs informations. Enregistrez d’abord vos modifications.', 'mesgaleries' ) . '</p>';
 		printf(
 			'<p><a class="button button-primary" href="%1$s">%2$s</a></p><p><a href="%3$s">%4$s</a></p>',
 			esc_url( self::url( $post->ID, 'original' ) ),
-			esc_html__( 'Exporter les originaux', 'mesgalleries' ),
+			esc_html__( 'Exporter les originaux', 'mesgaleries' ),
 			esc_url( self::url( $post->ID, 'large' ) ),
-			esc_html__( 'Exporter en taille réduite (plus léger)', 'mesgalleries' )
+			esc_html__( 'Exporter en taille réduite (plus léger)', 'mesgaleries' )
 		);
 	}
 
@@ -96,7 +96,7 @@ class Export {
 	 */
 	public function row_action( $actions, $post ) {
 		if ( PostTypes::GALLERY === $post->post_type && self::available() && current_user_can( 'edit_post', $post->ID ) && 'trash' !== $post->post_status ) {
-			$actions['mg_export'] = '<a href="' . esc_url( self::url( $post->ID ) ) . '">' . esc_html__( 'Exporter (ZIP)', 'mesgalleries' ) . '</a>';
+			$actions['mg_export'] = '<a href="' . esc_url( self::url( $post->ID ) ) . '">' . esc_html__( 'Exporter (ZIP)', 'mesgaleries' ) . '</a>';
 		}
 		return $actions;
 	}
@@ -107,10 +107,10 @@ class Export {
 	public function handle() {
 		check_admin_referer( self::NONCE );
 		if ( ! current_user_can( 'upload_files' ) ) {
-			wp_die( esc_html__( 'Action non autorisée.', 'mesgalleries' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Action non autorisée.', 'mesgaleries' ), '', array( 'response' => 403 ) );
 		}
 		if ( ! self::available() ) {
-			wp_die( esc_html__( 'L’export ZIP nécessite l’extension PHP « zip ».', 'mesgalleries' ) );
+			wp_die( esc_html__( 'L’export ZIP nécessite l’extension PHP « zip ».', 'mesgaleries' ) );
 		}
 
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- vérifié ci-dessus.
@@ -121,7 +121,7 @@ class Export {
 
 		if ( $gallery ) {
 			if ( PostTypes::GALLERY !== get_post_type( $gallery ) || ! current_user_can( 'edit_post', $gallery ) ) {
-				wp_die( esc_html__( 'Galerie introuvable ou non autorisée.', 'mesgalleries' ), '', array( 'response' => 403 ) );
+				wp_die( esc_html__( 'Galerie introuvable ou non autorisée.', 'mesgaleries' ), '', array( 'response' => 403 ) );
 			}
 			$ids  = Query::attachment_ids( $gallery, Settings::get( $gallery ) );
 			$name = sanitize_title( get_the_title( $gallery ) );
@@ -139,7 +139,7 @@ class Export {
 			)
 		);
 		if ( ! $ids ) {
-			wp_die( esc_html__( 'Aucune photo à exporter.', 'mesgalleries' ) );
+			wp_die( esc_html__( 'Aucune photo à exporter.', 'mesgaleries' ) );
 		}
 
 		if ( function_exists( 'set_time_limit' ) ) {
@@ -150,7 +150,7 @@ class Export {
 		$tmp = wp_tempnam( $name . '.zip' );
 		$zip = new \ZipArchive();
 		if ( true !== $zip->open( $tmp, \ZipArchive::CREATE | \ZipArchive::OVERWRITE ) ) {
-			wp_die( esc_html__( 'Impossible de créer le fichier ZIP.', 'mesgalleries' ) );
+			wp_die( esc_html__( 'Impossible de créer le fichier ZIP.', 'mesgaleries' ) );
 		}
 
 		$digits = max( 3, strlen( (string) count( $ids ) ) );
@@ -189,7 +189,7 @@ class Export {
 
 		if ( ! $added || ! is_file( $tmp ) ) {
 			wp_delete_file( $tmp );
-			wp_die( esc_html__( 'Aucun fichier image n’a pu être ajouté (fichiers introuvables sur le serveur ?).', 'mesgalleries' ) );
+			wp_die( esc_html__( 'Aucun fichier image n’a pu être ajouté (fichiers introuvables sur le serveur ?).', 'mesgaleries' ) );
 		}
 
 		nocache_headers();

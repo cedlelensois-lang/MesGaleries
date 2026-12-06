@@ -26,4 +26,4 @@ Seule la dernière version publiée reçoit des correctifs de sécurité. Les si
 - **Données NextGEN** : décodage sans reconstruction d'objets PHP (`allowed_classes => false`).
 - **Export CSV** : cellules commençant par `= + - @` neutralisées (injection de formules).
 - **Visibilité** : les galeries en brouillon, privées ou à la corbeille ne sont jamais montrées aux visiteurs ; le mot de passe de WordPress est respecté.
-- **Réseau** : la seule requête sortante interroge `api.github.com` pour les mises à jour (désactivable avec `MESGALLERIES_DISABLE_UPDATES`) ; le paquet de mise à jour n'est accepté que depuis ce dépôt.
+- **Réseau** : la seule requête sortante interroge `api.github.com` pour les mises à jour (désactivable avec `MESGALERIES_DISABLE_UPDATES`) ; le paquet de mise à jour n'est accepté que depuis ce dépôt.

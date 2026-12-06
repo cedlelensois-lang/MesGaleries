@@ -3,7 +3,7 @@
 *.jpg binary
 *.png binary
 
-# Fichiers exclus de l'archive d'installation (git archive / mesgalleries.zip)
+# Fichiers exclus de l'archive d'installation (git archive / mesgaleries.zip)
 /.github export-ignore
 /bin export-ignore
 /docs export-ignore

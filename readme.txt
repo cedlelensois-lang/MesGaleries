@@ -1,10 +1,10 @@
-=== MesGalleries ===
+=== MesGaleries ===
 Contributors: cedricmalvache
 Tags: gallery, galerie, photos, lightbox, masonry
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Galeries photo et photothèque : galeries manuelles ou automatiques par mots-cl�
 
 == Description ==
 
-MesGalleries crée des galeries photo dans WordPress, sans service externe.
+MesGaleries crée des galeries photo dans WordPress, sans service externe.
 
 * **Photothèque** : vos photos rangées en dossiers, avec mots-clés, recherche et ajout par glisser-déposer ; on y pioche pour composer les galeries.
 * **Galeries manuelles** (choix et ordre des photos) ou **automatiques** par mots-clés ou par dossier : une photo marquée « montagne » rejoint seule la galerie « montagne ».
@@ -22,15 +22,15 @@ MesGalleries crée des galeries photo dans WordPress, sans service externe.
 * **Apparence réglable sans CSS** : bordures, coins, ombres, légendes, couleurs des mots-clés et des boutons.
 * **Imports** : dossier du serveur (FTP), Gmedia, NextGEN Gallery (Imagely), avec titres, descriptions, dates, mots-clés et albums.
 * **Outils** : recherche de doublons, export ZIP avec fichier CSV, colonne « Utilisée dans », préparation des miniatures en arrière-plan.
-* **Insertion** : bloc « MesGalleries » ou code court `[mesgallery id="12"]`, avec mise en page modifiable à chaque insertion.
+* **Insertion** : bloc « MesGaleries » ou code court `[mesgalerie id="12"]`, avec mise en page modifiable à chaque insertion.
 
-Documentation complète : https://github.com/cedlelensois-lang/MesGalleries/blob/main/docs/guide.md
+Documentation complète : https://github.com/cedlelensois-lang/MesGaleries/blob/main/docs/guide.md
 
 == Installation ==
 
-1. Téléchargez `mesgalleries.zip` depuis la dernière version : https://github.com/cedlelensois-lang/MesGalleries/releases/latest
+1. Téléchargez `mesgaleries.zip` depuis la dernière version : https://github.com/cedlelensois-lang/MesGaleries/releases/latest
 2. Dans WordPress : Extensions → Ajouter → Téléverser une extension, choisissez le fichier, puis Activer.
-3. Menu « MesGalleries » : ajoutez des photos à la Photothèque, créez une galerie, puis insérez-la avec le bloc « MesGalleries ».
+3. Menu « MesGaleries » : ajoutez des photos à la Photothèque, créez une galerie, puis insérez-la avec le bloc « MesGaleries ».
 
 Les mises à jour sont ensuite proposées automatiquement dans Tableau de bord → Mises à jour.
 
@@ -46,11 +46,11 @@ Dans « Images de la galerie », choisissez « Par mots-clés ou dossier », pui
 
 = L'extension contacte-t-elle un service externe ? =
 
-Seulement api.github.com, au plus deux fois par jour, pour savoir si une nouvelle version existe. Aucune donnée du site n'est envoyée. Pour désactiver : `define( 'MESGALLERIES_DISABLE_UPDATES', true );` dans wp-config.php.
+Seulement api.github.com, au plus deux fois par jour, pour savoir si une nouvelle version existe. Aucune donnée du site n'est envoyée. Pour désactiver : `define( 'MESGALERIES_DISABLE_UPDATES', true );` dans wp-config.php.
 
 = Que se passe-t-il si je supprime l'extension ? =
 
-Les galeries, leurs réglages et les miniatures générées sont supprimés. Vos photos restent dans la médiathèque ; les mots-clés et dossiers sont conservés, sauf si `MESGALLERIES_DELETE_TAGS` vaut `true` dans wp-config.php.
+Les galeries, leurs réglages et les miniatures générées sont supprimés. Vos photos restent dans la médiathèque ; les mots-clés et dossiers sont conservés, sauf si `MESGALERIES_DELETE_TAGS` vaut `true` dans wp-config.php.
 
 = Faut-il une extension PHP particulière ? =
 
@@ -64,10 +64,15 @@ GD (ou Imagick) pour les miniatures, présents sur presque tous les hébergement
 
 == Changelog ==
 
+= 1.13.0 =
+* Nouveau nom : MesGalleries devient MesGaleries (orthographe française). Le code court affiché devient [mesgalerie id="…"] ; [mesgallery], [mesgalleries] et le bloc existant continuent de fonctionner.
+* Activer MesGaleries désactive l'ancienne extension MesGalleries et reprend ses galeries, réglages, mots-clés et miniatures sans rien recréer.
+* Supprimer ensuite l'ancienne extension depuis l'administration ne supprime plus les galeries.
+
 = 1.12.0 =
 * Première publication sur GitHub.
 * Mises à jour automatiques depuis les versions GitHub (désactivables).
-* Fichier de traduction (languages/mesgalleries.pot) et traductions du bloc.
+* Fichier de traduction (languages/mesgaleries.pot) et traductions du bloc.
 * Audit de sécurité et de conformité WordPress ; documentation complète.
 
 = 1.11.2 =
@@ -154,6 +159,9 @@ GD (ou Imagick) pour les miniatures, présents sur presque tous les hébergement
 * Première version.
 
 == Upgrade Notice ==
+
+= 1.13.0 =
+Nouveau nom MesGaleries : installez-la et activez-la, elle reprend vos galeries et désactive l'ancienne MesGalleries, que vous pourrez ensuite supprimer.
 
 = 1.12.0 =
 Première version publiée sur GitHub ; les mises à jour suivantes seront proposées automatiquement.

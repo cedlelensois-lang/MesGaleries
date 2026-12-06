@@ -1,10 +1,10 @@
 /**
- * MesGalleries – écran d'édition d'une galerie.
+ * MesGaleries – écran d'édition d'une galerie.
  */
 ( function ( $ ) {
 	'use strict';
 
-	var cfg = window.MesGalleriesAdmin || {};
+	var cfg = window.MesGaleriesAdmin || {};
 	var t = cfg.i18n || {};
 
 	function post( action, data ) {
@@ -60,7 +60,7 @@
 			}
 		}
 		$( '#mg-pick-library' ).on( 'click', function () {
-			if ( ! window.MesGalleriesLibraryApp ) {
+			if ( ! window.MesGaleriesLibraryApp ) {
 				return;
 			}
 			lastFocus = this;
@@ -78,7 +78,7 @@
 					closePicker();
 				}
 			} );
-			window.MesGalleriesLibraryApp.mount( $modal.find( '.mgl-modal-body' )[ 0 ], {
+			window.MesGaleriesLibraryApp.mount( $modal.find( '.mgl-modal-body' )[ 0 ], {
 				mode: 'pick',
 				onPick: function ( items ) {
 					items.forEach( function ( it ) {
@@ -145,7 +145,7 @@
 		$( '#mg-source-taxonomy' ).on( 'change', function () {
 			var $inc = $( '#mg-terms-include' ), $exc = $( '#mg-terms-exclude' );
 			$inc.add( $exc ).addClass( 'is-loading' );
-			post( 'mesgalleries_terms', { taxonomy: this.value } )
+			post( 'mesgaleries_terms', { taxonomy: this.value } )
 				.done( function ( r ) {
 					if ( r && r.success ) {
 						$inc.html( r.data.include );
@@ -186,7 +186,7 @@
 				return;
 			}
 			$out.text( t.loading );
-			$.post( cfg.ajaxUrl, $fields.serialize() + '&' + $.param( { action: 'mesgalleries_preview', nonce: cfg.nonce } ) )
+			$.post( cfg.ajaxUrl, $fields.serialize() + '&' + $.param( { action: 'mesgaleries_preview', nonce: cfg.nonce } ) )
 				.done( function ( r ) {
 					if ( ! r || ! r.success ) {
 						$out.text( t.error );
@@ -287,7 +287,7 @@
 			$btn.prop( 'disabled', true );
 			$bar.prop( 'hidden', false ).val( 0 );
 			function step( offset ) {
-				post( 'mesgalleries_warm_cache', { gallery: gallery, offset: offset } )
+				post( 'mesgaleries_warm_cache', { gallery: gallery, offset: offset } )
 					.done( function ( r ) {
 						if ( ! r || ! r.success ) {
 							$status.text( t.error );
@@ -322,7 +322,7 @@
 			$bar.prop( 'hidden', false ).val( 0 );
 			$status.text( t.loading );
 			function step( offset ) {
-				post( 'mesgalleries_dupes', $.extend( { offset: offset }, data ) )
+				post( 'mesgaleries_dupes', $.extend( { offset: offset }, data ) )
 					.done( function ( r ) {
 						if ( ! r || ! r.success ) {
 							$status.text( ( r && r.data && r.data.message ) || t.error );
@@ -405,7 +405,7 @@
 			var $btn = $( this ), $status = $( '.mg-cache-status' );
 			$btn.prop( 'disabled', true );
 			$status.text( t.loading );
-			post( 'mesgalleries_clear_cache', { gallery: $btn.data( 'gallery' ) } )
+			post( 'mesgaleries_clear_cache', { gallery: $btn.data( 'gallery' ) } )
 				.done( function ( r ) {
 					$status.text( r && r.success ? r.data.message : t.error );
 				} )
