@@ -72,6 +72,17 @@ class BulkTags {
 		if ( ! $names ) {
 			return 0;
 		}
+		// Photos que l'utilisateur peut modifier ; sans aucune, on ne crée pas de mot-clé.
+		$targets = array();
+		foreach ( array_slice( array_unique( array_map( 'absint', $ids ) ), 0, self::MAX_IDS ) as $id ) {
+			if ( $id && 'attachment' === get_post_type( $id ) && current_user_can( 'edit_post', $id ) ) {
+				$targets[] = $id;
+			}
+		}
+		$tax = get_taxonomy( PostTypes::TAG );
+		if ( ! $targets || ! $tax || ! current_user_can( $tax->cap->assign_terms ) ) {
+			return 0;
+		}
 		$term_ids = array();
 		foreach ( $names as $name ) {
 			$term = term_exists( $name, PostTypes::TAG );
@@ -86,10 +97,7 @@ class BulkTags {
 			return 0;
 		}
 		$done = 0;
-		foreach ( array_slice( array_unique( array_map( 'absint', $ids ) ), 0, self::MAX_IDS ) as $id ) {
-			if ( ! $id || 'attachment' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
-				continue;
-			}
+		foreach ( $targets as $id ) {
 			$res = 'remove' === $op
 				? wp_remove_object_terms( $id, $term_ids, PostTypes::TAG )
 				: wp_set_object_terms( $id, $term_ids, PostTypes::TAG, true );

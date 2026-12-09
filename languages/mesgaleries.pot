@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MesGaleries\n"
 "Report-Msgid-Bugs-To: https://github.com/cedlelensois-lang/MesGaleries/issues\n"
-"POT-Creation-Date: 2026-12-06 11:20+0000\n"
+"POT-Creation-Date: 2026-12-09 13:36+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -242,7 +242,7 @@ msgstr ""
 msgid "Manuelle"
 msgstr ""
 
-#: includes/class-admin.php:660 includes/class-admin.php:717 includes/class-admin.php:753 includes/class-bulk-tags.php:275 includes/class-duplicates.php:84 includes/class-export.php:110
+#: includes/class-admin.php:660 includes/class-admin.php:717 includes/class-admin.php:753 includes/class-bulk-tags.php:283 includes/class-duplicates.php:84 includes/class-export.php:110
 msgid "Action non autorisée."
 msgstr ""
 
@@ -372,28 +372,28 @@ msgstr ""
 msgid "Fermer"
 msgstr ""
 
-#: includes/class-bulk-tags.php:115 includes/class-bulk-tags.php:261 includes/class-library.php:296
+#: includes/class-bulk-tags.php:123 includes/class-bulk-tags.php:269 includes/class-library.php:296
 msgid "Ajouter à la photothèque"
 msgstr ""
 
-#: includes/class-bulk-tags.php:118
+#: includes/class-bulk-tags.php:126
 msgid "Ajouter des mots-clés photo"
 msgstr ""
 
-#: includes/class-bulk-tags.php:119
+#: includes/class-bulk-tags.php:127
 msgid "Retirer des mots-clés photo"
 msgstr ""
 
-#: includes/class-bulk-tags.php:184
+#: includes/class-bulk-tags.php:192
 msgid "Saisissez au moins un mot-clé dans le champ à côté de l’action."
 msgstr ""
 
-#: includes/class-bulk-tags.php:185
+#: includes/class-bulk-tags.php:193
 msgid "Vous n’avez pas le droit de modifier les mots-clés."
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:192
+#: includes/class-bulk-tags.php:200
 #, php-format
 msgid "%d média ajouté à la photothèque."
 msgid_plural "%d médias ajoutés à la photothèque."
@@ -401,7 +401,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:195
+#: includes/class-bulk-tags.php:203
 #, php-format
 msgid "Mots-clés retirés de %d média."
 msgid_plural "Mots-clés retirés de %d médias."
@@ -409,78 +409,78 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:197
+#: includes/class-bulk-tags.php:205
 #, php-format
 msgid "Mots-clés ajoutés à %d média."
 msgid_plural "Mots-clés ajoutés à %d médias."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-bulk-tags.php:246
+#: includes/class-bulk-tags.php:254
 msgid "Mots-clés photo (séparés par des virgules)"
 msgstr ""
 
-#: includes/class-bulk-tags.php:247 includes/class-post-types.php:70 includes/class-post-types.php:72
+#: includes/class-bulk-tags.php:255 includes/class-post-types.php:71 includes/class-post-types.php:73
 msgid "Mots-clés photo"
 msgstr ""
 
-#: includes/class-bulk-tags.php:248 includes/class-library.php:289 includes/class-post-types.php:33
+#: includes/class-bulk-tags.php:256 includes/class-library.php:289 includes/class-post-types.php:33
 msgid "Ajouter"
 msgstr ""
 
-#: includes/class-bulk-tags.php:249
+#: includes/class-bulk-tags.php:257
 msgid "Retirer"
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:251
+#: includes/class-bulk-tags.php:259
 #, php-format
 msgid "%d média(s) sélectionné(s)"
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:252
+#: includes/class-bulk-tags.php:260
 msgid "Sélectionnez des images dans la grille."
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:253 includes/class-library.php:586
+#: includes/class-bulk-tags.php:261 includes/class-library.php:586
 msgid "Saisissez au moins un mot-clé."
 msgstr ""
 
-#: includes/class-bulk-tags.php:254
+#: includes/class-bulk-tags.php:262
 msgid "Enregistrement…"
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:256
+#: includes/class-bulk-tags.php:264
 #, php-format
 msgid "Mots-clés ajoutés à %d média(s)."
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:258
+#: includes/class-bulk-tags.php:266
 #, php-format
 msgid "Mots-clés retirés de %d média(s)."
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:259 includes/class-library.php:284
+#: includes/class-bulk-tags.php:267 includes/class-library.php:284
 msgid "Une erreur est survenue."
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:260
+#: includes/class-bulk-tags.php:268
 msgid "Gérer les mots-clés"
 msgstr ""
 
 #. translators: %d: nombre de médias
-#: includes/class-bulk-tags.php:263
+#: includes/class-bulk-tags.php:271
 #, php-format
 msgid "%d média(s) ajouté(s) à la photothèque."
 msgstr ""
 
-#: includes/class-bulk-tags.php:284
+#: includes/class-bulk-tags.php:292
 msgid "Sélection ou mots-clés manquants."
 msgstr ""
 
@@ -701,7 +701,7 @@ msgstr ""
 msgid "Racine"
 msgstr ""
 
-#: includes/class-import.php:216 includes/class-post-types.php:113
+#: includes/class-import.php:216 includes/class-post-types.php:114
 msgid "Dossier parent"
 msgstr ""
 
@@ -974,7 +974,7 @@ msgstr ""
 msgid "Rechercher…"
 msgstr ""
 
-#: includes/class-library.php:267 includes/class-post-types.php:74
+#: includes/class-library.php:267 includes/class-post-types.php:75
 msgid "Tous les mots-clés"
 msgstr ""
 
@@ -1279,31 +1279,31 @@ msgstr ""
 msgid "Image précédente"
 msgstr ""
 
-#: includes/class-post-types.php:107
+#: includes/class-post-types.php:108
 msgid "Dossiers de la photothèque"
 msgstr ""
 
-#: includes/class-post-types.php:108
+#: includes/class-post-types.php:109
 msgid "Dossier"
 msgstr ""
 
-#: includes/class-post-types.php:109
+#: includes/class-post-types.php:110
 msgid "Dossiers photo"
 msgstr ""
 
-#: includes/class-post-types.php:110
+#: includes/class-post-types.php:111
 msgid "Tous les dossiers"
 msgstr ""
 
-#: includes/class-post-types.php:111
+#: includes/class-post-types.php:112
 msgid "Modifier le dossier"
 msgstr ""
 
-#: includes/class-post-types.php:112
+#: includes/class-post-types.php:113
 msgid "Ajouter un dossier"
 msgstr ""
 
-#: includes/class-post-types.php:114
+#: includes/class-post-types.php:115
 msgid "Aucun dossier."
 msgstr ""
 
@@ -1339,43 +1339,43 @@ msgstr ""
 msgid "Galerie mise à jour."
 msgstr ""
 
-#: includes/class-post-types.php:71
+#: includes/class-post-types.php:72
 msgid "Mot-clé photo"
 msgstr ""
 
-#: includes/class-post-types.php:73
+#: includes/class-post-types.php:74
 msgid "Rechercher des mots-clés"
 msgstr ""
 
-#: includes/class-post-types.php:75
+#: includes/class-post-types.php:76
 msgid "Modifier le mot-clé"
 msgstr ""
 
-#: includes/class-post-types.php:76
+#: includes/class-post-types.php:77
 msgid "Mettre à jour le mot-clé"
 msgstr ""
 
-#: includes/class-post-types.php:77
+#: includes/class-post-types.php:78
 msgid "Ajouter un mot-clé"
 msgstr ""
 
-#: includes/class-post-types.php:78
+#: includes/class-post-types.php:79
 msgid "Nom du nouveau mot-clé"
 msgstr ""
 
-#: includes/class-post-types.php:79
+#: includes/class-post-types.php:80
 msgid "Séparez les mots-clés par des virgules"
 msgstr ""
 
-#: includes/class-post-types.php:80
+#: includes/class-post-types.php:81
 msgid "Ajouter ou retirer des mots-clés"
 msgstr ""
 
-#: includes/class-post-types.php:81
+#: includes/class-post-types.php:82
 msgid "Choisir parmi les plus utilisés"
 msgstr ""
 
-#: includes/class-post-types.php:82
+#: includes/class-post-types.php:83
 msgid "Aucun mot-clé trouvé."
 msgstr ""
 
@@ -1453,6 +1453,10 @@ msgstr ""
 
 #: includes/class-renderer.php:706
 msgid "Cliquez sur un mot-clé pour afficher ses photos."
+msgstr ""
+
+#: includes/class-rest-galleries.php:33
+msgid "Vous n’avez pas les droits suffisants pour lister les galeries."
 msgstr ""
 
 #: includes/class-settings.php:100

@@ -2,6 +2,13 @@
 
 Toutes les modifications notables de MesGaleries. Les versions suivent la numérotation [SemVer](https://semver.org/lang/fr/).
 
+## 1.13.2
+
+- Sécurité : la liste des galeries par l'API REST est réservée aux personnes qui peuvent écrire des articles (auparavant, les titres des galeries publiées étaient lisibles par tous).
+- Sécurité : l'ajout de mots-clés ne crée plus de mot-clé quand aucune photo choisie n'est modifiable par l'utilisateur.
+- Publication : actions GitHub figées par identifiant de commit.
+- Audit de sécurité comparé aux CVE 2025-2026 des extensions de galerie (voir SECURITY.md).
+
 ## 1.13.1
 
 - Lien « Vérifier les mises à jour » sous l'extension, dans la page Extensions.

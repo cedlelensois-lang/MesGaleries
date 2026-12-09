@@ -4,7 +4,7 @@ Tags: gallery, galerie, photos, lightbox, masonry
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.13.1
+Stable tag: 1.13.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,12 @@ GD (ou Imagick) pour les miniatures, présents sur presque tous les hébergement
 3. Diaporama avec flèches, points et lecture automatique.
 
 == Changelog ==
+
+= 1.13.2 =
+* Sécurité : la liste des galeries par l'API REST est réservée aux personnes qui peuvent écrire des articles (auparavant, les titres des galeries publiées étaient lisibles par tous).
+* Sécurité : l'ajout de mots-clés ne crée plus de mot-clé quand aucune photo choisie n'est modifiable par l'utilisateur.
+* Publication : actions GitHub figées par identifiant de commit.
+* Audit de sécurité comparé aux CVE 2025-2026 des extensions de galerie (voir SECURITY.md).
 
 = 1.13.1 =
 * Lien « Vérifier les mises à jour » sous l'extension, dans la page Extensions.
@@ -163,6 +169,9 @@ GD (ou Imagick) pour les miniatures, présents sur presque tous les hébergement
 * Première version.
 
 == Upgrade Notice ==
+
+= 1.13.2 =
+Renforcement de la sécurité : mise à jour recommandée.
 
 = 1.13.0 =
 Nouveau nom MesGaleries : installez-la et activez-la, elle reprend vos galeries et désactive l'ancienne MesGalleries, que vous pourrez ensuite supprimer.

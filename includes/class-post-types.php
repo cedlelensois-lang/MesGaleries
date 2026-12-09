@@ -47,8 +47,9 @@ class PostTypes {
 				'show_in_menu'        => true,
 				'show_in_nav_menus'   => false,
 				'show_in_admin_bar'   => true,
-				'show_in_rest'        => true, // Pour la liste du bloc (lecture réservée aux éditeurs : type non public).
+				'show_in_rest'        => true, // Pour la liste du bloc ; lecture réservée aux rédacteurs (voir RestGalleries).
 				'rest_base'           => 'mesgaleries',
+				'rest_controller_class' => class_exists( __NAMESPACE__ . '\\RestGalleries' ) ? __NAMESPACE__ . '\\RestGalleries' : 'WP_REST_Posts_Controller',
 				'menu_position'       => 11,
 				'menu_icon'           => 'dashicons-format-gallery',
 				'capability_type'     => 'post',
